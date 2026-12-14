@@ -1,0 +1,51 @@
+# Boutique G2L Services : le guide de Laetitia
+
+Adresse de la boutique : **https://kedhard80-beep.github.io/g2l-boutique/**
+
+## 1. Changer les produits et les prix (le plus simple : Google Sheets)
+
+1. Ouvrez [Google Sheets](https://sheets.google.com) et créez une feuille vide.
+2. Menu **Fichier > Importer > Importer**, puis choisissez le fichier `produits-modele.csv` de ce dossier. Vous avez maintenant un tableau avec tous les produits.
+3. Modifiez ce que vous voulez :
+   - **nom**, **prix** (chiffres seulement, par exemple 6500), **description**
+   - **categorie** : `perles` ou `saveurs`
+   - **badge** : un petit mot sur la photo (Nouveau, Best-seller…) ou vide
+   - **actif** : écrivez `non` pour cacher un produit sans l'effacer
+   - **details** : `Matières: perles de verre | Taille: 17 cm` (deux-points et barre verticale)
+   - **id** : un mot court sans espace ni accent, différent pour chaque produit (ex. `bracelet-soleil`)
+4. Menu **Fichier > Partager > Publier sur le Web**, choisissez la feuille, puis le format **Valeurs séparées par des virgules (.csv)**, et cliquez **Publier**. Copiez le lien obtenu.
+5. Envoyez ce lien à Serge (ou collez-le dans `config.js`, ligne `googleSheetCsv`). À partir de là, **chaque changement dans le tableau apparaît sur la boutique en quelques minutes**, sans rien d'autre à faire.
+
+## 2. Mettre vos vraies photos
+
+- Prenez la photo à la lumière du jour, sur un fond clair, en carré.
+- Ajoutez-la dans le dossier `img` du site (sur GitHub : **Add file > Upload files**).
+- Dans le tableau, colonne **photo**, écrivez `img/nom-de-la-photo.jpg`.
+- Les photos actuelles sont des photos d'illustration à remplacer.
+
+## 3. Votre numéro WhatsApp, vos réseaux, vos avis
+
+Dans le fichier `config.js` (sur GitHub, ouvrez-le puis cliquez sur le crayon) :
+- `whatsapp: "2250700000000"` : votre numéro avec l'indicatif du pays, sans + ni espace. Toutes les commandes arrivent sur ce numéro.
+- `instagram` et `facebook` : l'adresse de vos pages.
+- `avis` : recopiez les vrais avis reçus de vos clientes, par exemple `{ nom: "Awa", note: 5, texte: "Magnifique !" },`
+- `livraison`, `remiseCoffret`, `remiseParrainage`, `fidelite` : vos frais et vos remises.
+
+## 4. Ce que la boutique sait faire
+
+- **Commande en un geste** : le panier ouvre WhatsApp avec la commande déjà écrite, il suffit d'appuyer sur Envoyer.
+- **Partage de chaque produit** sur WhatsApp, Facebook, Instagram (depuis le téléphone) ou par lien.
+- **Coffret sur mesure** : la cliente choisit une saveur, des épices, un bijou, un prénom et le message de la carte, avec une remise.
+- **Quiz cadeau** : trois questions pour trouver le bon bracelet et la bonne saveur.
+- **Parrainage** : chaque cliente crée son lien ; son amie a une remise et vous voyez qui l'a envoyée dans le message WhatsApp.
+- **Carte fidélité** à tampons, **favoris**, **recherche**, **français / anglais**.
+- **Appli installable** sur le téléphone (bouton « Installer l'appli » ou « Ajouter à l'écran d'accueil ») et consultation hors connexion.
+- **Bon aperçu** quand on partage le lien (image et texte de la marque).
+
+## 5. Plus tard : un nom de domaine (ex. g2lservices.com)
+
+1. Achetez le nom chez un registraire (OVH, Namecheap, Gandi…), environ 10 à 15 € par an.
+2. Chez le registraire, ajoutez un enregistrement **CNAME** : `www` → `kedhard80-beep.github.io`
+   (et pour le domaine sans www, quatre enregistrements **A** vers `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`).
+3. Sur GitHub : **Settings > Pages > Custom domain**, écrivez `www.votredomaine.com`, enregistrez, puis cochez **Enforce HTTPS** quand c'est proposé.
+4. Remplacez l'ancienne adresse dans `index.html` (lignes `canonical` et `og:`) par la nouvelle.
