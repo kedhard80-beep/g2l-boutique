@@ -480,3 +480,14 @@ body.noscroll{overflow:hidden}
 @media(max-width:760px){.crs{grid-auto-columns:46%;gap:14px}.crh h3{font-size:22px}}
 .sel .limit{flex-basis:100%;margin:6px 0 0;padding:8px 12px;border-radius:12px;background:#fbf3e4;border:1px solid var(--gold2);font-size:14px;color:var(--ink)}
 .sel .limit .lnk{font-weight:600}
+/* Ma séquence (avancé), repérable (v31) */
+.probtn{display:flex;align-items:center;gap:14px;width:100%;margin:12px 0 4px;padding:14px 16px;border-radius:16px;border:1.5px solid #7fb3ad;background:linear-gradient(135deg,#eaf5f3,#dcefeb);color:#2c6862;text-align:left;font:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(80,150,140,.16);transition:transform .15s,box-shadow .15s}
+.probtn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(80,150,140,.24)}
+.probtn.on{border-color:#4f948c;background:linear-gradient(135deg,#dff0ec,#cfe8e2)}
+.probtn .pi{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid #b6d8d3}
+.probtn .pt{flex:1;display:flex;flex-direction:column;gap:2px}.probtn .pt b{font-size:16px}.probtn .pt small{font-size:13px;color:#4c7f79;line-height:1.35}
+.probtn .pa{font-size:20px;flex:none}
+.pro{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:2px 7px;border-radius:20px;background:#c9ab72;color:#fff;vertical-align:2px;margin-left:4px}
+.propill{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:8px 14px;border-radius:30px;border:1.5px solid #7fb3ad;background:#eaf5f3;color:#2c6862;font:inherit;font-size:14px;cursor:pointer}
+.adv{border-color:#9cc6c0!important;background:rgba(236,246,244,.9)!important}
+.adv summary{color:#2c6862!important}
