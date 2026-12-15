@@ -470,3 +470,11 @@ body.noscroll{overflow:hidden}
 .cbb button:not(.btn){width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;color:#5b4630}
 .cbb .btn{padding:8px 14px;font-size:13.5px}
 @media(max-width:900px){.prev .cbar{display:flex}.prev .cbar[hidden]{display:none}.cbar .ct{font-size:12.5px}}
+/* Coups de cœur par ligne (v28) */
+.crow{margin:0 0 34px}
+.crh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:16px}
+.crh h3{font-size:26px;margin:0}
+.crh a{font-size:.85rem;color:var(--gold);text-decoration:none;white-space:nowrap}
+.crs{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 66px)/4);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.crs>.card{scroll-snap-align:start}
+@media(max-width:760px){.crs{grid-auto-columns:46%;gap:14px}.crh h3{font-size:22px}}
