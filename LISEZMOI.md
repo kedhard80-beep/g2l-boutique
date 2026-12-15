@@ -99,3 +99,5 @@ Les breloques se gèrent de la même façon dans la partie `breloques` (photos d
 Délais : les formules Standard, Rapide et Express (jours et supplément en %) se changent dans `config.js`, bloc `atelier` puis `delai`. Ce sont des exemples à confirmer.
 
 Photos actuelles : photos d'illustration libres de droits (Unsplash), à remplacer par vos propres perles dès que possible. Il manque encore de vraies photos pour : breloques lune, croix, main de Fatma et initiale ; perles métal or et argent.
+
+Mode atelier avancé : dans l'étape « Le motif », la cliente peut composer son enfilage bloc par bloc (par exemple 4 œil de tigre, puis 2 améthystes…). L'ordre exact part dans le message WhatsApp.

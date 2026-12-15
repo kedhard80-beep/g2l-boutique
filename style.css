@@ -436,3 +436,16 @@ body.noscroll{overflow:hidden}
 .ci img{max-width:54px!important;max-height:54px!important;width:auto;height:auto;object-fit:contain}
 .ci em{position:absolute;right:3px;top:3px;background:var(--gold);color:#fff;font:600 11px/18px Jost;font-style:normal;width:18px;height:18px;border-radius:50%;text-align:center}
 .chc{min-height:118px;justify-content:flex-start}
+/* Mode atelier avancé */
+.adv{margin-top:14px;border:1px solid #e2d3bb;border-radius:16px;padding:10px 14px;background:rgba(255,252,246,.85)}
+.adv summary{cursor:pointer;font-size:14px;color:#5b4630}
+.adv[open] summary{margin-bottom:6px}
+.qb{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 8px;margin-bottom:6px;flex-wrap:wrap}
+.qt{width:30px;height:30px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),1px 2px 3px rgba(60,40,20,.25)}
+.sb .qt{width:24px;height:24px}
+.qn{flex:1;min-width:90px;font-size:14px}
+.qc{display:inline-flex;align-items:center;gap:6px}.qc b{min-width:22px;text-align:center}
+.qb button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#faf6ef;cursor:pointer;font-size:15px;line-height:1;color:#5b4630}
+.qa{display:inline-flex;gap:4px}
+.chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;cursor:pointer}
+.adv label.chk{display:flex!important;flex-direction:row;align-items:center;gap:10px;font-weight:500}.adv .chk input{width:20px!important;height:20px;margin:0;flex:none;accent-color:#a8864a}
