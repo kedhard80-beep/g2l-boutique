@@ -67,7 +67,7 @@ function TAR(){const c=(window.G2L_CONFIG&&window.G2L_CONFIG.atelier)||{};const 
 function breakdown(s){const T=TAR(),f=fr(),it=seq(s),rows=[];const per=(+T.perle[s.f]||0)*(+T.taille[s.s]||1);
  rows.push([lab(TYPES[s.t])+(f?' (montage)':' (making)'),+T.base[s.t]||0]);
  const nb={};it.forEach(b=>{if(b.k==='b')nb[b.c]=(nb[b.c]||0)+1});
- Object.keys(nb).map(ckey).forEach(c=>{if(isC(c)){const p=PB(c);rows.push([`${nb[c]} ${f?'perles':'beads'} ${cn(c).toLowerCase()} (${s.s} mm)`,Math.round(nb[c]*(p?+p.prix:per)*(+T.taille[s.s]||1))]);return}const sup=+T.couleur[COL[c][0]]||0;rows.push([`${nb[c]} ${f?'perles':'beads'} ${cn(+c).toLowerCase()} (${s.s} mm, ${lab(FIN[s.f]).toLowerCase()})`,Math.round(nb[c]*(per+sup))])});
+ Object.keys(nb).map(ckey).forEach(c=>{if(isC(c)){const p=PB(c);rows.push([`${nb[c]} ${f?(nb[c]>1?'perles':'perle'):(nb[c]>1?'beads':'bead')} ${cn(c).toLowerCase()} (${s.s} mm)`,Math.round(nb[c]*(p?+p.prix:per)*(+T.taille[s.s]||1))]);return}const sup=+T.couleur[COL[c][0]]||0;rows.push([`${nb[c]} ${f?(nb[c]>1?'perles':'perle'):(nb[c]>1?'beads':'bead')} ${cn(+c).toLowerCase()} (${s.s} mm, ${lab(FIN[s.f]).toLowerCase()})`,Math.round(nb[c]*(per+sup))])});
  const nl=it.filter(b=>b.k==='l').length;if(nl)rows.push([`${nl} ${f?'perles-lettres':'letter beads'} ${lab(LF[s.lf]).toLowerCase()}`,nl*(s.lf==='cube'?(+T.lettreCube||+T.lettre):+T.lettre)]);
  const ns=it.filter(b=>b.k==='s').length;if(ns)rows.push([`${ns} ${f?'intercalaires':'spacers'} ${lab(SP[s.sp]).toLowerCase()}`,ns*T.intercalaire]);
  {const q=tm(s).k==='rings'?1:tm(s).n;s.ch.forEach(id=>{const o=BR(id);rows.push([(q>1?q+' ':'')+(f?(q>1?'breloques ':'Breloque '):(q>1?'charms ':'Charm '))+chName(id).toLowerCase(),q*(o?+o.prix:(+T.breloque[id]||0))])})}
@@ -158,7 +158,34 @@ async function image(s){await new Promise(r=>loadTex(r));const cv=document.creat
  return new Promise(r=>cv.toBlob(r,'image/png'))}
 
 function link(s){return G().BASE+'#atelier-'+enc(s)}
-function waText(s){const f=fr();return `${f?'Bonjour Laetitia, voici le bracelet que j’ai conçu dans l’atelier G2L':'Hello Laetitia, here is the bracelet I designed in the G2L workshop'} :\n• ${desc(s).join('\n• ')}\n${f?'Ordre d’enfilage':'Stringing order'} : ${runs(s)}\n${f?'Détail du prix':'Price details'} :\n${breakdown(s).map(([l,v])=>`   - ${l} : ${G().fmt(v)}`).join('\n')}\n${f?'Prix total':'Total price'} : ${G().fmt(price(s))}\n${f?'Voir le bracelet en image':'See the bracelet'} : ${link(s)}`}
+// Fiche de commande détaillée pour Laetitia (WhatsApp et panier)
+function orderNo(s){let h=0;const t=JSON.stringify(s);for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;const d=new Date();return 'G2L-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+(h%9000+1000)}
+function beadDesc(c,s){if(isC(c)){const p=PB(c);if(!p)return c;const M=(CAT.matieres||{})[p.matiere];return `${pn(p)} (${M?lab(M).toLowerCase():p.matiere}, ${s.s} mm)`}return `${cn(c)} (${lab(FIN[s.f]).toLowerCase()}, ${s.s} mm)`}
+function fiche(s){const f=fr(),M=tm(s),it=seq(s),T=TAR(),N=count(s),D=T.delai[s.dl]||{};const L=[];const sep='────────────';
+ const nb={};it.forEach(b=>{if(b.k==='b')nb[b.c]=(nb[b.c]||0)+1});const nl=it.filter(b=>b.k==='l').length,ns=it.filter(b=>b.k==='s').length,np=it.filter(b=>b.k==='b').length;
+ const unit=M.k==='pair'?(f?'bracelet':'bracelet'):M.k==='strand'?(s.t==='boucles'?(f?'boucle':'earring'):(f?'pendant':'strand')):(f?'tour':'wrap');
+ L.push(`${f?'MODÈLE':'STYLE'} : ${lab(TYPES[s.t])}`);
+ L.push(`${f?'Mesure':'Size'} : ${lab(M.mes)} ${s.w} cm`+(M.n>1?` · ${M.n} ${unit}s`:''));
+ L.push(`${f?'Total à enfiler':'Total to string'} : ${np+nl} ${f?'perles':'beads'}${nl?` (${f?'dont':'incl.'} ${nl} ${f?'perles-lettres':'letter beads'})`:''}${ns?` + ${ns} ${f?'intercalaires':'spacers'}`:''}${M.n>1?` · ${N} ${f?'par':'per'} ${unit}`:''}`);
+ L.push(sep,f?'PERLES UTILISÉES':'BEADS USED');
+ Object.keys(nb).map(ckey).forEach(c=>L.push(`• ${nb[c]} × ${beadDesc(c,s)}`));
+ if(nl)L.push(`• ${nl} × ${f?'perles-lettres':'letter beads'} « ${s.n} » : ${lab(LF[s.lf]).toLowerCase()}, ${lab(LS[s.ls]).toLowerCase()}`);
+ if(ns)L.push(`• ${ns} × ${f?'intercalaires (rondelles strass)':'spacers (rhinestone rondelles)'} ${lab(SP[s.sp]).toLowerCase()}`);
+ L.push(`${f?'Motif':'Pattern'} : ${lab(MOT[s.m])}`+(s.m==='perso'?` — ${f?'séquence':'sequence'} ${s.q.map(([c,n])=>n+' × '+cn(c)).join(' → ')}${s.rep?(f?' (répétée jusqu’au tour complet)':' (repeated)'):''}`:''));
+ if(Object.keys(s.o).length)L.push(f?`Retouches perle par perle : ${Object.keys(s.o).length} (déjà comprises dans l’ordre ci-dessous)`:`Bead edits: ${Object.keys(s.o).length} (included below)`);
+ L.push(sep,f?'ORDRE D’ENFILAGE':'STRINGING ORDER');
+ L.push(M.k==='strand'?(f?'(n° 1 = perle du haut, sous le crochet)':'(no. 1 = top bead, under the hook)'):(f?'(n° 1 = première perle à gauche du fermoir, puis on descend vers le bas du bracelet)':'(no. 1 = first bead left of the clasp, going down)'));
+ for(let q=0;q<M.n;q++){const g=it.filter(b=>b.ring===q||(b.k==='s'&&b.ring===q));if(M.n>1)L.push(`${unit.toUpperCase()} ${q+1}${M.k==='rings'?(q===0?(f?' (extérieur)':' (outer)'):''):''} :`);
+  const runs=[];g.forEach(b=>{if(b.k==='s'){runs.push({sp:true});return}const no=b.i-q*N+1,name=b.k==='l'?(f?'lettre ':'letter ')+b.ch:cn(b.c);const r=runs[runs.length-1];if(r&&!r.sp&&r.name===name&&b.k==='b'&&r.to===no-1){r.to=no;r.n++}else runs.push({name,from:no,to:no,n:1})});
+  runs.forEach(r=>L.push(r.sp?`   + ${f?'intercalaire':'spacer'} ${s.sp==='or'?(f?'doré':'gold'):(f?'argenté':'silver')}`:`   n° ${r.from}${r.to>r.from?'–'+r.to:''} : ${r.name}${r.n>1?' × '+r.n:''}`))}
+ L.push(sep,f?'FINITIONS':'FINISHING');
+ L.push(`${f?'Fil':'Cord'} : ${lab(FIL[s.fil])}`);L.push(`${f?'Fermoir':'Clasp'} : ${M.k==='strand'?(s.t==='boucles'?(f?'crochets d’oreilles dorés':'gold ear hooks'):(f?'anneau porte-clés doré':'gold key ring')):lab(FE[s.fe])}`);
+ if(s.ch.length){const CP=chPos(s);L.push(`${f?'Breloques':'Charms'} (${s.ch.length}) :`);s.ch.forEach(id=>L.push(`   • ${chName(id)} — ${M.k==='strand'?(f?'sous chaque '+unit:'under each '+unit):(f?'accrochée à la perle n° ':'hung on bead no. ')+(CP[id]+1)+(M.k==='pair'?(f?' de chaque bracelet':' of each bracelet'):M.n>1?(f?' du tour 1 (extérieur)':' of wrap 1 (outer)'):'')}`))}else L.push(`${f?'Breloques':'Charms'} : ${f?'aucune':'none'}`);
+ L.push(`${f?'Délai':'Lead time'} : ${lab(DL[s.dl])} — ${D.jours||''}`);
+ L.push(sep,f?'PRIX':'PRICE');breakdown(s).forEach(([l,v])=>L.push(`• ${l} : ${G().fmt(v)}`));L.push(`${f?'TOTAL':'TOTAL'} : ${G().fmt(price(s))}${f?' (arrondi)':' (rounded)'}`);
+ return L}
+function waText(s){const f=fr();const cli=(()=>{try{return (JSON.parse(localStorage.getItem('g2l-client'))||{}).nom||''}catch(e){return ''}})();
+ return [f?'Bonjour Laetitia, voici ma commande conçue dans l’atelier G2L.':'Hello Laetitia, here is my order from the G2L workshop.',`${f?'Commande':'Order'} n° ${orderNo(s)}`,cli?`${f?'Cliente':'Customer'} : ${cli}`:null,'════════════',...fiche(s),'════════════',`${f?'Revoir exactement ce modèle':'Open this exact design'} : ${link(s)}`].filter(x=>x!=null).join('\n')}
 
 // Vue
 function chip(group,val,label,on){return `<button type="button" class="opt ${on?'on':''}" data-set="${group}" data-v="${esc(val)}">${label}</button>`}
@@ -194,7 +221,7 @@ function view(code){
    <p class="lbl">${f?'Fermoir':'Clasp'}</p><div class="row2" id="fes"></div></section>
   <section><h3><b>7</b>${f?'Le délai de conception et livraison':'Making and delivery time'}</h3><p class="tip" style="margin-top:0">${f?'Plus le délai est court, plus Laetitia doit tout arrêter pour vous : le prix augmente.':'The shorter the time, the more Laetitia must prioritise your piece: the price goes up.'}</p><div class="dls" id="dls"></div></section>
   <section><h3><b>8</b>${f?'Retouche perle par perle':'Bead-by-bead touch-up'}</h3><p class="tip" style="margin-top:0">${f?'Choisissez une de vos perles, puis touchez une perle du bracelet pour la remplacer.':'Pick one of your beads, then tap a bead on the bracelet to replace it.'}</p><div class="sel" id="brush"></div><button type="button" class="opt" id="unbrush">${f?'Effacer mes retouches':'Clear my edits'}</button></section>
- <section class="mobacts"><h3><b>9</b>${f?'Je valide mon bracelet':'I confirm my bracelet'}</h3><p class="mtot"></p><div class="pdl"></div><div class="strip"></div>${acts()}</section>
+ <section class="mobacts"><h3><b>9</b>${f?'Je valide mon bracelet':'I confirm my bracelet'}</h3><label for="acli">${f?'Votre prénom (pour Laetitia)':'Your first name (for Laetitia)'}</label><input id="acli" maxlength="40" autocomplete="given-name" value="${esc((()=>{try{return (JSON.parse(localStorage.getItem('g2l-client'))||{}).nom||''}catch(e){return ''}})())}"><p class="mtot"></p><div class="pdl"></div><div class="strip"></div>${acts()}</section>
  </div></div></div>`}
 
 function gal(){const f=fr();const M=CAT.matieres||{};const mats=['all',...Object.keys(M)];const cur=gal.f||'all';
@@ -247,15 +274,16 @@ function init(){const root=$('.atelier');if(!root)return;draw(true);loadCat(()=>
   if(t.id==='shuf'){S.r=Math.floor(Math.random()*9999);S.o={};draw(true);return}
   if(t.matches('g.bd')&&brush!=null&&t.dataset.i!=null){S.o[t.dataset.i]=brush;draw();return}
   if(t.dataset.act==='add'){let thumb='';await new Promise(r=>loadTex(r));try{const cv=document.createElement('canvas');cv.width=cv.height=240;const im=new Image();await new Promise((ok,ko)=>{im.onload=ok;im.onerror=ko;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(S,{size:400}))});const x=cv.getContext('2d');x.fillStyle='#f2ebe0';x.fillRect(0,0,240,240);x.drawImage(im,0,0,240,240);thumb=cv.toDataURL('image/jpeg',.8)}catch(err){}
-   G().addCustom({id:'brc-'+Date.now(),brc:JSON.parse(JSON.stringify(S)),price:price(S),q:1,img:thumb,desc:desc(S).join(' · '),link:link(S)});return}
+   G().addCustom({id:'brc-'+Date.now(),brc:JSON.parse(JSON.stringify(S)),price:price(S),q:1,img:thumb,desc:desc(S).join(' · '),fiche:fiche(S).join('\n'),no:orderNo(S),link:link(S)});return}
   if(t.dataset.act==='send'){const txt=waText(S);let shared=false;try{const blob=await image(S);const file=new File([blob],'bracelet-g2l.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:txt});shared=true}}catch(err){if(err&&err.name==='AbortError')return}
    if(!shared){const u=G().wa(txt);window.open(u,'_blank')||(location.href=u)}return}
   if(t.dataset.act==='img'){const blob=await image(S);const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bracelet-g2l.png';document.body.appendChild(a);a.click();a.remove();return}
   if(t.dataset.act==='link'){const u=link(S);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>G().toast(G().t('copied')),()=>prompt('',u));return}
  });
  $('#aw').oninput=e=>{S.w=+e.target.value;S.o={};draw()};
+ $('#acli').oninput=e=>{let o={};try{o=JSON.parse(localStorage.getItem('g2l-client'))||{}}catch(x){}o.nom=e.target.value;localStorage.setItem('g2l-client',JSON.stringify(o))};
  $('#qrep').onchange=e=>{S.rep=e.target.checked;S.o={};draw()};
  $('#an').oninput=e=>{S.n=clean({n:e.target.value}).n;draw()};
 }
-window.Atelier={view,init,svg:(s,o)=>svg(clean(s),o)};
+window.Atelier={view,init,waText:s=>waText(clean(s)),svg:(s,o)=>svg(clean(s),o)};
 })();
