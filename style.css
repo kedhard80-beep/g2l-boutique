@@ -455,3 +455,18 @@ body.noscroll{overflow:hidden}
 .cpr .qn small{display:block;color:var(--soft);font-size:12px}
 .cpr button{min-width:30px;height:30px;border-radius:99px;border:1px solid var(--line);background:#faf6ef;cursor:pointer;color:#5b4630;font-size:13px;padding:0 8px}
 .cpr button.t{font:500 12.5px Jost}
+/* Breloque : glisser-déposer sur le bracelet */
+.stage .charm{cursor:grab}
+.stage.dragging,.stage.dragging .charm{cursor:grabbing;touch-action:none}
+.stage .charm.act image{filter:drop-shadow(0 0 3px #fff6c9) drop-shadow(0 0 6px #e7b84a)}
+.stage .charm.act{animation:chp 1.4s ease-in-out infinite}
+@keyframes chp{50%{opacity:.82}}
+.stage.dragging .charm.act{animation:none}
+.cbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 2px 2px;padding:8px 10px;border-radius:14px;background:#fff8e8;border:1.5px solid var(--gold2,#d9b56b)}
+.cbar[hidden]{display:none}
+.cbar img{width:38px;height:38px;object-fit:contain}
+.cbar .ct{flex:1;min-width:160px;font-size:13.5px;line-height:1.25}.cbar .ct small{display:block;color:var(--soft)}
+.cbb{display:flex;gap:6px;align-items:center}
+.cbb button:not(.btn){width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;color:#5b4630}
+.cbb .btn{padding:8px 14px;font-size:13.5px}
+@media(max-width:900px){.prev .cbar{display:flex}.prev .cbar[hidden]{display:none}.cbar .ct{font-size:12.5px}}
