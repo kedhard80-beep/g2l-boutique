@@ -4,6 +4,9 @@ window.G2L_CONFIG = {
   // Mettre true pour tout réactiver d'un coup (atelier, rayon perles, bijoux sur l'accueil, coffret avec bijou).
   atelierActif: false,
 
+  // Atelier : false = le client voit seulement le prix total (pas le prix de chaque perle, breloque, fil…).
+  atelierPrixDetail: false,
+
   // Nom affiché sur la boutique (signature, messages WhatsApp)
   vendeuse: "Dame Gahuidi",
 
@@ -51,6 +54,9 @@ window.G2L_CONFIG = {
       rapide:   { jours: "3 à 5 jours",  pct: 20 },
       express:  { jours: "24 à 48 h",    pct: 50 }
     },
+    // Perles achetées par lot : dans atelier-catalogue.json, mettre "lot_prix" (prix du lot) et "lot_nb" (nombre de perles du lot).
+    // Prix d'une perle = lot_prix ÷ lot_nb × coefLot (arrondi aux 5 FCFA). coefLot = votre marge (2 = prix d'achat × 2). Exemple à confirmer.
+    coefLot: 2,
     arrondi: 100                                             // le total est arrondi à la centaine au-dessus
   },
 

@@ -130,3 +130,9 @@ Photos actuelles : photos d'illustration libres de droits (Unsplash), à remplac
 Mode atelier avancé : dans l'étape « Le motif », le client peut composer son enfilage bloc par bloc (par exemple 4 œil de tigre, puis 2 améthystes…). L'ordre exact part dans le message WhatsApp.
 
 Prix du mode « Ma séquence » : dans `config.js`, ligne `sequence`. `conception: 10` = +10 % dès que le client utilise ce mode. `paliers: [[30, 5], [50, 10], [80, 15]]` = +5 % au-delà de 30 perles, +10 % au-delà de 50, +15 % au-delà de 80 (seul le palier le plus haut compte). Ces suppléments s'affichent dans le détail du prix et dans le message WhatsApp ; le délai Rapide/Express s'ajoute ensuite.
+
+## Prix de l'atelier : ce que voit le client, et les perles achetées par lot
+
+- Le client voit **seulement le prix total**, qui change à chaque choix. Les prix de chaque perle, breloque, fil, fermoir, lettre et délai ne sont plus affichés, ni dans l'atelier ni dans le message WhatsApp (réglage `atelierPrixDetail: false` dans `config.js` ; `true` les ré-affiche).
+- Perles achetées par lot : dans `atelier-catalogue.json`, pour une perle, ajoutez `"lot_prix": 3000, "lot_nb": 20` (prix payé pour le lot, nombre de perles dans le lot). Le prix d'une perle est alors calculé tout seul : 3000 ÷ 20 × `coefLot` (dans `config.js`, bloc `atelier`). Avec `coefLot: 2`, cela donne 300 FCFA la perle. Sans `lot_prix`, c'est le champ `prix` qui compte. Même chose pour les breloques.
+- Donnez à Serge le prix de chaque lot quand vous achetez : il suffit de remplir ces deux chiffres.
