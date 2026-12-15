@@ -35,6 +35,9 @@ window.G2L_CONFIG = {
     fil: { elastique: 200, cire: 300, nylon: 300, cable: 500, memoire: 700 },  // prix du fil (x2 pour un double tour)
     fermoir: { aucun: 0, coulissant: 500, mousqueton: 600, aimante: 1000 },
     motif: { uni: 0, alterne: 0, bandes: 0, degrade: 300, centre: 200, aleatoire: 0 },
+    // Mode « Ma séquence (avancé) » : supplément en % du prix des perles et du montage.
+    // conception = toujours appliqué dans ce mode ; paliers = [au-delà de N perles, + X %] (seul le plus haut palier atteint compte)
+    sequence: { conception: 10, paliers: [[30, 5], [50, 10], [80, 15]] },
     // Délai de conception et livraison : supplément en % du prix (exemples à confirmer)
     delai: {
       standard: { jours: "7 à 10 jours", pct: 0 },

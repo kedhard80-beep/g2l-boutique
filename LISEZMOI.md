@@ -124,3 +124,5 @@ Délais : les formules Standard, Rapide et Express (jours et supplément en %) s
 Photos actuelles : photos d'illustration libres de droits (Unsplash), à remplacer par vos propres perles dès que possible. Il manque encore de vraies photos pour : breloques lune, croix, main de Fatma et initiale ; perles métal or et argent.
 
 Mode atelier avancé : dans l'étape « Le motif », la cliente peut composer son enfilage bloc par bloc (par exemple 4 œil de tigre, puis 2 améthystes…). L'ordre exact part dans le message WhatsApp.
+
+Prix du mode « Ma séquence » : dans `config.js`, ligne `sequence`. `conception: 10` = +10 % dès que la cliente utilise ce mode. `paliers: [[30, 5], [50, 10], [80, 15]]` = +5 % au-delà de 30 perles, +10 % au-delà de 50, +15 % au-delà de 80 (seul le palier le plus haut compte). Ces suppléments s'affichent dans le détail du prix et dans le message WhatsApp ; le délai Rapide/Express s'ajoute ensuite.
