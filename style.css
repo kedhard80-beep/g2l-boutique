@@ -351,3 +351,28 @@ body.atelier-page .atelier .head h1{color:#4a3a28}
 
 .opt.alt{opacity:.55;border-style:dashed}
 .opt.alt:hover{opacity:1}
+
+/* Atelier immersif : l'établi occupe tout l'écran */
+body.atelier-page{background:#d9c3a0 url(img/atelier-bois.jpg) center/cover no-repeat fixed}
+body.atelier-page header nav.main,body.atelier-page .mnav,body.atelier-page footer,body.atelier-page #refbar{display:none!important}
+body.atelier-page header{background:rgba(255,250,242,.82)}
+body.atelier-page header .w{min-height:56px;max-width:none}
+body.atelier-page .atelier.w{max-width:none;padding-inline:clamp(12px,2.4vw,36px)}
+.aback{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 16px;border-radius:99px;background:rgba(255,250,242,.9);border:1px solid #e2d3bb;font-size:14px;color:#5b4630;box-shadow:0 6px 14px -10px #5a4630}
+.aback:hover{background:#fff}
+body.atelier-page .atelier .head{margin:12px auto 16px!important}
+body.atelier-page .atelier .head h1{color:#3f2f1e;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+body.atelier-page .atelier .head p{color:#4f3f2c;background:rgba(255,250,242,.7);display:inline-block;padding:6px 14px;border-radius:12px}
+body.atelier-page .atelier .head .kick{background:rgba(255,250,242,.85);padding:4px 12px;border-radius:99px}
+body.atelier-page .atl{grid-template-columns:minmax(0,1.45fr) minmax(340px,1fr);gap:clamp(14px,2vw,28px)}
+body.atelier-page .prev{top:66px;padding:10px;border-radius:22px}
+body.atelier-page .stage{aspect-ratio:3/2;max-width:none;width:100%;border-radius:16px;background:#b89a74 url(img/etabli.jpg) center/cover;box-shadow:inset 0 0 0 1px rgba(80,55,30,.25),inset 0 0 50px rgba(60,40,20,.25)}
+body.atelier-page .stage svg{max-width:none;width:auto;height:84%;filter:drop-shadow(0 6px 6px rgba(50,32,15,.28))}
+@media(max-width:900px){
+ body.atelier-page .atl{grid-template-columns:minmax(0,1fr)}
+ body.atelier-page .prev{top:56px}
+ body.atelier-page .stage{max-width:none}
+ body.atelier-page .stage svg{height:92%}
+}
+body.atelier-page .atelier .head .kick{display:none}
+body.atelier-page .atelier .head h1{font-size:clamp(30px,4vw,46px)!important;margin:0 0 6px}

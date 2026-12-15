@@ -129,7 +129,7 @@ function view(code){
  fromLink=false;let s=null;if(code){s=dec(code);if(s)fromLink=true}
  if(!s){try{s=JSON.parse(localStorage.getItem('g2l-atelier'))}catch(e){}}
  S=clean(s);brush=null;const f=fr();
- return `<div class="w atelier"><p class="crumb"><a href="#accueil">${G().t('home')}</a> · ${f?'Atelier bracelet':'Bracelet workshop'}</p>
+ return `<div class="w atelier"><a class="aback" href="#boutique">← ${f?'Retour à la boutique':'Back to the shop'}</a>
  ${fromLink?`<div class="recu"><b>${f?'Modèle reçu':'Design received'}</b> ${f?'Voici le bracelet tel qu’il a été conçu, avec l’ordre d’enfilage perle par perle.':'Here is the bracelet exactly as designed, with the bead-by-bead stringing order.'}</div>`:''}
  <div class="head" style="margin:18px auto 26px"><span class="kick">${f?'Nouveau · Atelier':'New · Workshop'}</span><h1 style="font-size:clamp(36px,5vw,56px)">${f?'Conçois ton bracelet':'Design your bracelet'}</h1><p>${f?'Choisis tes perles, tes couleurs et ton motif. Tu vois ton bracelet se composer en direct, puis Laetitia le monte à la main.':'Pick your beads, colours and pattern. Watch your bracelet come together live, then Laetitia strings it by hand.'}</p></div>
  <div class="atl"><div class="prev"><div class="stage" id="stage"></div><div class="pbar"><div><small>${f?'Prix de ce bracelet':'This bracelet’s price'}</small><b id="aprice"></b></div><div id="acount"></div></div><details class="pdet"><summary>${f?'Voir le détail du prix':'See price details'}</summary><div class="pdl"></div></details><div class="strip"></div>
