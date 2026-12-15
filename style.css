@@ -449,3 +449,9 @@ body.noscroll{overflow:hidden}
 .qa{display:inline-flex;gap:4px}
 .chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;cursor:pointer}
 .adv label.chk{display:flex!important;flex-direction:row;align-items:center;gap:10px;font-weight:500}.adv .chk input{width:20px!important;height:20px;margin:0;flex:none;accent-color:#a8864a}
+.cpr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 8px;margin-bottom:6px}
+.cpr.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.cpr img{width:34px;height:34px;object-fit:contain}
+.cpr .qn small{display:block;color:var(--soft);font-size:12px}
+.cpr button{min-width:30px;height:30px;border-radius:99px;border:1px solid var(--line);background:#faf6ef;cursor:pointer;color:#5b4630;font-size:13px;padding:0 8px}
+.cpr button.t{font:500 12.5px Jost}
