@@ -29,7 +29,8 @@ window.G2L_CONFIG = {
     lettre: 150,                                             // une perle-lettre (prénom)
     intercalaire: 100,                                       // une rondelle strass
     breloque: { coeur: 1000, etoile: 1000, trefle: 1000, initiale: 1500 },
-    fermeture: { elastique: 0, coulissant: 500 },
+    fil: { elastique: 200, cire: 300, nylon: 300, cable: 500, memoire: 700 },  // prix du fil (x2 pour un double tour)
+    fermoir: { aucun: 0, coulissant: 500, mousqueton: 600, aimante: 1000 },
     motif: { uni: 0, alterne: 0, bandes: 0, degrade: 300, centre: 200, aleatoire: 0 },
     arrondi: 100                                             // le total est arrondi à la centaine au-dessus
   },

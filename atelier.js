@@ -12,15 +12,19 @@ const FIN={facette:['Facettées brillantes','Faceted, shiny',0],mat:['Mates givr
 const MOT={uni:['Uni','Plain'],alterne:['Alterné','Alternating'],bandes:['Par bandes','Stripes'],degrade:['Dégradé','Gradient'],centre:['Perle centrale','Centre piece'],aleatoire:['Mélange libre','Free mix']};
 const SP={none:['Sans','None'],or:['Dorés','Gold'],argent:['Argentés','Silver']};
 const CH={none:['Sans','None'],coeur:['Cœur','Heart'],etoile:['Étoile','Star'],trefle:['Trèfle','Clover'],initiale:['Initiale','Initial']};
-const CL={elastique:['Élastique','Stretch'],coulissant:['Nœud coulissant','Sliding knot']};
+const FIL={elastique:['Fil élastique transparent','Clear stretch cord','#e9e4dc',1.6],cire:['Fil ciré (coton)','Waxed cotton cord','#6b4a2e',3.2],nylon:['Fil nylon tressé','Braided nylon thread','#f3efe8',2.2],cable:['Fil câblé acier','Steel beading wire','#a9adb4',1.8],memoire:['Fil à mémoire de forme','Memory wire','#9ea3aa',2]};
+const FE={aucun:['Sans fermoir (nœud caché)','No clasp (hidden knot)'],coulissant:['Nœud coulissant ajustable','Adjustable sliding knot'],mousqueton:['Fermoir mousqueton','Lobster clasp'],aimante:['Fermoir aimanté','Magnetic clasp']};
+// fermoirs possibles selon le fil
+const FEOK={elastique:['aucun'],cire:['coulissant','mousqueton'],nylon:['mousqueton','aimante'],cable:['mousqueton','aimante'],memoire:['aucun']};
+const CL=FE;
 const INSP=[['Côte d’Ivoire',"Côte d'Ivoire",{c:[6,0,8],m:'bandes'}],['Aurore','Aurora',{c:[4,19,12],m:'aleatoire',f:'facette'}],['Lagon','Lagoon',{c:[10,0],m:'alterne',sp:'argent'}],['Ébène','Ebony',{c:[1,15],m:'centre',f:'mat',sp:'or'}],['Passion','Passion',{c:[2,1],m:'alterne',f:'mat'}],['Soleil','Sunshine',{c:[7,6,2],m:'degrade'}]];
 const lab=o=>o[fr()?0:1];
-const DEF={t:'simple',w:17,s:8,f:'facette',c:[2,1],m:'alterne',sp:'or',ch:'none',n:'',cl:'elastique',o:{},r:7};
+const DEF={t:'simple',w:17,s:8,f:'facette',c:[2,1],m:'alterne',sp:'or',ch:'none',n:'',fil:'elastique',fe:'aucun',o:{},r:7};
 let S=null,brush=null,fromLink=false;
 
 const enc=s=>btoa(unescape(encodeURIComponent(JSON.stringify(s)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const dec=c=>{try{return JSON.parse(decodeURIComponent(escape(atob(c.replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){return null}};
-const clean=s=>{const d=Object.assign({},DEF,s||{});d.c=(Array.isArray(d.c)?d.c:[]).map(Number).filter(i=>COL[i]).slice(0,4);if(!d.c.length)d.c=[0];if(!TYPES[d.t])d.t='simple';if(!FIN[d.f])d.f='facette';if(!MOT[d.m])d.m='uni';if(!SP[d.sp])d.sp='none';if(!CH[d.ch])d.ch='none';if(!CL[d.cl])d.cl='elastique';d.s=[6,8,10].includes(+d.s)?+d.s:8;d.w=Math.max(12,Math.min(28,+d.w||17));d.n=String(d.n||'').toUpperCase().replace(/[^A-ZÀ-ÖØ-Ý0-9♥ ]/g,'').slice(0,10);d.o=d.o&&typeof d.o==='object'?d.o:{};return d};
+const clean=s=>{const d=Object.assign({},DEF,s||{});d.c=(Array.isArray(d.c)?d.c:[]).map(Number).filter(i=>COL[i]).slice(0,4);if(!d.c.length)d.c=[0];if(!TYPES[d.t])d.t='simple';if(!FIN[d.f])d.f='facette';if(!MOT[d.m])d.m='uni';if(!SP[d.sp])d.sp='none';if(!CH[d.ch])d.ch='none';if(d.cl==='coulissant'&&!s.fil){d.fil='cire';d.fe='coulissant'}if(!FIL[d.fil])d.fil='elastique';if(!FEOK[d.fil].includes(d.fe))d.fe=FEOK[d.fil][0];delete d.cl;d.s=[6,8,10].includes(+d.s)?+d.s:8;d.w=Math.max(12,Math.min(28,+d.w||17));d.n=String(d.n||'').toUpperCase().replace(/[^A-ZÀ-ÖØ-Ý0-9♥ ]/g,'').slice(0,10);d.o=d.o&&typeof d.o==='object'?d.o:{};return d};
 const store=()=>{try{localStorage.setItem('g2l-atelier',JSON.stringify(S))}catch(e){}};
 
 // Nombre de perles et séquence
@@ -37,7 +41,7 @@ function seq(s){
  if(s.sp!=='none'){const half=L.length?Math.ceil(L.length/2)+0.5:1.5;const cut=[mid-half,mid+half,N*0.25-0.5,N*0.75-0.5].map(x=>Math.floor(x)+1);const out=[];beads.forEach((b,i)=>{if(cut.includes(i))out.push({k:'s'});out.push(b)});return out}
  return beads}
 // Tarifs : modifiables dans config.js (bloc « atelier »)
-const TDEF={base:{simple:1500,double:2500,cheville:1500},perle:{facette:80,mat:70,pierre:150,nacre:100},taille:{6:0.8,8:1,10:1.3},couleur:{'Doré':40,'Argenté':40},lettre:150,intercalaire:100,breloque:{coeur:1000,etoile:1000,trefle:1000,initiale:1500},fermeture:{elastique:0,coulissant:500},motif:{uni:0,alterne:0,bandes:0,degrade:300,centre:200,aleatoire:0},arrondi:100};
+const TDEF={base:{simple:1500,double:2500,cheville:1500},perle:{facette:80,mat:70,pierre:150,nacre:100},taille:{6:0.8,8:1,10:1.3},couleur:{'Doré':40,'Argenté':40},lettre:150,intercalaire:100,breloque:{coeur:1000,etoile:1000,trefle:1000,initiale:1500},fil:{elastique:200,cire:300,nylon:300,cable:500,memoire:700},fermoir:{aucun:0,coulissant:500,mousqueton:600,aimante:1000},motif:{uni:0,alterne:0,bandes:0,degrade:300,centre:200,aleatoire:0},arrondi:100};
 function TAR(){const c=(window.G2L_CONFIG&&window.G2L_CONFIG.atelier)||{};const o={};for(const k in TDEF)o[k]=typeof TDEF[k]==='object'?Object.assign({},TDEF[k],c[k]||{}):(c[k]!=null?+c[k]:TDEF[k]);return o}
 function breakdown(s){const T=TAR(),f=fr(),it=seq(s),rows=[];const per=(+T.perle[s.f]||0)*(+T.taille[s.s]||1);
  rows.push([lab(TYPES[s.t])+(f?' (montage)':' (making)'),+T.base[s.t]||0]);
@@ -46,7 +50,7 @@ function breakdown(s){const T=TAR(),f=fr(),it=seq(s),rows=[];const per=(+T.perle
  const nl=it.filter(b=>b.k==='l').length;if(nl)rows.push([`${nl} ${f?'perles-lettres':'letter beads'}`,nl*T.lettre]);
  const ns=it.filter(b=>b.k==='s').length;if(ns)rows.push([`${ns} ${f?'intercalaires':'spacers'} ${lab(SP[s.sp]).toLowerCase()}`,ns*T.intercalaire]);
  if(s.ch!=='none')rows.push([(f?'Breloque ':'Charm ')+lab(CH[s.ch]).toLowerCase(),+T.breloque[s.ch]||0]);
- if(+T.fermeture[s.cl])rows.push([(f?'Fermeture ':'Closure ')+lab(CL[s.cl]).toLowerCase(),+T.fermeture[s.cl]]);
+ rows.push([lab(FIL[s.fil]),(+T.fil[s.fil]||0)*(s.t==='double'?2:1)]);if(+T.fermoir[s.fe])rows.push([lab(FE[s.fe]),+T.fermoir[s.fe]]);
  if(+T.motif[s.m])rows.push([(f?'Motif ':'Pattern ')+lab(MOT[s.m]).toLowerCase(),+T.motif[s.m]]);
  return rows.filter(r=>r[1]>0)}
 function price(s){const T=TAR();const sum=breakdown(s).reduce((a,r)=>a+r[1],0);const ar=Math.max(1,T.arrondi||1);return Math.ceil(sum/ar)*ar}
@@ -59,17 +63,19 @@ function grad(ci,f){const b=COL[ci][2],id=`g${ci}${f}`;
  return `<radialGradient id="${id}" cx="35%" cy="30%" r="75%">${st.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</radialGradient>`}
 
 // Dessin SVG du bracelet (vue de dessus)
+const TEX={};const texSrc=f=>TEX[f]||('img/perles/'+f+'.png');
+function loadTex(cb){let n=0;Object.keys(FIN).forEach(f=>{if(TEX[f]){if(++n===4)cb&&cb();return}fetch('img/perles/'+f+'.png').then(r=>r.blob()).then(b=>new Promise(ok=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.readAsDataURL(b)})).then(d=>{TEX[f]=d}).catch(()=>{}).finally(()=>{if(++n===4)cb&&cb()})})}
 function svg(s,opt={}){
  const items=seq(s),dbl=s.t==='double';const W=opt.size||400,C=W/2;
  const rings=dbl?[items.slice(0,Math.ceil(items.length/2)),items.slice(Math.ceil(items.length/2))]:[items];
  const used=new Set();items.forEach(b=>b.k==='b'&&used.add(b.c));
- let defs=[...used].map(c=>grad(c,s.f)).join('')+`<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a6"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#8f6d24"/></linearGradient><linearGradient id="silv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b9bdc4"/><stop offset="1" stop-color="#7d828a"/></linearGradient><pattern id="speck" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".9" fill="#000" opacity=".22"/><circle cx="6.5" cy="7" r=".7" fill="#fff" opacity=".35"/><circle cx="7" cy="2" r=".5" fill="#000" opacity=".18"/></pattern>`;
+ let defs=[...used].map(c=>grad(c,s.f)).join('')+`<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a6"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#8f6d24"/></linearGradient><linearGradient id="silv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b9bdc4"/><stop offset="1" stop-color="#7d828a"/></linearGradient><filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter><pattern id="speck" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".9" fill="#000" opacity=".22"/><circle cx="6.5" cy="7" r=".7" fill="#fff" opacity=".35"/><circle cx="7" cy="2" r=".5" fill="#000" opacity=".18"/></pattern>`;
  let body='',n=0;
- rings.forEach((ring,ri)=>{const R=(dbl?(ri?C*0.56:C*0.74):C*0.68);const units=ring.reduce((a,b)=>a+(b.k==='s'?.38:1),0);const step=2*Math.PI/units;const r=Math.min(R*step/2*0.97,C*0.12);
-  let a=Math.PI/2-(units/2)*step+(ring[0]&&ring[0].k==='s'?.19:.5)*step;
-  body+=`<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#cbbfa9" stroke-width="1.2"/>`;
+ rings.forEach((ring,ri)=>{const R=(dbl?(ri?C*0.56:C*0.74):C*0.68);const gap=(ri===0&&s.fe!=='aucun')?1.3:0;const bu=ring.reduce((a,b)=>a+(b.k==='s'?.38:1),0);const units=bu+gap;const step=2*Math.PI/units;const r=Math.min(R*step/2*0.97,C*0.12);
+  let a=Math.PI/2-(bu/2)*step+(ring[0]&&ring[0].k==='s'?.19:.5)*step;
+  const fc=FIL[s.fil];body+=s.fil==='elastique'?`<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#bfb7ab" stroke-opacity=".55" stroke-width="${fc[3]}"/>`:s.fil==='nylon'?`<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#d8d1c6" stroke-width="${fc[3]}" stroke-dasharray="2 1.2"/>`:s.fil==='cable'?`<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="url(#silv)" stroke-width="${fc[3]}"/>`:s.fil==='memoire'?`<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="url(#silv)" stroke-width="${fc[3]}"/><circle cx="${C}" cy="${C}" r="${R+3}" fill="none" stroke="url(#silv)" stroke-width="1.4" stroke-dasharray="40 300"/>`:`<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="${fc[2]}" stroke-width="${fc[3]}"/>`;
   ring.forEach((b,j)=>{const u=b.k==='s'?.38:1;if(j>0){const pu=ring[j-1].k==='s'?.38:1;a+=(pu/2+u/2)*step}const x=C+R*Math.cos(a),y=C+R*Math.sin(a),deg=a*180/Math.PI;const dl=opt.anim?`style="animation-delay:${(n++)*12}ms"`:'';
-   if(b.k==='b'){body+=`<g class="bd" data-i="${b.i}" ${dl}><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#g${b.c}${s.f})" stroke="${mix(COL[b.c][2],'#000000',.35)}" stroke-width=".6"/>${s.f==='pierre'?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#speck)"/>`:''}${s.f==='facette'?`<polygon points="${[0,1,2,3,4,5].map(q=>{const t=q*Math.PI/3+a;return(x+r*.55*Math.cos(t)).toFixed(1)+','+(y+r*.55*Math.sin(t)).toFixed(1)}).join(' ')}" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width=".8"/>`:''}<ellipse cx="${(x-r*.32).toFixed(1)}" cy="${(y-r*.36).toFixed(1)}" rx="${(r*(s.f==='mat'?.28:.2)).toFixed(1)}" ry="${(r*(s.f==='mat'?.18:.12)).toFixed(1)}" fill="#fff" opacity="${s.f==='mat'?.25:.75}"/></g>`}
+   if(b.k==='b'){const X=x.toFixed(1),Y=y.toFixed(1),rr=r.toFixed(1),d=(2*r).toFixed(1);body+=`<g class="bd" data-i="${b.i}" ${dl}><ellipse cx="${(x+r*.18).toFixed(1)}" cy="${(y+r*.28).toFixed(1)}" rx="${(r*.95).toFixed(1)}" ry="${(r*.9).toFixed(1)}" fill="#5a4630" opacity=".22" filter="url(#sh)"/><g style="isolation:isolate"><circle cx="${X}" cy="${Y}" r="${(r*.97).toFixed(1)}" fill="${COL[b.c][2]}"/><image href="${texSrc(s.f)}" x="${(x-r).toFixed(1)}" y="${(y-r).toFixed(1)}" width="${d}" height="${d}" transform="rotate(${s.f==='facette'?(b.i*47)%360:s.f==='pierre'?((b.i*37)%50)-25:0} ${X} ${Y})" style="mix-blend-mode:hard-light"/></g></g>`}
    else if(b.k==='l'){const z=r*1.7;body+=`<g class="bd" data-i="${b.i}" ${dl} transform="rotate(${(deg-90).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"><rect x="${(x-z/2).toFixed(1)}" y="${(y-z/2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" rx="${(z*.18).toFixed(1)}" fill="#fbfaf6" stroke="#bdb5a6" stroke-width=".8"/><text x="${x.toFixed(1)}" y="${(y+z*.17).toFixed(1)}" text-anchor="middle" font-family="Jost,Arial,sans-serif" font-weight="600" font-size="${(z*.52).toFixed(1)}" fill="#2a2622">${esc(b.ch)}</text></g>`}
    else{const g=s.sp==='or'?'gold':'silv';body+=`<g ${dl} class="bd" transform="rotate(${deg.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"><rect x="${(x-r*.2).toFixed(1)}" y="${(y-r*.78).toFixed(1)}" width="${(r*.4).toFixed(1)}" height="${(r*1.56).toFixed(1)}" rx="${(r*.16).toFixed(1)}" fill="url(#${g})"/>${[-.45,0,.45].map(q=>`<circle cx="${x.toFixed(1)}" cy="${(y+q*r).toFixed(1)}" r="${(r*.11).toFixed(1)}" fill="#fff" opacity=".9"/>`).join('')}</g>`}
   });
@@ -80,7 +86,10 @@ function svg(s,opt={}){
    else shape=`<circle cx="${cx}" cy="${(y0+k*1.2).toFixed(1)}" r="${k.toFixed(1)}" fill="${g}" stroke="#8f6d24" stroke-width=".7"/><text x="${cx}" y="${(y0+k*1.55).toFixed(1)}" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="${(k*1.1).toFixed(1)}" fill="#5b4210">${esc((s.n.replace(/[^A-ZÀ-Ý]/g,'')[0])||'G')}</text>`;
    body+=`<g class="charm"><circle cx="${cx}" cy="${y0}" r="${(k*.28).toFixed(1)}" fill="none" stroke="#a8862f" stroke-width="1.4"/>${shape}</g>`}
  });
- if(s.cl==='coulissant'){const R=dbl?C*0.74:C*0.68;body+=`<g><rect x="${C-9}" y="${(C-R-7).toFixed(1)}" width="18" height="14" rx="3" fill="#8a6a3a"/><path d="M${C-4} ${C-R-3} h8 M${C-4} ${C-R+1} h8" stroke="#d8c29a" stroke-width="1.2"/></g>`}
+ {const R=dbl?C*0.74:C*0.68,y0=C-R,cx=C;
+  if(s.fe==='coulissant')body+=`<g><rect x="${cx-11}" y="${y0-8}" width="22" height="16" rx="4" fill="${FIL[s.fil][2]}" stroke="#3e2a18" stroke-width=".8"/>${[-6,-2,2,6].map(q=>`<path d="M${cx+q} ${y0-8} v16" stroke="#3e2a18" stroke-opacity=".45" stroke-width="1"/>`).join('')}<path d="M${cx-11} ${y0+2} q-6 10 -2 18 M${cx+11} ${y0+2} q6 10 2 18" stroke="${FIL[s.fil][2]}" stroke-width="2.4" fill="none"/></g>`;
+  else if(s.fe==='mousqueton')body+=`<g><ellipse cx="${cx-6}" cy="${y0}" rx="7" ry="4.6" fill="none" stroke="url(#gold)" stroke-width="2.6"/><path d="M${cx+1} ${y0} h4" stroke="url(#gold)" stroke-width="2"/><circle cx="${cx+9}" cy="${y0}" r="3.6" fill="none" stroke="url(#gold)" stroke-width="2"/></g>`;
+  else if(s.fe==='aimante')body+=`<g><rect x="${cx-10}" y="${y0-5}" width="20" height="10" rx="5" fill="url(#gold)" stroke="#8f6d24" stroke-width=".8"/><path d="M${cx} ${y0-5} v10" stroke="#8f6d24" stroke-width="1"/></g>`;}
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${W}" width="100%" class="${opt.anim?'anim':''}" role="img" aria-label="${fr()?'Aperçu du bracelet':'Bracelet preview'}"><defs>${defs}</defs>${body}</svg>`}
 
 // Bande « ordre d'enfilage » (pour Laetitia)
@@ -93,12 +102,12 @@ function desc(s){const f=fr();const N=count(s)*(s.t==='double'?2:1);const L=[];
  if(s.sp!=='none')L.push(`${f?'Intercalaires':'Spacers'} : ${lab(SP[s.sp]).toLowerCase()}`);
  if(s.ch!=='none')L.push(`${f?'Breloque':'Charm'} : ${lab(CH[s.ch]).toLowerCase()}`);
  if(s.n)L.push(`${f?'Prénom en perles':'Name in beads'} : « ${s.n} »`);
- L.push(`${f?'Fermeture':'Closure'} : ${lab(CL[s.cl]).toLowerCase()}`);
+ L.push(`${f?'Fil':'Cord'} : ${lab(FIL[s.fil]).toLowerCase()} · ${lab(FE[s.fe]).toLowerCase()}`);
  if(Object.keys(s.o).length)L.push(f?`Retouches perle par perle : ${Object.keys(s.o).length}`:`Bead-by-bead edits: ${Object.keys(s.o).length}`);
  return L}
 
 // Image récapitulative (PNG) pour WhatsApp
-async function image(s){const cv=document.createElement('canvas');cv.width=1080;cv.height=1650;const x=cv.getContext('2d');
+async function image(s){await new Promise(r=>loadTex(r));const cv=document.createElement('canvas');cv.width=1080;cv.height=1650;const x=cv.getContext('2d');
  x.fillStyle='#fbf8f3';x.fillRect(0,0,1080,1350);x.fillStyle='#f2ebe0';x.fillRect(0,0,1080,150);
  x.fillStyle='#a8864a';x.font='600 46px "Cormorant Garamond",Georgia,serif';x.textAlign='center';x.fillText(fr()?'Bracelet sur mesure · G2L Services':'Custom bracelet · G2L Services',540,92);
  const src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(s,{size:400}));const im=new Image();await new Promise((ok,ko)=>{im.onload=ok;im.onerror=ko;im.src=src});x.drawImage(im,240,170,600,600);
@@ -135,9 +144,11 @@ function view(code){
    <p class="lbl">${f?'Intercalaires (rondelles strass)':'Spacers (rhinestone rondelles)'}</p><div class="row2">${Object.keys(SP).map(k=>chip('sp',k,lab(SP[k]),S.sp===k)).join('')}</div>
    <p class="lbl">${f?'Breloque':'Charm'}</p><div class="row2">${Object.keys(CH).map(k=>chip('ch',k,lab(CH[k]),S.ch===k)).join('')}</div>
    <label for="an">${f?'Prénom ou mot en perles-lettres (facultatif)':'Name or word in letter beads (optional)'}</label><input id="an" maxlength="10" value="${esc(S.n)}" placeholder="${f?'AWA, MAMAN…':'AWA, MUM…'}" autocomplete="off">
-   <p class="lbl">${f?'Fermeture':'Closure'}</p><div class="row2">${Object.keys(CL).map(k=>chip('cl',k,lab(CL[k]),S.cl===k)).join('')}</div></section>
-  <section><h3><b>6</b>${f?'Retouche perle par perle':'Bead-by-bead touch-up'}</h3><p class="tip" style="margin-top:0">${f?'Choisissez une couleur, puis touchez une perle sur l’aperçu pour la changer.':'Pick a colour, then tap a bead on the preview to change it.'}</p><div class="pal" id="brush"></div><button type="button" class="opt" id="unbrush">${f?'Effacer mes retouches':'Clear my edits'}</button></section>
- <section class="mobacts"><h3><b>7</b>${f?'Je valide mon bracelet':'I confirm my bracelet'}</h3><p class="mtot"></p><div class="pdl"></div><div class="strip"></div>${acts()}</section>
+   </section>
+  <section><h3><b>6</b>${f?'Le fil et le fermoir':'Cord and clasp'}</h3><p class="tip" style="margin-top:0">${f?'Le fil sur lequel Laetitia enfile vos perles.':'The cord Laetitia strings your beads on.'}</p><div class="fils">${Object.keys(FIL).map(k=>`<button type="button" class="fil ${S.fil===k?'on':''}" data-set="fil" data-v="${k}"><span class="cord ${k}"></span>${lab(FIL[k])}<small>${G().fmt(TAR().fil[k]||0)}</small></button>`).join('')}</div>
+   <p class="lbl">${f?'Fermoir':'Clasp'}</p><div class="row2" id="fes"></div></section>
+  <section><h3><b>7</b>${f?'Retouche perle par perle':'Bead-by-bead touch-up'}</h3><p class="tip" style="margin-top:0">${f?'Choisissez une couleur, puis touchez une perle sur l’aperçu pour la changer.':'Pick a colour, then tap a bead on the preview to change it.'}</p><div class="pal" id="brush"></div><button type="button" class="opt" id="unbrush">${f?'Effacer mes retouches':'Clear my edits'}</button></section>
+ <section class="mobacts"><h3><b>8</b>${f?'Je valide mon bracelet':'I confirm my bracelet'}</h3><p class="mtot"></p><div class="pdl"></div><div class="strip"></div>${acts()}</section>
  </div></div></div>`}
 
 function acts(){const f=fr();return `<div class="acts2"><button class="btn full" type="button" data-act="add">${G().t('add')}</button><button class="btn wa full" type="button" data-act="send">${G().icons.wa}${f?'Envoyer mon modèle à Laetitia':'Send my design to Laetitia'}</button><div class="mini"><button type="button" class="btn line" data-act="img">${f?'Télécharger l’image':'Download image'}</button><button type="button" class="btn line" data-act="link">${f?'Copier le lien':'Copy link'}</button></div></div>`}
@@ -146,19 +157,19 @@ function draw(anim){const f=fr();$('#stage').innerHTML=svg(S,{anim});$('#aprice'
  $('#pal').innerHTML=COL.map((_,i)=>bead(i,S.c.includes(i)?S.c.indexOf(i)+1:false,`data-col="${i}"`)).join('');
  $('#brush').innerHTML=COL.map((_,i)=>bead(i,brush===i,`data-br="${i}"`)).join('');
  $('#wl').textContent=S.t==='cheville'?(f?'cheville':'ankle'):(f?'poignet':'wrist');$('#wv').textContent=S.w+' cm';
- document.querySelectorAll('[data-set]').forEach(b=>b.classList.toggle('on',String(S[b.dataset.set])===b.dataset.v));
+ $('#fes').innerHTML=Object.keys(FE).map(k=>{const ok=FEOK[S.fil].includes(k);return `<button type="button" class="opt ${S.fe===k?'on':''}" data-set="fe" data-v="${k}" ${ok?'':'disabled'}>${lab(FE[k])}${+TAR().fermoir[k]?' · +'+G().fmt(TAR().fermoir[k]):''}</button>`}).join('');document.querySelectorAll('[data-set]').forEach(b=>b.classList.toggle('on',String(S[b.dataset.set])===b.dataset.v));
  const sh=$('#shuf');if(sh)sh.hidden=S.m!=='aleatoire';$('#stage').classList.toggle('painting',brush!=null);store()}
 const $=q=>document.querySelector(q);
-function init(){const root=$('.atelier');if(!root)return;draw(true);
+function init(){const root=$('.atelier');if(!root)return;draw(true);loadTex(()=>{if($('.atelier'))draw()});
  root.addEventListener('click',async e=>{const t=e.target.closest('button,g.bd');if(!t)return;
-  if(t.dataset.set){const k=t.dataset.set;let v=t.dataset.v;if(k==='s')v=+v;const struct=['t','s'].includes(k);if(k==='t'){S.w=v==='cheville'?Math.max(S.w,23):(S.w>22?17:S.w)}S[k]=v;if(struct)S.o={};draw(struct);return}
+  if(t.dataset.set){const k=t.dataset.set;let v=t.dataset.v;if(k==='s')v=+v;const struct=['t','s'].includes(k);if(k==='t'){S.w=v==='cheville'?Math.max(S.w,23):(S.w>22?17:S.w)}S[k]=v;if(k==='fil'&&!FEOK[v].includes(S.fe))S.fe=FEOK[v][0];if(struct)S.o={};draw(struct);return}
   if(t.dataset.col!=null){const i=+t.dataset.col;if(S.c.includes(i)){if(S.c.length>1)S.c=S.c.filter(x=>x!==i)}else{S.c=S.c.concat(i).slice(-4)}draw();return}
   if(t.dataset.insp!=null){const p=INSP[+t.dataset.insp][2];Object.assign(S,{f:S.f,sp:'none'},p);S.o={};draw(true);return}
   if(t.dataset.br!=null){const i=+t.dataset.br;brush=brush===i?null:i;draw();return}
   if(t.id==='unbrush'){S.o={};brush=null;draw();return}
   if(t.id==='shuf'){S.r=Math.floor(Math.random()*9999);S.o={};draw(true);return}
   if(t.matches('g.bd')&&brush!=null&&t.dataset.i!=null){S.o[t.dataset.i]=brush;draw();return}
-  if(t.dataset.act==='add'){let thumb='';try{const cv=document.createElement('canvas');cv.width=cv.height=240;const im=new Image();await new Promise((ok,ko)=>{im.onload=ok;im.onerror=ko;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(S,{size:400}))});const x=cv.getContext('2d');x.fillStyle='#f2ebe0';x.fillRect(0,0,240,240);x.drawImage(im,0,0,240,240);thumb=cv.toDataURL('image/jpeg',.8)}catch(err){}
+  if(t.dataset.act==='add'){let thumb='';await new Promise(r=>loadTex(r));try{const cv=document.createElement('canvas');cv.width=cv.height=240;const im=new Image();await new Promise((ok,ko)=>{im.onload=ok;im.onerror=ko;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(S,{size:400}))});const x=cv.getContext('2d');x.fillStyle='#f2ebe0';x.fillRect(0,0,240,240);x.drawImage(im,0,0,240,240);thumb=cv.toDataURL('image/jpeg',.8)}catch(err){}
    G().addCustom({id:'brc-'+Date.now(),brc:JSON.parse(JSON.stringify(S)),price:price(S),q:1,img:thumb,desc:desc(S).join(' · '),link:link(S)});return}
   if(t.dataset.act==='send'){const txt=waText(S);let shared=false;try{const blob=await image(S);const file=new File([blob],'bracelet-g2l.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:txt});shared=true}}catch(err){if(err&&err.name==='AbortError')return}
    if(!shared){const u=G().wa(txt);window.open(u,'_blank')||(location.href=u)}return}

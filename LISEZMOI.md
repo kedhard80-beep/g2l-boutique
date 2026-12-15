@@ -65,6 +65,21 @@ Exemples :
 - une perle facettée de 8 mm coûte 80 FCFA → changez `facette: 80` ;
 - une perle en pierre naturelle coûte 200 FCFA → `pierre: 200` ;
 - les perles dorées coûtent 60 FCFA de plus → `"Doré": 60` ;
-- le montage d'un double tour coûte 3 000 FCFA → `double: 3000`.
+- le montage d'un double tour coûte 3 000 FCFA → `double: 3000` ;
+- le fil ciré coûte 400 FCFA → `cire: 400` ; le fermoir aimanté 1 200 FCFA → `aimante: 1200`.
 
 Les prix actuels sont des exemples : à remplacer par les vrais tarifs de Laetitia.
+
+### Le fil et le fermoir
+
+La cliente choisit le fil (élastique transparent, ciré en coton, nylon tressé, câblé acier, mémoire de forme) puis un fermoir compatible :
+- fil élastique ou à mémoire de forme : sans fermoir ;
+- fil ciré : nœud coulissant ajustable ou mousqueton ;
+- fil nylon ou câblé : mousqueton ou fermoir aimanté.
+
+### Les photos des perles de l'atelier
+
+Les perles de l'atelier sont de vraies photos (dossier `img/perles/`) colorées automatiquement selon la couleur choisie : `facette.png`, `mat.png`, `pierre.png`, `nacre.png`.
+Pour utiliser les photos de Laetitia : une photo de perle blanche ou claire, bien ronde, en gros plan, recadrée en carré ; remplacez le fichier du même nom.
+
+Photos d'origine (Unsplash, licence libre) : cristal facetté `photo-1600119612651`, sphère blanche `photo-1604065619075`, sphère de pierre `photo-1661120830843`, perle `photo-1611444111920`.
