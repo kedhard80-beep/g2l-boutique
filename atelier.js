@@ -268,7 +268,7 @@ function init(){const root=$('.atelier');if(!root)return;initDrag();draw(true);l
   if(t.dataset.cpm||t.dataset.cpp){const id=t.dataset.cpm||t.dataset.cpp,CP=chPos(S),N=count(S);S.cp[id]=(CP[id]+(t.dataset.cpm?-1:1)+N)%N;active=id;draw();return}
   if(t.dataset.cok){const CP=chPos(S);if(active)S.cp[active]=CP[active];active=null;G().toast(fr()?'Position de la breloque validée':'Charm position confirmed');draw();return}
   if(t.dataset.cpa){delete S.cp[t.dataset.cpa];draw();return}
-  if(t.dataset.cpt){active=t.dataset.cpt;placing=placing===t.dataset.cpt?null:t.dataset.cpt;brush=null;if(placing){G().toast(fr()?'Touchez la perle où accrocher la breloque':'Tap the bead to hang the charm on');document.querySelector('#stage').scrollIntoView({block:'center',behavior:'smooth'})}draw();return}
+  if(t.dataset.cpt){active=t.dataset.cpt;placing=placing===t.dataset.cpt?null:t.dataset.cpt;brush=null;if(placing){G().toast(fr()?'Faites glisser la breloque, ou touchez une perle':'Drag the charm, or tap a bead');document.querySelector('#stage').scrollIntoView({block:'center',behavior:'smooth'})}draw();return}
   if(placing&&t.matches('g.bd')&&t.dataset.i!=null){S.cp[placing]=(+t.dataset.i)%count(S);placing=null;draw();return}
   if(t.dataset.chn){S.ch=[];draw();return}
   if(t.dataset.chx){const id=t.dataset.chx;if(S.ch.includes(id)){S.ch=S.ch.filter(x=>x!==id);delete S.cp[id];if(active===id)active=null}else if(S.ch.length<5){S.ch=S.ch.concat(id);active=id;setTimeout(()=>{const st=$('#stage');if(st&&st.getBoundingClientRect().top<0)st.scrollIntoView({block:'center',behavior:'smooth'})},50)}else G().toast(fr()?'5 breloques au maximum':'5 charms maximum');draw();return}
