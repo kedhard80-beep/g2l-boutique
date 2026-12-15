@@ -491,3 +491,15 @@ body.noscroll{overflow:hidden}
 .propill{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:8px 14px;border-radius:30px;border:1.5px solid #7fb3ad;background:#eaf5f3;color:#2c6862;font:inherit;font-size:14px;cursor:pointer}
 .adv{border-color:#9cc6c0!important;background:rgba(236,246,244,.9)!important}
 .adv summary{color:#2c6862!important}
+/* Perles-lettres : rondes ou dés, en image (v32) */
+.lfs{display:flex;gap:12px;flex-wrap:wrap;margin:4px 0 6px}
+.lft{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:118px;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font:inherit;cursor:pointer;color:var(--ink)}
+.lft.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(168,134,74,.15)}
+.lft b{font-size:15px}.lft small{color:var(--gold);font-size:13px}
+.lbd{width:46px;height:46px;display:grid;place-items:center;font:700 22px/1 Jost,sans-serif;color:#3a2a1a;box-shadow:inset -4px -6px 10px rgba(0,0,0,.18),inset 4px 5px 8px rgba(255,255,255,.55),0 3px 6px rgba(60,40,20,.22)}
+.lbd.rond{border-radius:50%}.lbd.cube{border-radius:7px}
+.lbd.m-bois{background:url(img/perles/bois.png) center/cover,#c99c66}
+.lbd.m-blanc{background:radial-gradient(circle at 35% 30%,#fff,#f1ece4 55%,#d9d0c3);color:#3b3733}
+.lbd.m-or{background:radial-gradient(circle at 35% 30%,#fff3c4,#d8b25a 55%,#a5802f);color:#4a3510}
+.qlet{margin:14px 0 10px;padding:12px;border-radius:14px;background:#fff;border:1px dashed #9cc6c0}
+.qlet input{width:100%}
