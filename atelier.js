@@ -109,9 +109,9 @@ function desc(s){const f=fr();const N=count(s)*(s.t==='double'?2:1);const L=[];
 
 // Image récapitulative (PNG) pour WhatsApp
 async function image(s){await new Promise(r=>loadTex(r));const cv=document.createElement('canvas');cv.width=1080;cv.height=1650;const x=cv.getContext('2d');
- x.fillStyle='#fbf8f3';x.fillRect(0,0,1080,1350);x.fillStyle='#f2ebe0';x.fillRect(0,0,1080,150);
+ x.fillStyle='#fbf8f3';x.fillRect(0,0,1080,1650);x.fillStyle='#f2ebe0';x.fillRect(0,0,1080,150);
  x.fillStyle='#a8864a';x.font='600 46px "Cormorant Garamond",Georgia,serif';x.textAlign='center';x.fillText(fr()?'Bracelet sur mesure · G2L Services':'Custom bracelet · G2L Services',540,92);
- const src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(s,{size:400}));const im=new Image();await new Promise((ok,ko)=>{im.onload=ok;im.onerror=ko;im.src=src});x.drawImage(im,240,170,600,600);
+ const src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(s,{size:400}));const im=new Image();await new Promise((ok,ko)=>{im.onload=ok;im.onerror=ko;im.src=src});try{const bg=new Image();await new Promise((ok,ko)=>{bg.onload=ok;bg.onerror=ko;bg.src='img/atelier-bois.jpg'});x.save();x.beginPath();x.roundRect?x.roundRect(200,165,680,680,36):x.rect(200,165,680,680);x.clip();x.drawImage(bg,200,165,680,680);x.restore()}catch(e){}x.drawImage(im,240,190,600,600);
  // bande d'enfilage
  const it=seq(s);const per=Math.min(30,it.length);const bw=Math.min(32,960/per);let px=60,py=800;x.textAlign='left';x.fillStyle='#7a726a';x.font='500 24px Jost,Arial,sans-serif';x.fillText(fr()?"Ordre d'enfilage":'Stringing order',60,py-14);
  it.forEach((b,j)=>{if(j&&j%per===0){px=60;py+=bw+10}const cx=px+bw/2,cy=py+bw/2;if(b.k==='b'){const g=x.createRadialGradient(cx-bw*.15,cy-bw*.18,1,cx,cy,bw/2);g.addColorStop(0,mix(COL[b.c][2],'#ffffff',.55));g.addColorStop(.6,COL[b.c][2]);g.addColorStop(1,mix(COL[b.c][2],'#000000',.3));x.fillStyle=g;x.beginPath();x.arc(cx,cy,bw/2-1,0,7);x.fill()}else if(b.k==='l'){x.fillStyle='#fff';x.strokeStyle='#bdb5a6';x.fillRect(px+1,py+1,bw-2,bw-2);x.strokeRect(px+1,py+1,bw-2,bw-2);x.fillStyle='#2a2622';x.font=`600 ${bw*.55}px Jost,Arial`;x.textAlign='center';x.fillText(b.ch,cx,cy+bw*.2);x.textAlign='left'}else{x.fillStyle=s.sp==='or'?'#c9a24a':'#b9bdc4';x.fillRect(cx-3,py+3,6,bw-6)}px+=bw});

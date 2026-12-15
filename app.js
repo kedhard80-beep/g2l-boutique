@@ -93,7 +93,7 @@ function route(){const h=(location.hash||'#accueil').slice(1);let k=h,html;
  else if(V[h]&&!['avisBlock','accueil'].includes(h)){html=V[h]()}
  else if(h==='avis'){k='parrainage';html=V.parrainage()}
  else{k='accueil';html=V.accueil()}
- app.innerHTML=html;{const pp=h.startsWith('produit-')&&by(h.slice(8));document.body.classList.toggle('cuisine',h==='boutique-saveurs'||(pp&&pp.categorie==='saveurs'))}document.querySelectorAll('[data-n]').forEach(a=>a.classList.toggle('on',a.dataset.n===k));
+ app.innerHTML=html;{const pp=h.startsWith('produit-')&&by(h.slice(8));document.body.classList.toggle('atelier-page',h==='atelier'||h.startsWith('atelier-'));document.body.classList.toggle('cuisine',h==='boutique-saveurs'||(pp&&pp.categorie==='saveurs'))}document.querySelectorAll('[data-n]').forEach(a=>a.classList.toggle('on',a.dataset.n===k));
  if(h==='apropos'){const e=document.getElementById('apropos');e&&e.scrollIntoView()}else if(h==='avis'){const e=document.getElementById('avis-sec');e&&e.scrollIntoView()}else window.scrollTo(0,0);
  const p=h.startsWith('produit-')&&by(h.slice(8));document.title=p?`${L(p,'nom')} · G2L Services`:'G2L Services · '+(FR(lang)?'Perles faites main, marinades et épices maison':'Handmade beads, marinades and spices');
  if($('#list')){drawList(h.startsWith('boutique-')?h.slice(9):'');$('#q').oninput=()=>drawList(h.startsWith('boutique-')?h.slice(9):'')}
