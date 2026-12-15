@@ -503,3 +503,9 @@ body.noscroll{overflow:hidden}
 .lbd.m-or{background:radial-gradient(circle at 35% 30%,#fff3c4,#d8b25a 55%,#a5802f);color:#4a3510}
 .qlet{margin:14px 0 10px;padding:12px;border-radius:14px;background:#fff;border:1px dashed #9cc6c0}
 .qlet input{width:100%}
+/* Séquence : explication claire (v34) */
+.qinfo{margin:8px 0 6px;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.45}
+.qinfo.ok{background:#e8f4ef;color:#2c6862;border:1px solid #b9dcd2}
+.qinfo.warn{background:#fff6e6;color:#6b4c14;border:1px solid #ecd39f}
+.qbtns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.arecap{margin:4px 0 8px;font-size:14px;color:var(--soft);line-height:1.45}.arecap b{color:var(--ink);font-weight:600}
