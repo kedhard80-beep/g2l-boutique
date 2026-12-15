@@ -336,3 +336,8 @@ nav.main a{white-space:nowrap}@media(max-width:1180px){nav.main{gap:18px;font-si
 .mb.pierre{background:#8a7a6a url(img/perles/pierre.png) center/cover;background-blend-mode:hard-light;box-shadow:none}
 .mb.nacre{background:#efe6dc url(img/perles/nacre.png) center/cover;background-blend-mode:hard-light}
 .sw{background-blend-mode:hard-light!important}
+
+.sw{border:0;box-shadow:0 2px 4px -1px #5a463066,0 0 0 1px #0000}
+.sw.on{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--gold)}
+.strip i{box-shadow:0 1px 2px -1px #5a463088}
+.strip i.lt,.strip i.sp{background-blend-mode:normal}
