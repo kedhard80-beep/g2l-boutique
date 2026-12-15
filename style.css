@@ -478,3 +478,5 @@ body.noscroll{overflow:hidden}
 .crs{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 66px)/4);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
 .crs>.card{scroll-snap-align:start}
 @media(max-width:760px){.crs{grid-auto-columns:46%;gap:14px}.crh h3{font-size:22px}}
+.sel .limit{flex-basis:100%;margin:6px 0 0;padding:8px 12px;border-radius:12px;background:#fbf3e4;border:1px solid var(--gold2);font-size:14px;color:var(--ink)}
+.sel .limit .lnk{font-weight:600}
