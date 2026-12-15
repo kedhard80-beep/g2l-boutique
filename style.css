@@ -313,3 +313,10 @@ svg.anim g.bd{animation:enfile .35s both}
 }
 @media(max-width:900px){.fin small{padding-left:0;margin-top:0}}
 nav.main a{white-space:nowrap}@media(max-width:1180px){nav.main{gap:18px;font-size:14.5px}}@media(max-width:1000px){nav.main{gap:12px;font-size:13.5px}.brand small{display:none}}
+.pdet{margin:4px 4px 10px;font-size:14px}
+.pdet summary{cursor:pointer;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.pdl{display:grid;gap:4px;margin-top:8px;font-size:13.5px;color:var(--soft)}
+.pdl div{display:flex;justify-content:space-between;gap:12px}
+.pdl .tot{border-top:1px solid var(--line);padding-top:6px;margin-top:2px;color:var(--ink);font-weight:600}
+.mtot{font:600 24px "Cormorant Garamond",serif;color:var(--gold);margin:0 0 8px}
+.mobacts .pdl{margin-bottom:14px}

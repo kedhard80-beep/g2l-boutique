@@ -36,7 +36,20 @@ function seq(s){
  // intercalaires : de part et d'autre du centre et aux quarts
  if(s.sp!=='none'){const half=L.length?Math.ceil(L.length/2)+0.5:1.5;const cut=[mid-half,mid+half,N*0.25-0.5,N*0.75-0.5].map(x=>Math.floor(x)+1);const out=[];beads.forEach((b,i)=>{if(cut.includes(i))out.push({k:'s'});out.push(b)});return out}
  return beads}
-function price(s){let p=TYPES[s.t][2]+FIN[s.f][2]+(s.s===10?500:0)+(s.sp!=='none'?500:0)+(s.ch!=='none'?1000:0)+Math.max(0,s.n.replace(/ /g,'').length-6)*200;return Math.round(p/500)*500}
+// Tarifs : modifiables dans config.js (bloc « atelier »)
+const TDEF={base:{simple:1500,double:2500,cheville:1500},perle:{facette:80,mat:70,pierre:150,nacre:100},taille:{6:0.8,8:1,10:1.3},couleur:{'Doré':40,'Argenté':40},lettre:150,intercalaire:100,breloque:{coeur:1000,etoile:1000,trefle:1000,initiale:1500},fermeture:{elastique:0,coulissant:500},motif:{uni:0,alterne:0,bandes:0,degrade:300,centre:200,aleatoire:0},arrondi:100};
+function TAR(){const c=(window.G2L_CONFIG&&window.G2L_CONFIG.atelier)||{};const o={};for(const k in TDEF)o[k]=typeof TDEF[k]==='object'?Object.assign({},TDEF[k],c[k]||{}):(c[k]!=null?+c[k]:TDEF[k]);return o}
+function breakdown(s){const T=TAR(),f=fr(),it=seq(s),rows=[];const per=(+T.perle[s.f]||0)*(+T.taille[s.s]||1);
+ rows.push([lab(TYPES[s.t])+(f?' (montage)':' (making)'),+T.base[s.t]||0]);
+ const nb={};it.forEach(b=>{if(b.k==='b')nb[b.c]=(nb[b.c]||0)+1});
+ Object.keys(nb).forEach(c=>{const sup=+T.couleur[COL[c][0]]||0;rows.push([`${nb[c]} ${f?'perles':'beads'} ${cn(+c).toLowerCase()} (${s.s} mm, ${lab(FIN[s.f]).toLowerCase()})`,Math.round(nb[c]*(per+sup))])});
+ const nl=it.filter(b=>b.k==='l').length;if(nl)rows.push([`${nl} ${f?'perles-lettres':'letter beads'}`,nl*T.lettre]);
+ const ns=it.filter(b=>b.k==='s').length;if(ns)rows.push([`${ns} ${f?'intercalaires':'spacers'} ${lab(SP[s.sp]).toLowerCase()}`,ns*T.intercalaire]);
+ if(s.ch!=='none')rows.push([(f?'Breloque ':'Charm ')+lab(CH[s.ch]).toLowerCase(),+T.breloque[s.ch]||0]);
+ if(+T.fermeture[s.cl])rows.push([(f?'Fermeture ':'Closure ')+lab(CL[s.cl]).toLowerCase(),+T.fermeture[s.cl]]);
+ if(+T.motif[s.m])rows.push([(f?'Motif ':'Pattern ')+lab(MOT[s.m]).toLowerCase(),+T.motif[s.m]]);
+ return rows.filter(r=>r[1]>0)}
+function price(s){const T=TAR();const sum=breakdown(s).reduce((a,r)=>a+r[1],0);const ar=Math.max(1,T.arrondi||1);return Math.ceil(sum/ar)*ar}
 
 // Couleurs utilitaires
 const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -85,7 +98,7 @@ function desc(s){const f=fr();const N=count(s)*(s.t==='double'?2:1);const L=[];
  return L}
 
 // Image récapitulative (PNG) pour WhatsApp
-async function image(s){const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d');
+async function image(s){const cv=document.createElement('canvas');cv.width=1080;cv.height=1650;const x=cv.getContext('2d');
  x.fillStyle='#fbf8f3';x.fillRect(0,0,1080,1350);x.fillStyle='#f2ebe0';x.fillRect(0,0,1080,150);
  x.fillStyle='#a8864a';x.font='600 46px "Cormorant Garamond",Georgia,serif';x.textAlign='center';x.fillText(fr()?'Bracelet sur mesure · G2L Services':'Custom bracelet · G2L Services',540,92);
  const src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(s,{size:400}));const im=new Image();await new Promise((ok,ko)=>{im.onload=ok;im.onerror=ko;im.src=src});x.drawImage(im,240,170,600,600);
@@ -94,11 +107,11 @@ async function image(s){const cv=document.createElement('canvas');cv.width=1080;
  it.forEach((b,j)=>{if(j&&j%per===0){px=60;py+=bw+10}const cx=px+bw/2,cy=py+bw/2;if(b.k==='b'){const g=x.createRadialGradient(cx-bw*.15,cy-bw*.18,1,cx,cy,bw/2);g.addColorStop(0,mix(COL[b.c][2],'#ffffff',.55));g.addColorStop(.6,COL[b.c][2]);g.addColorStop(1,mix(COL[b.c][2],'#000000',.3));x.fillStyle=g;x.beginPath();x.arc(cx,cy,bw/2-1,0,7);x.fill()}else if(b.k==='l'){x.fillStyle='#fff';x.strokeStyle='#bdb5a6';x.fillRect(px+1,py+1,bw-2,bw-2);x.strokeRect(px+1,py+1,bw-2,bw-2);x.fillStyle='#2a2622';x.font=`600 ${bw*.55}px Jost,Arial`;x.textAlign='center';x.fillText(b.ch,cx,cy+bw*.2);x.textAlign='left'}else{x.fillStyle=s.sp==='or'?'#c9a24a':'#b9bdc4';x.fillRect(cx-3,py+3,6,bw-6)}px+=bw});
  // descriptif
  let ty=py+bw+60;x.fillStyle='#3b3733';x.font='500 30px Jost,Arial,sans-serif';desc(s).forEach(l=>{x.fillText(l,60,ty);ty+=44});
- x.fillStyle='#a8864a';x.font='600 40px Jost,Arial,sans-serif';x.fillText((fr()?'Prix indicatif : ':'Indicative price: ')+G().fmt(price(s)),60,ty+16);
+ x.fillStyle='#7a726a';x.font='400 24px Jost,Arial,sans-serif';breakdown(s).forEach(([l,v])=>{x.fillText(l+' : '+G().fmt(v),60,ty);ty+=34});ty+=10;x.fillStyle='#a8864a';x.font='600 40px Jost,Arial,sans-serif';x.fillText((fr()?'Prix : ':'Price: ')+G().fmt(price(s)),60,ty+16);
  return new Promise(r=>cv.toBlob(r,'image/png'))}
 
 function link(s){return G().BASE+'#atelier-'+enc(s)}
-function waText(s){const f=fr();return `${f?'Bonjour Laetitia, voici le bracelet que j’ai conçu dans l’atelier G2L':'Hello Laetitia, here is the bracelet I designed in the G2L workshop'} :\n• ${desc(s).join('\n• ')}\n${f?'Ordre d’enfilage':'Stringing order'} : ${runs(s)}\n${f?'Prix indicatif':'Indicative price'} : ${G().fmt(price(s))}\n${f?'Voir le bracelet en image':'See the bracelet'} : ${link(s)}`}
+function waText(s){const f=fr();return `${f?'Bonjour Laetitia, voici le bracelet que j’ai conçu dans l’atelier G2L':'Hello Laetitia, here is the bracelet I designed in the G2L workshop'} :\n• ${desc(s).join('\n• ')}\n${f?'Ordre d’enfilage':'Stringing order'} : ${runs(s)}\n${f?'Détail du prix':'Price details'} :\n${breakdown(s).map(([l,v])=>`   - ${l} : ${G().fmt(v)}`).join('\n')}\n${f?'Prix total':'Total price'} : ${G().fmt(price(s))}\n${f?'Voir le bracelet en image':'See the bracelet'} : ${link(s)}`}
 
 // Vue
 function chip(group,val,label,on){return `<button type="button" class="opt ${on?'on':''}" data-set="${group}" data-v="${esc(val)}">${label}</button>`}
@@ -109,12 +122,12 @@ function view(code){
  return `<div class="w atelier"><p class="crumb"><a href="#accueil">${G().t('home')}</a> · ${f?'Atelier bracelet':'Bracelet workshop'}</p>
  ${fromLink?`<div class="recu"><b>${f?'Modèle reçu':'Design received'}</b> ${f?'Voici le bracelet tel qu’il a été conçu, avec l’ordre d’enfilage perle par perle.':'Here is the bracelet exactly as designed, with the bead-by-bead stringing order.'}</div>`:''}
  <div class="head" style="margin:18px auto 26px"><span class="kick">${f?'Nouveau · Atelier':'New · Workshop'}</span><h1 style="font-size:clamp(36px,5vw,56px)">${f?'Conçois ton bracelet':'Design your bracelet'}</h1><p>${f?'Choisis tes perles, tes couleurs et ton motif. Tu vois ton bracelet se composer en direct, puis Laetitia le monte à la main.':'Pick your beads, colours and pattern. Watch your bracelet come together live, then Laetitia strings it by hand.'}</p></div>
- <div class="atl"><div class="prev"><div class="stage" id="stage"></div><div class="pbar"><div><small>${f?'Prix indicatif':'Indicative price'}</small><b id="aprice"></b></div><div id="acount"></div></div><div class="strip"></div>
+ <div class="atl"><div class="prev"><div class="stage" id="stage"></div><div class="pbar"><div><small>${f?'Prix de ce bracelet':'This bracelet’s price'}</small><b id="aprice"></b></div><div id="acount"></div></div><details class="pdet"><summary>${f?'Voir le détail du prix':'See price details'}</summary><div class="pdl"></div></details><div class="strip"></div>
   ${acts()}</div>
  <div class="opts2">
   <section><h3><b>1</b>${f?'Le modèle':'The style'}</h3><div class="row2">${Object.keys(TYPES).map(k=>chip('t',k,lab(TYPES[k]),S.t===k)).join('')}</div>
    <label for="aw">${f?'Tour de':'Size of'} <span id="wl"></span> : <b id="wv"></b></label><input type="range" id="aw" min="12" max="28" step="0.5" value="${S.w}"><p class="tip">${f?'Mesurez avec un mètre ruban ou une ficelle, sans serrer.':'Measure with a tape or a string, without tightening.'}</p></section>
-  <section><h3><b>2</b>${f?'Les perles':'The beads'}</h3><div class="row2">${[6,8,10].map(v=>chip('s',v,v+' mm',S.s===v)).join('')}</div><div class="fins">${Object.keys(FIN).map(k=>`<button type="button" class="fin ${S.f===k?'on':''}" data-set="f" data-v="${k}"><span class="mb ${k}"></span>${lab(FIN[k])}${FIN[k][2]?`<small>+${G().fmt(FIN[k][2])}</small>`:''}</button>`).join('')}</div></section>
+  <section><h3><b>2</b>${f?'Les perles':'The beads'}</h3><div class="row2">${[6,8,10].map(v=>chip('s',v,v+' mm',S.s===v)).join('')}</div><div class="fins">${Object.keys(FIN).map(k=>`<button type="button" class="fin ${S.f===k?'on':''}" data-set="f" data-v="${k}"><span class="mb ${k}"></span>${lab(FIN[k])}<small>${G().fmt(TAR().perle[k]||0)} / ${fr()?'perle':'bead'}</small></button>`).join('')}</div></section>
   <section><h3><b>3</b>${f?'Les couleurs':'The colours'} <small>${f?'(jusqu’à 4, dans l’ordre)':'(up to 4, in order)'}</small></h3><div class="pal" id="pal"></div>
    <p class="tip">${f?'Inspirations :':'Ideas:'}</p><div class="row2">${INSP.map((p,i)=>`<button type="button" class="opt" data-insp="${i}">${lab(p)}</button>`).join('')}</div></section>
   <section><h3><b>4</b>${f?'Le motif':'The pattern'}</h3><div class="row2">${Object.keys(MOT).map(k=>chip('m',k,lab(MOT[k]),S.m===k)).join('')}</div><button type="button" class="opt" id="shuf" ${S.m==='aleatoire'?'':'hidden'}>🎲 ${f?'Nouveau mélange':'New mix'}</button></section>
@@ -124,12 +137,12 @@ function view(code){
    <label for="an">${f?'Prénom ou mot en perles-lettres (facultatif)':'Name or word in letter beads (optional)'}</label><input id="an" maxlength="10" value="${esc(S.n)}" placeholder="${f?'AWA, MAMAN…':'AWA, MUM…'}" autocomplete="off">
    <p class="lbl">${f?'Fermeture':'Closure'}</p><div class="row2">${Object.keys(CL).map(k=>chip('cl',k,lab(CL[k]),S.cl===k)).join('')}</div></section>
   <section><h3><b>6</b>${f?'Retouche perle par perle':'Bead-by-bead touch-up'}</h3><p class="tip" style="margin-top:0">${f?'Choisissez une couleur, puis touchez une perle sur l’aperçu pour la changer.':'Pick a colour, then tap a bead on the preview to change it.'}</p><div class="pal" id="brush"></div><button type="button" class="opt" id="unbrush">${f?'Effacer mes retouches':'Clear my edits'}</button></section>
- <section class="mobacts"><h3><b>7</b>${f?'Je valide mon bracelet':'I confirm my bracelet'}</h3><div class="strip"></div>${acts()}</section>
+ <section class="mobacts"><h3><b>7</b>${f?'Je valide mon bracelet':'I confirm my bracelet'}</h3><p class="mtot"></p><div class="pdl"></div><div class="strip"></div>${acts()}</section>
  </div></div></div>`}
 
 function acts(){const f=fr();return `<div class="acts2"><button class="btn full" type="button" data-act="add">${G().t('add')}</button><button class="btn wa full" type="button" data-act="send">${G().icons.wa}${f?'Envoyer mon modèle à Laetitia':'Send my design to Laetitia'}</button><div class="mini"><button type="button" class="btn line" data-act="img">${f?'Télécharger l’image':'Download image'}</button><button type="button" class="btn line" data-act="link">${f?'Copier le lien':'Copy link'}</button></div></div>`}
 function bead(i,on,attr){const c=COL[i][2];return `<button type="button" class="sw ${on?'on':''}" ${attr} title="${esc(cn(i))}" aria-label="${esc(cn(i))}" style="background:radial-gradient(circle at 35% 30%,${mix(c,'#ffffff',.55)},${c} 60%,${mix(c,'#000000',.3)})">${on&&typeof on==='number'?`<em>${on}</em>`:''}</button>`}
-function draw(anim){const f=fr();$('#stage').innerHTML=svg(S,{anim});$('#aprice').textContent=G().fmt(price(S));const N=count(S)*(S.t==='double'?2:1);$('#acount').textContent=`${N} ${f?'perles':'beads'} · ${S.s} mm`;document.querySelectorAll('.atelier .strip').forEach(e=>e.innerHTML=`<p>${f?'Ordre d’enfilage':'Stringing order'}</p><div>${strip(S)}</div>`);
+function draw(anim){const f=fr();$('#stage').innerHTML=svg(S,{anim});$('#aprice').textContent=G().fmt(price(S));const det=breakdown(S).map(([l,v])=>`<div><span>${esc(l)}</span><span>${G().fmt(v)}</span></div>`).join('')+`<div class="tot"><span>${f?'Total':'Total'}</span><span>${G().fmt(price(S))}</span></div>`;document.querySelectorAll('.atelier .pdl').forEach(e=>e.innerHTML=det);document.querySelectorAll('.atelier .mtot').forEach(e=>e.textContent=(f?'Prix de votre bracelet : ':'Your bracelet price: ')+G().fmt(price(S)));const N=count(S)*(S.t==='double'?2:1);$('#acount').textContent=`${N} ${f?'perles':'beads'} · ${S.s} mm`;document.querySelectorAll('.atelier .strip').forEach(e=>e.innerHTML=`<p>${f?'Ordre d’enfilage':'Stringing order'}</p><div>${strip(S)}</div>`);
  $('#pal').innerHTML=COL.map((_,i)=>bead(i,S.c.includes(i)?S.c.indexOf(i)+1:false,`data-col="${i}"`)).join('');
  $('#brush').innerHTML=COL.map((_,i)=>bead(i,brush===i,`data-br="${i}"`)).join('');
  $('#wl').textContent=S.t==='cheville'?(f?'cheville':'ankle'):(f?'poignet':'wrist');$('#wv').textContent=S.w+' cm';

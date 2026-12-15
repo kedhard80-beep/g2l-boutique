@@ -18,6 +18,22 @@ window.G2L_CONFIG = {
   // Carte fidélité : nombre de commandes pour obtenir le cadeau
   fidelite: 5,
 
+
+  // TARIFS DE L'ATELIER « Conçois ton bracelet » (en FCFA) : prix d'EXEMPLE à remplacer.
+  // Le prix d'un bracelet = montage + chaque perle + options. Il s'affiche en direct.
+  atelier: {
+    base: { simple: 1500, double: 2500, cheville: 1500 },   // prix du montage selon le modèle
+    perle: { facette: 80, mat: 70, pierre: 150, nacre: 100 }, // prix d'UNE perle de 8 mm
+    taille: { 6: 0.8, 8: 1, 10: 1.3 },                       // 10 mm = 1,3 fois le prix d'une perle de 8 mm
+    couleur: { "Doré": 40, "Argenté": 40 },                  // supplément par perle pour certaines couleurs
+    lettre: 150,                                             // une perle-lettre (prénom)
+    intercalaire: 100,                                       // une rondelle strass
+    breloque: { coeur: 1000, etoile: 1000, trefle: 1000, initiale: 1500 },
+    fermeture: { elastique: 0, coulissant: 500 },
+    motif: { uni: 0, alterne: 0, bandes: 0, degrade: 300, centre: 200, aleatoire: 0 },
+    arrondi: 100                                             // le total est arrondi à la centaine au-dessus
+  },
+
   // Comptes réseaux sociaux (laisser vide si pas encore créés)
   tiktok: "https://www.tiktok.com/@g2lservices",
   instagram: "",

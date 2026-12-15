@@ -51,3 +51,20 @@ Dans le fichier `config.js` (sur GitHub, ouvrez-le puis cliquez sur le crayon) :
    (et pour le domaine sans www, quatre enregistrements **A** vers `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`).
 3. Sur GitHub : **Settings > Pages > Custom domain**, écrivez `www.votredomaine.com`, enregistrez, puis cochez **Enforce HTTPS** quand c'est proposé.
 4. Remplacez l'ancienne adresse dans `index.html` (lignes `canonical` et `og:`) par la nouvelle.
+
+
+## Les prix de l'atelier « Conçois ton bracelet »
+
+Chaque bracelet composé par une cliente a son propre prix, calculé perle par perle :
+**montage + chaque perle (selon la matière, la taille et la couleur) + lettres, intercalaires, breloque, fermeture et motif.**
+La cliente voit le prix et son détail en direct, et le détail arrive avec la commande sur WhatsApp.
+
+Pour changer un prix : ouvrez `config.js` sur GitHub, cliquez sur le crayon ✏️, changez le chiffre dans le bloc `atelier`, puis **Commit changes**. Le site se met à jour en une minute.
+
+Exemples :
+- une perle facettée de 8 mm coûte 80 FCFA → changez `facette: 80` ;
+- une perle en pierre naturelle coûte 200 FCFA → `pierre: 200` ;
+- les perles dorées coûtent 60 FCFA de plus → `"Doré": 60` ;
+- le montage d'un double tour coûte 3 000 FCFA → `double: 3000`.
+
+Les prix actuels sont des exemples : à remplacer par les vrais tarifs de Laetitia.
