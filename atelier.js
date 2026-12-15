@@ -14,7 +14,7 @@ const hexOf=c=>isC(c)?((PB(c)||{}).couleur||'#b9a58a'):(COL[c]||COL[0])[2];
 const ckey=c=>/^\d+$/.test(c)?+c:c;
 const cn=i=>isC(i)?(PB(i)?pn(PB(i)):i):COL[i]?COL[i][fr()?0:1]:'';
 const chName=id=>BR(id)?pn(BR(id)):(CH[id]?lab(CH[id]):id);
-function loadCat(cb){if(catOK){cb&&cb();return}fetch('atelier-catalogue.json?v='+(window.G2L_V||'')).then(r=>r.json()).then(j=>{Object.assign(CAT,j);catOK=true;cb&&cb();
+function loadCat(cb){if(catOK){cb&&cb();return}fetch('atelier-catalogue.json?v='+(window.G2L_V||'')).then(r=>r.json()).then(j=>{[...(j.perles||[]),...(j.breloques||[])].forEach(o=>{if(window.G2L_IMG)o.photo=G2L_IMG(o.photo)});Object.assign(CAT,j);catOK=true;cb&&cb();
  // photos en data URL pour que l'image envoyée à Laetitia les contienne
  [...CAT.perles,...CAT.breloques].forEach(o=>{fetch(o.photo).then(r=>r.blob()).then(b=>new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)})).then(d=>{PH[o.photo]=d}).catch(()=>{})})}).catch(()=>{})}
 const TYPES={simple:['Bracelet simple','Single bracelet'],double:['Double tour','Double wrap'],triple:['Triple tour','Triple wrap'],enfant:['Bracelet enfant','Kids bracelet'],cheville:['Chevillère','Anklet'],rasdecou:['Ras-de-cou','Choker'],collier:['Collier','Necklace'],taille:['Perles de taille','Waist beads'],couple:['Bracelets de couple','Couple bracelets'],boucles:['Boucles d’oreilles','Earrings'],bague:['Bague en perles','Beaded ring'],sac:['Bijou de sac','Bag charm']};

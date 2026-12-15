@@ -23,7 +23,7 @@ function parseCSV(s){const rows=[];let r=[],f='',i=0,qd=false;for(;i<s.length;i+
 async function load(){
  try{if(C.googleSheetCsv){const r=await fetch(C.googleSheetCsv,{cache:'no-store'});P=parseCSV(await r.text())}}catch(e){P=[]}
  if(!P.length){try{P=await (await fetch('products.json',{cache:'no-cache'})).json()}catch(e){P=[]}}
- P=P.filter(p=>p.id&&p.nom&&String(p.actif||'oui').toLowerCase()!=='non').map(p=>Object.assign({},p,{prix:Number(String(p.prix).replace(/[^\d]/g,''))||0}));
+ P=P.filter(p=>p.id&&p.nom&&String(p.actif||'oui').toLowerCase()!=='non').map(p=>Object.assign({},p,{photo:(window.G2L_IMG||(x=>x))(p.photo),prix:Number(String(p.prix).replace(/[^\d]/g,''))||0}));
  cart=cart.filter(c=>c.box||c.brc||by(c.id));
 }
 const save=()=>{ls.set('g2l-cart3',cart);ls.set('g2l-favs',favs);const n=cart.reduce((a,c)=>a+c.q,0);$('#cc').textContent=n||'';$('#fc').textContent=favs.length||''};

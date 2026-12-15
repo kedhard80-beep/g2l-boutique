@@ -53,3 +53,7 @@ window.G2L_CONFIG = {
   // { nom: "Awa", note: 5, texte: "Le bracelet est magnifique !" },
   avis: []
 };
+
+// (technique, ne pas modifier) Un lien de partage Google Drive collé dans la colonne photo
+// est transformé en lien d'image affichable.
+window.G2L_IMG = u => { u = String(u || '').trim(); const m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/); return m ? 'https://lh3.googleusercontent.com/d/' + m[1] : u; };

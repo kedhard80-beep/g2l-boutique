@@ -2,28 +2,51 @@
 
 Adresse de la boutique : **https://kedhard80-beep.github.io/g2l-boutique/**
 
-## 1. Changer les produits et les prix (le plus simple : Google Sheets)
+## 0. Où modifier quoi (résumé)
 
+| Je veux changer… | Où | Délai avant que ça apparaisse |
+|---|---|---|
+| Un produit de la boutique : nom, prix, description, photo, ajouter ou cacher un produit | **Le Google Sheet des produits** (une fois branché, voir 1) ; en attendant le fichier `products.json` sur GitHub | 1 à 5 minutes |
+| Une perle, une breloque de l'atelier (nom, prix, photo) | Fichier `atelier-catalogue.json` sur GitHub | environ 1 minute |
+| Les tarifs de l'atelier : montage, fil, fermoir, lettres, délais Standard / Rapide / Express | Fichier `config.js` sur GitHub, bloc `atelier` | environ 1 minute |
+| Numéro WhatsApp, frais de livraison, remises, avis clientes | Fichier `config.js` sur GitHub | environ 1 minute |
+| Les textes de la page d'accueil (titres, phrases d'accroche, bannière) | Pas encore modifiable seul : demander à Serge | |
+| Les modèles de bracelet de l'atelier (les 12 modèles) | Pas modifiable seul : demander à Serge | |
+
+**Ce qui est branché aujourd'hui (honnêtement) :** rien n'est encore relié à un Google Sheet. La boutique lit le fichier `products.json`. Le branchement est prêt dans le site : il suffit de créer le Sheet et de coller son lien une fois (étapes ci-dessous). Si le téléphone affiche encore l'ancienne version, fermer et rouvrir la page.
+
+Modifier un fichier sur GitHub : ouvrir https://github.com/kedhard80-beep/g2l-boutique, cliquer sur le fichier, puis sur le crayon ✏️, changer le texte **entre guillemets** seulement, puis bouton vert **Commit changes**. Ne pas effacer les virgules, les guillemets ni les accolades.
+
+## 1. Les produits de la boutique : le Google Sheet
+
+### À faire une seule fois
 1. Ouvrez [Google Sheets](https://sheets.google.com) et créez une feuille vide.
-2. Menu **Fichier > Importer > Importer**, puis choisissez le fichier `produits-modele.csv` de ce dossier. Vous avez maintenant un tableau avec tous les produits.
-3. Modifiez ce que vous voulez :
-   - **nom**, **prix** (chiffres seulement, par exemple 6500), **description**
-   - **categorie** : `perles` ou `saveurs`
-   - **badge** : un petit mot sur la photo (Nouveau, Best-seller…) ou vide
-   - **actif** : écrivez `non` pour cacher un produit sans l'effacer
-   - **details** : `Matières: perles de verre | Taille: 17 cm` (deux-points et barre verticale)
-   - **id** : un mot court sans espace ni accent, différent pour chaque produit (ex. `bracelet-soleil`)
-4. Menu **Fichier > Partager > Publier sur le Web**, choisissez la feuille, puis le format **Valeurs séparées par des virgules (.csv)**, et cliquez **Publier**. Copiez le lien obtenu.
-5. Envoyez ce lien à Serge (ou collez-le dans `config.js`, ligne `googleSheetCsv`). À partir de là, **chaque changement dans le tableau apparaît sur la boutique en quelques minutes**, sans rien d'autre à faire.
+2. Menu **Fichier > Importer > Importer**, choisissez le fichier `produits-modele.csv` (il contient déjà les 16 produits actuels) et **Remplacer la feuille**.
+3. Menu **Fichier > Partager > Publier sur le Web**, choisissez la feuille, le format **Valeurs séparées par des virgules (.csv)**, puis **Publier**. Copiez le lien.
+4. Envoyez ce lien à Serge : il est collé une seule fois dans `config.js` (ligne `googleSheetCsv`). C'est tout.
 
-## 2. Mettre vos vraies photos
+### Ensuite, au quotidien
+Une ligne = un produit. Modifiez directement les cases :
+- **nom**, **prix** (chiffres seulement, ex. 6500), **description** ; **nom_en** et **description_en** pour l'anglais (facultatif) ;
+- **categorie** : `perles` (bijoux et accessoires) ou `saveurs` (marinades et épices) ;
+- **type** : le petit mot au-dessus du nom (Bracelet, Marinade, Épices…) ;
+- **badge** : un mot sur la photo (Nouveau, Best-seller…) ou vide ;
+- **details** : `Matières: perles de verre | Taille: 17 cm` (deux-points et barre verticale) ;
+- **actif** : `non` pour cacher un produit sans l'effacer ;
+- **id** : un mot court sans espace ni accent, différent pour chaque produit (ex. `bracelet-soleil`). Ne plus le changer ensuite.
 
-- Prenez la photo à la lumière du jour, sur un fond clair, en carré.
-- Ajoutez-la dans le dossier `img` du site (sur GitHub : **Add file > Upload files**).
-- Dans le tableau, colonne **photo**, écrivez `img/nom-de-la-photo.jpg`.
-- Les photos actuelles sont des photos d'illustration à remplacer.
-- Le plus simple pour les bijoux : envoyer une photo par bijou à Serge, nommée comme le produit (par exemple `b-aurore.jpg`) ; elle remplace l'ancienne sans rien changer d'autre.
-- Les prix des marinades (3 500 FCFA) sont provisoires : corrigez la colonne **prix**.
+**Ajouter un produit** : copier une ligne existante, la coller en dessous, et changer l'id, le nom, le prix, la photo.
+Sur l'accueil, les produits dont le nom contient « grillade » ou « braisé » vont dans la ligne « Grillades et braisés ».
+
+## 2. Les photos : le plus simple avec Google Drive
+
+1. Prenez la photo en plein jour, sur un fond clair, en carré si possible.
+2. Mettez-la dans un dossier Google Drive (par exemple « Photos boutique »).
+3. Clic droit sur la photo > **Partager** > Accès général : **Tous les utilisateurs disposant du lien** > **Copier le lien**.
+4. Collez ce lien dans la colonne **photo** du tableau. Le site le transforme tout seul en image.
+
+Autre possibilité : déposer la photo dans le dossier `img` sur GitHub (**Add file > Upload files**) et écrire `img/nom-de-la-photo.jpg` dans la colonne photo.
+Les photos actuelles des produits sont des photos d'illustration à remplacer. Les prix des marinades (3 500 FCFA) sont provisoires.
 
 ## 3. Votre numéro WhatsApp, vos réseaux, vos avis
 
@@ -90,8 +113,8 @@ Toutes les perles en photo (bouton « Voir toutes les perles ») et toutes les b
 
 Pour ajouter une de vos perles :
 1. Prenez la perle en photo de près, en plein jour, sur un fond blanc, bien nette.
-2. Recadrez la photo en carré autour de la perle, puis déposez-la dans le dossier `img/perles/cat/` (bouton « Add file » puis « Upload files » sur GitHub). Nom sans espace ni accent, par exemple `perle-verte.jpg`.
-3. Dans `atelier-catalogue.json`, copiez un bloc de perle et changez : `id` (même nom que la photo, sans l'extension), `nom`, `matiere` (pierre, cristal, verre, africaine, bois ou nacre), `taille`, `prix` (en FCFA pour UNE perle) et `photo` (chemin de la photo). `couleur` sert de secours si la photo ne charge pas.
+2. Recadrez la photo en carré autour de la perle. Puis, au choix : déposez-la dans le dossier `img/perles/cat/` sur GitHub (« Add file » puis « Upload files », nom sans espace ni accent, par exemple `perle-verte.jpg`), ou mettez-la sur Google Drive en partage « Tous les utilisateurs disposant du lien » et gardez le lien.
+3. Dans `atelier-catalogue.json`, copiez un bloc de perle et changez : `id` (même nom que la photo, sans l'extension), `nom`, `matiere` (pierre, cristal, verre, africaine, bois ou nacre), `taille`, `prix` (en FCFA pour UNE perle) et `photo` (chemin de la photo, ou lien Google Drive). `couleur` sert de secours si la photo ne charge pas.
 4. Pour retirer une perle, supprimez son bloc.
 
 Les breloques se gèrent de la même façon dans la partie `breloques` (photos dans `img/breloques/`, de préférence détourées sur fond transparent en PNG ; `ratio` = hauteur ÷ largeur de la photo).
