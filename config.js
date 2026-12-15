@@ -26,7 +26,8 @@ window.G2L_CONFIG = {
     perle: { facette: 80, mat: 70, pierre: 150, nacre: 100 }, // prix d'UNE perle de 8 mm
     taille: { 6: 0.8, 8: 1, 10: 1.3 },                       // 10 mm = 1,3 fois le prix d'une perle de 8 mm
     couleur: { "Doré": 40, "Argenté": 40 },                  // supplément par perle pour certaines couleurs
-    lettre: 150,                                             // une perle-lettre (prénom)
+    lettre: 150,                                             // une perle-lettre ronde (prénom)
+    lettreCube: 200,                                         // une perle-lettre en forme de dé (cube)
     intercalaire: 100,                                       // une rondelle strass
     // Les perles en photo de la galerie et les breloques ont leur prix dans atelier-catalogue.json
     fil: { elastique: 200, cire: 300, nylon: 300, cable: 500, memoire: 700 },  // prix du fil (x2 pour un double tour)
