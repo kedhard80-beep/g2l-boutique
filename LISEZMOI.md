@@ -1,4 +1,4 @@
-# Boutique G2L Services : le guide de Laetitia
+# Boutique G2L Services : le guide de Dame Gahuidi
 
 Adresse de la boutique : **https://kedhard80-beep.github.io/g2l-boutique/**
 
@@ -9,7 +9,7 @@ Adresse de la boutique : **https://kedhard80-beep.github.io/g2l-boutique/**
 | Un produit de la boutique : nom, prix, description, photo, ajouter ou cacher un produit | **Le Google Sheet des produits** (une fois branché, voir 1) ; en attendant le fichier `products.json` sur GitHub | 1 à 5 minutes |
 | Une perle, une breloque de l'atelier (nom, prix, photo) | Fichier `atelier-catalogue.json` sur GitHub | environ 1 minute |
 | Les tarifs de l'atelier : montage, fil, fermoir, lettres, délais Standard / Rapide / Express | Fichier `config.js` sur GitHub, bloc `atelier` | environ 1 minute |
-| Numéro WhatsApp, frais de livraison, remises, avis clientes | Fichier `config.js` sur GitHub | environ 1 minute |
+| Numéro WhatsApp, frais de livraison, remises, avis clients | Fichier `config.js` sur GitHub | environ 1 minute |
 | Les textes de la page d'accueil (titres, phrases d'accroche, bannière) | Pas encore modifiable seul : demander à Serge | |
 | Les modèles de bracelet de l'atelier (les 12 modèles) | Pas modifiable seul : demander à Serge | |
 
@@ -46,6 +46,10 @@ Sur l'accueil, les produits dont le nom contient « grillade » ou « braisé »
 4. Collez ce lien dans la colonne **photo** du tableau. Le site le transforme tout seul en image.
 
 Autre possibilité : déposer la photo dans le dossier `img` sur GitHub (**Add file > Upload files**) et écrire `img/nom-de-la-photo.jpg` dans la colonne photo.
+Pour les marinades, la photo principale (colonne **photo**) est le **bocal** ; la photo du plat va dans la colonne **suggestion** et s'affiche sur la fiche comme « Suggestion de présentation ».
+Les photos actuelles (bocaux, épices, poudres) sont de vraies photos libres de droits (Unsplash) en attendant celles de Dame Gahuidi. Le rayon Cubes naturels n'a pas encore de photo (emplacement « Photo à venir »).
+
+Réglages dans `config.js` : `atelierActif: false` met l'atelier et tout ce qui concerne les perles en sourdine ; `true` fait tout revenir. `vendeuse` = le nom affiché (Dame Gahuidi).
 Les photos actuelles des produits sont des photos d'illustration à remplacer. Les prix des marinades (3 500 FCFA) sont provisoires.
 
 ## 3. Votre numéro WhatsApp, vos réseaux, vos avis
@@ -53,16 +57,16 @@ Les photos actuelles des produits sont des photos d'illustration à remplacer. L
 Dans le fichier `config.js` (sur GitHub, ouvrez-le puis cliquez sur le crayon) :
 - `whatsapp: "2250700000000"` : votre numéro avec l'indicatif du pays, sans + ni espace. Toutes les commandes arrivent sur ce numéro.
 - `instagram` et `facebook` : l'adresse de vos pages.
-- `avis` : recopiez les vrais avis reçus de vos clientes, par exemple `{ nom: "Awa", note: 5, texte: "Magnifique !" },`
+- `avis` : recopiez les vrais avis reçus de vos clients, par exemple `{ nom: "Awa", note: 5, texte: "Magnifique !" },`
 - `livraison`, `remiseCoffret`, `remiseParrainage`, `fidelite` : vos frais et vos remises.
 
 ## 4. Ce que la boutique sait faire
 
 - **Commande en un geste** : le panier ouvre WhatsApp avec la commande déjà écrite, il suffit d'appuyer sur Envoyer.
 - **Partage de chaque produit** sur WhatsApp, Facebook, Instagram (depuis le téléphone) ou par lien.
-- **Coffret sur mesure** : la cliente choisit une saveur, des épices, un bijou, un prénom et le message de la carte, avec une remise.
+- **Coffret sur mesure** : le client choisit une saveur, des épices, un bijou, un prénom et le message de la carte, avec une remise.
 - **Quiz cadeau** : trois questions pour trouver le bon bracelet et la bonne saveur.
-- **Parrainage** : chaque cliente crée son lien ; son amie a une remise et vous voyez qui l'a envoyée dans le message WhatsApp.
+- **Parrainage** : chaque client crée son lien ; la personne invitée a une remise et vous voyez qui l'a envoyée dans le message WhatsApp.
 - **Carte fidélité** à tampons, **favoris**, **recherche**, **français / anglais**.
 - **Appli installable** sur le téléphone (bouton « Installer l'appli » ou « Ajouter à l'écran d'accueil ») et consultation hors connexion.
 - **Bon aperçu** quand on partage le lien (image et texte de la marque).
@@ -78,9 +82,9 @@ Dans le fichier `config.js` (sur GitHub, ouvrez-le puis cliquez sur le crayon) :
 
 ## Les prix de l'atelier « Conçois ton bracelet »
 
-Chaque bracelet composé par une cliente a son propre prix, calculé perle par perle :
+Chaque bracelet composé par un client a son propre prix, calculé perle par perle :
 **montage + chaque perle (selon la matière, la taille et la couleur) + lettres, intercalaires, breloque, fermeture et motif.**
-La cliente voit le prix et son détail en direct, et le détail arrive avec la commande sur WhatsApp.
+Le client voit le prix et son détail en direct, et le détail arrive avec la commande sur WhatsApp.
 
 Pour changer un prix : ouvrez `config.js` sur GitHub, cliquez sur le crayon ✏️, changez le chiffre dans le bloc `atelier`, puis **Commit changes**. Le site se met à jour en une minute.
 
@@ -91,11 +95,11 @@ Exemples :
 - le montage d'un double tour coûte 3 000 FCFA → `double: 3000` ;
 - le fil ciré coûte 400 FCFA → `cire: 400` ; le fermoir aimanté 1 200 FCFA → `aimante: 1200`.
 
-Les prix actuels sont des exemples : à remplacer par les vrais tarifs de Laetitia.
+Les prix actuels sont des exemples : à remplacer par les vrais tarifs de Dame Gahuidi.
 
 ### Le fil et le fermoir
 
-La cliente choisit le fil (élastique transparent, ciré en coton, nylon tressé, câblé acier, mémoire de forme) puis un fermoir compatible :
+Le client choisit le fil (élastique transparent, ciré en coton, nylon tressé, câblé acier, mémoire de forme) puis un fermoir compatible :
 - fil élastique ou à mémoire de forme : sans fermoir ;
 - fil ciré : nœud coulissant ajustable ou mousqueton ;
 - fil nylon ou câblé : mousqueton ou fermoir aimanté.
@@ -103,7 +107,7 @@ La cliente choisit le fil (élastique transparent, ciré en coton, nylon tressé
 ### Les photos des perles de l'atelier
 
 Les perles de l'atelier sont de vraies photos (dossier `img/perles/`) colorées automatiquement selon la couleur choisie : `facette.png`, `mat.png`, `pierre.png`, `nacre.png`.
-Pour utiliser les photos de Laetitia : une photo de perle blanche ou claire, bien ronde, en gros plan, recadrée en carré ; remplacez le fichier du même nom.
+Pour utiliser les photos de Dame Gahuidi : une photo de perle blanche ou claire, bien ronde, en gros plan, recadrée en carré ; remplacez le fichier du même nom.
 
 Photos d'origine (Unsplash, licence libre) : cristal facetté `photo-1600119612651`, sphère blanche `photo-1604065619075`, sphère de pierre `photo-1661120830843`, perle `photo-1611444111920`.
 
@@ -123,6 +127,6 @@ Délais : les formules Standard, Rapide et Express (jours et supplément en %) s
 
 Photos actuelles : photos d'illustration libres de droits (Unsplash), à remplacer par vos propres perles dès que possible. Il manque encore de vraies photos pour : breloques lune, croix, main de Fatma et initiale ; perles métal or et argent.
 
-Mode atelier avancé : dans l'étape « Le motif », la cliente peut composer son enfilage bloc par bloc (par exemple 4 œil de tigre, puis 2 améthystes…). L'ordre exact part dans le message WhatsApp.
+Mode atelier avancé : dans l'étape « Le motif », le client peut composer son enfilage bloc par bloc (par exemple 4 œil de tigre, puis 2 améthystes…). L'ordre exact part dans le message WhatsApp.
 
-Prix du mode « Ma séquence » : dans `config.js`, ligne `sequence`. `conception: 10` = +10 % dès que la cliente utilise ce mode. `paliers: [[30, 5], [50, 10], [80, 15]]` = +5 % au-delà de 30 perles, +10 % au-delà de 50, +15 % au-delà de 80 (seul le palier le plus haut compte). Ces suppléments s'affichent dans le détail du prix et dans le message WhatsApp ; le délai Rapide/Express s'ajoute ensuite.
+Prix du mode « Ma séquence » : dans `config.js`, ligne `sequence`. `conception: 10` = +10 % dès que le client utilise ce mode. `paliers: [[30, 5], [50, 10], [80, 15]]` = +5 % au-delà de 30 perles, +10 % au-delà de 50, +15 % au-delà de 80 (seul le palier le plus haut compte). Ces suppléments s'affichent dans le détail du prix et dans le message WhatsApp ; le délai Rapide/Express s'ajoute ensuite.

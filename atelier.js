@@ -198,7 +198,7 @@ function fiche(s){const f=fr(),M=tm(s),it=seq(s),T=TAR(),N=count(s),D=T.delai[s.
  L.push(sep,f?'PRIX':'PRICE');breakdown(s).forEach(([l,v])=>L.push(`• ${l} : ${G().fmt(v)}`));L.push(`${f?'TOTAL':'TOTAL'} : ${G().fmt(price(s))}${f?' (arrondi)':' (rounded)'}`);
  return L}
 function waText(s){const f=fr();const cli=(()=>{try{return (JSON.parse(localStorage.getItem('g2l-client'))||{}).nom||''}catch(e){return ''}})();
- return [f?'Bonjour Laetitia, voici ma commande conçue dans l’atelier G2L.':'Hello Laetitia, here is my order from the G2L workshop.',`${f?'Commande':'Order'} n° ${orderNo(s)}`,cli?`${f?'Cliente':'Customer'} : ${cli}`:null,'════════════',...fiche(s),'════════════',`${f?'Revoir exactement ce modèle':'Open this exact design'} : ${link(s)}`].filter(x=>x!=null).join('\n')}
+ return [f?'Bonjour Laetitia, voici ma commande conçue dans l’atelier G2L.':'Hello Laetitia, here is my order from the G2L workshop.',`${f?'Commande':'Order'} n° ${orderNo(s)}`,cli?`${f?'Client(e)':'Customer'} : ${cli}`:null,'════════════',...fiche(s),'════════════',`${f?'Revoir exactement ce modèle':'Open this exact design'} : ${link(s)}`].filter(x=>x!=null).join('\n')}
 
 // Vue
 function lfUI(){const f=fr(),ch=(S.n||'A').charAt(0);return `<div class="lfs">${Object.keys(LF).map(k=>`<button type="button" class="lft ${S.lf===k?'on':''}" data-set="lf" data-v="${k}"><span class="lbd ${k} m-${S.ls}">${esc(ch)}</span><b>${lab(LF[k])}</b><small>${G().fmt(k==='cube'?(+TAR().lettreCube||+TAR().lettre):+TAR().lettre)} / ${f?'lettre':'letter'}</small></button>`).join('')}</div><p class="lbl">${f?'Matière des perles-lettres':'Letter bead material'}</p><div class="row2">${Object.keys(LS).map(k=>chip('ls',k,lab(LS[k]),S.ls===k)).join('')}</div>`}
