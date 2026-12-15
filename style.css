@@ -200,3 +200,46 @@ input{width:100%;font:16px Jost,sans-serif;padding:12px 16px;border:1px solid va
 .inst{display:none}
 .inst.show{display:inline-flex}
 @media(max-width:900px){.innov,.reviews{grid-template-columns:minmax(0,1fr)}.builder,.loyal{grid-template-columns:minmax(0,1fr)}.sum{position:static}.picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== Cuisine : couleurs vives et chaudes (marinades & épices) ===== */
+:root{--paprika:#d63a1c;--curcuma:#f2a600;--herbe:#4c8a2a;--terre:#b9541f;--creme:#fff4e2}
+.btn.hotbtn{background:var(--paprika);border-color:var(--paprika);color:#fff}
+.btn.hotbtn:hover{background:#b92e14;border-color:#b92e14}
+.hero h1 em{color:var(--paprika)}
+.arch.hot{box-shadow:0 0 0 6px var(--curcuma)}
+.seal{color:var(--paprika);border:2px solid var(--curcuma)}
+.pig{display:flex;gap:8px;margin-top:26px}
+.pig i{width:34px;height:10px;border-radius:99px;background:var(--curcuma)}
+.pig i:nth-child(2){background:var(--paprika)}.pig i:nth-child(3){background:var(--herbe)}.pig i:nth-child(4){background:var(--terre)}.pig i:nth-child(5){background:var(--gold2)}
+@media(max-width:900px){.pig{justify-content:center}}
+.kitchen{background:linear-gradient(180deg,var(--creme),#ffe7bf);padding-bottom:clamp(36px,5vw,64px)}
+.kban{position:relative;overflow:hidden;min-height:clamp(340px,42vw,480px);display:flex;align-items:center}
+.kban>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kban::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,244,226,.96) 0%,rgba(255,244,226,.86) 38%,rgba(255,244,226,0) 70%)}
+.kban>.w,.kban>div{position:relative;z-index:1;width:100%}
+.kban h2,.kban h1{color:var(--paprika);font-size:clamp(38px,5.4vw,64px);max-width:12ch}
+.kban p{max-width:34ch;font-size:18px;color:#5a3a22}
+.kban .kick{color:var(--herbe);font-weight:600}
+.chips{display:flex;gap:14px;overflow-x:auto;padding:26px 2px 8px;scroll-snap-type:x mandatory}
+.chip{flex:none;width:132px;text-align:center;scroll-snap-align:start}
+.chip img{width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 0 0 3px var(--curcuma),0 12px 24px -14px #8a3b0f;transition:transform .3s}
+.chip:hover img{transform:scale(1.05) rotate(-2deg)}
+.chip b{display:block;margin-top:10px;font:600 15px/1.25 Jost,sans-serif;color:#5a2a12}
+.chip:nth-child(3n+2) img{box-shadow:0 0 0 3px var(--paprika),0 12px 24px -14px #8a3b0f}
+.chip:nth-child(3n) img{box-shadow:0 0 0 3px var(--herbe),0 12px 24px -14px #8a3b0f}
+@media(max-width:700px){.kban::after{background:linear-gradient(180deg,rgba(255,244,226,.2) 0%,rgba(255,244,226,.92) 55%)}.kban{align-items:flex-end;min-height:440px}.kban>.w,.kban>div{padding-bottom:28px}}
+.kban.small{border-radius:24px;margin:18px 0 26px;min-height:300px;padding:0 clamp(20px,4vw,48px)}
+
+/* Thème appliqué au rayon cuisine et à ses fiches produit */
+body.cuisine{--bg:var(--creme);--sand:#ffe6bd;--gold:var(--paprika);--gold2:var(--curcuma);--sage2:var(--herbe);--line:#f3d3a3;background:var(--creme)}
+body.cuisine .btn:hover{background:#b92e14}
+body.cuisine .btn.line:hover{background:var(--paprika);color:#fff}
+body.cuisine .btn.wa:hover{background:#278a52}
+body.cuisine .ann{background:var(--curcuma);color:#4a2a10;font-weight:500}
+body.cuisine h1,body.cuisine .card h3{color:#6b2410}
+body.cuisine .card .ph{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--curcuma)}
+body.cuisine .tag{background:var(--paprika);color:#fff}
+body.cuisine .tabs button.on{background:var(--paprika);border-color:var(--paprika);color:#fff}
+body.cuisine .price{color:var(--paprika);font-weight:600}
+body.cuisine .big{box-shadow:0 0 0 6px var(--curcuma)}
+@media(max-width:700px){.kban.small{min-height:260px;align-items:center}.kban.small::after{background:rgba(255,244,226,.86)}.kban.small>div{padding-bottom:0}}

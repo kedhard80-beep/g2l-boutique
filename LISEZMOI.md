@@ -22,6 +22,8 @@ Adresse de la boutique : **https://kedhard80-beep.github.io/g2l-boutique/**
 - Ajoutez-la dans le dossier `img` du site (sur GitHub : **Add file > Upload files**).
 - Dans le tableau, colonne **photo**, écrivez `img/nom-de-la-photo.jpg`.
 - Les photos actuelles sont des photos d'illustration à remplacer.
+- Le plus simple pour les bijoux : envoyer une photo par bijou à Serge, nommée comme le produit (par exemple `b-aurore.jpg`) ; elle remplace l'ancienne sans rien changer d'autre.
+- Les prix des marinades (3 500 FCFA) sont provisoires : corrigez la colonne **prix**.
 
 ## 3. Votre numéro WhatsApp, vos réseaux, vos avis
 

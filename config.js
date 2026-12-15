@@ -19,6 +19,7 @@ window.G2L_CONFIG = {
   fidelite: 5,
 
   // Comptes réseaux sociaux (laisser vide si pas encore créés)
+  tiktok: "https://www.tiktok.com/@g2lservices",
   instagram: "",
   facebook: "",
 
