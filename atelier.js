@@ -1,0 +1,159 @@
+// Atelier « Conçois ton bracelet » : configurateur de bracelet en perles sur mesure.
+(function(){
+const G=()=>window.G2L;
+const fr=()=>G().lang()==='fr';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Couleurs de perles : [nom FR, nom EN, couleur]
+const COL=[['Blanc nacré','Pearl white','#f3efe6'],['Noir','Black','#222226'],['Rouge','Red','#c62a2a'],['Bordeaux','Burgundy','#7a1f30'],['Rose poudré','Powder pink','#e8b4b2'],['Corail','Coral','#ee7656'],['Orange','Orange','#f0862a'],['Jaune soleil','Sun yellow','#f2c230'],['Vert émeraude','Emerald','#1c8a5b'],['Vert sauge','Sage','#9cb59b'],['Turquoise','Turquoise','#27b0ae'],['Bleu roi','Royal blue','#2150c0'],['Bleu nuit','Midnight blue','#1d2c4c'],['Violet','Purple','#6c3fa2'],['Lavande','Lavender','#b8a5d8'],['Doré','Gold','#c9a24a'],['Argenté','Silver','#b8bcc3'],['Marron','Brown','#7a4b2b'],['Beige','Beige','#d9c4a1'],['Gris perle','Pearl grey','#b3afab']];
+const cn=i=>COL[i]?COL[i][fr()?0:1]:'';
+const TYPES={simple:['Bracelet simple','Single bracelet',3000],double:['Double tour','Double wrap',5500],cheville:['Chevillère','Anklet',3500]};
+const FIN={facette:['Facettées brillantes','Faceted, shiny',0],mat:['Mates givrées','Frosted matte',0],pierre:['Pierres naturelles','Natural stones',1500],nacre:['Nacrées','Pearly',500]};
+const MOT={uni:['Uni','Plain'],alterne:['Alterné','Alternating'],bandes:['Par bandes','Stripes'],degrade:['Dégradé','Gradient'],centre:['Perle centrale','Centre piece'],aleatoire:['Mélange libre','Free mix']};
+const SP={none:['Sans','None'],or:['Dorés','Gold'],argent:['Argentés','Silver']};
+const CH={none:['Sans','None'],coeur:['Cœur','Heart'],etoile:['Étoile','Star'],trefle:['Trèfle','Clover'],initiale:['Initiale','Initial']};
+const CL={elastique:['Élastique','Stretch'],coulissant:['Nœud coulissant','Sliding knot']};
+const INSP=[['Côte d’Ivoire',"Côte d'Ivoire",{c:[6,0,8],m:'bandes'}],['Aurore','Aurora',{c:[4,19,12],m:'aleatoire',f:'facette'}],['Lagon','Lagoon',{c:[10,0],m:'alterne',sp:'argent'}],['Ébène','Ebony',{c:[1,15],m:'centre',f:'mat',sp:'or'}],['Passion','Passion',{c:[2,1],m:'alterne',f:'mat'}],['Soleil','Sunshine',{c:[7,6,2],m:'degrade'}]];
+const lab=o=>o[fr()?0:1];
+const DEF={t:'simple',w:17,s:8,f:'facette',c:[2,1],m:'alterne',sp:'or',ch:'none',n:'',cl:'elastique',o:{},r:7};
+let S=null,brush=null,fromLink=false;
+
+const enc=s=>btoa(unescape(encodeURIComponent(JSON.stringify(s)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=c=>{try{return JSON.parse(decodeURIComponent(escape(atob(c.replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){return null}};
+const clean=s=>{const d=Object.assign({},DEF,s||{});d.c=(Array.isArray(d.c)?d.c:[]).map(Number).filter(i=>COL[i]).slice(0,4);if(!d.c.length)d.c=[0];if(!TYPES[d.t])d.t='simple';if(!FIN[d.f])d.f='facette';if(!MOT[d.m])d.m='uni';if(!SP[d.sp])d.sp='none';if(!CH[d.ch])d.ch='none';if(!CL[d.cl])d.cl='elastique';d.s=[6,8,10].includes(+d.s)?+d.s:8;d.w=Math.max(12,Math.min(28,+d.w||17));d.n=String(d.n||'').toUpperCase().replace(/[^A-ZÀ-ÖØ-Ý0-9♥ ]/g,'').slice(0,10);d.o=d.o&&typeof d.o==='object'?d.o:{};return d};
+const store=()=>{try{localStorage.setItem('g2l-atelier',JSON.stringify(S))}catch(e){}};
+
+// Nombre de perles et séquence
+function count(s){let n=Math.max(12,Math.round((s.w+1)*10/s.s));const k=s.c?s.c.length:1;if(s.m==='alterne'&&k>1)n=Math.round(n/k)*k;return n}
+function rnd(seed){let x=seed*9301+49297;return()=>{x=(x*9301+49297)%233280;return x/233280}}
+function seq(s){
+ const N=count(s)*(s.t==='double'?2:1),k=s.c.length,R=rnd(s.r||7),mid=(N-1)/2;
+ const beads=[];for(let i=0;i<N;i++){let ci;const d=Math.abs(i-mid)/(N/2);
+  switch(s.m){case'alterne':ci=s.c[i%k];break;case'bandes':ci=s.c[Math.floor(i/3)%k];break;case'degrade':ci=s.c[Math.min(k-1,Math.floor(d*k))];break;case'centre':ci=Math.abs(i-mid)<=1?(s.c[Math.abs(i-mid)<.6&&k>2?2:1]??s.c[0]):s.c[0];break;case'aleatoire':ci=s.c[Math.floor(R()*k)];break;default:ci=s.c[0]}
+  if(s.o[i]!=null&&COL[s.o[i]])ci=+s.o[i];beads.push({k:'b',c:ci,i})}
+ // lettres du prénom au centre
+ const L=[...s.n];if(L.length){const st=Math.round(mid-(L.length-1)/2);L.forEach((ch,j)=>{if(beads[st+j])beads[st+j]={k:'l',ch,i:st+j}})}
+ // intercalaires : de part et d'autre du centre et aux quarts
+ if(s.sp!=='none'){const half=L.length?Math.ceil(L.length/2)+0.5:1.5;const cut=[mid-half,mid+half,N*0.25-0.5,N*0.75-0.5].map(x=>Math.floor(x)+1);const out=[];beads.forEach((b,i)=>{if(cut.includes(i))out.push({k:'s'});out.push(b)});return out}
+ return beads}
+function price(s){let p=TYPES[s.t][2]+FIN[s.f][2]+(s.s===10?500:0)+(s.sp!=='none'?500:0)+(s.ch!=='none'?1000:0)+Math.max(0,s.n.replace(/ /g,'').length-6)*200;return Math.round(p/500)*500}
+
+// Couleurs utilitaires
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(h,t,a)=>{const c=hx(h),d=hx(t);return'#'+c.map((v,i)=>Math.round(v+(d[i]-v)*a).toString(16).padStart(2,'0')).join('')};
+function grad(ci,f){const b=COL[ci][2],id=`g${ci}${f}`;
+ const st=f==='mat'?[[0,mix(b,'#ffffff',.28)],[.55,b],[1,mix(b,'#000000',.18)]]:f==='nacre'?[[0,'#ffffff'],[.3,mix(b,'#ffffff',.45)],[.75,b],[1,mix(b,'#000000',.22)]]:[[0,mix(b,'#ffffff',.6)],[.35,mix(b,'#ffffff',.12)],[.7,b],[1,mix(b,'#000000',.4)]];
+ return `<radialGradient id="${id}" cx="35%" cy="30%" r="75%">${st.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</radialGradient>`}
+
+// Dessin SVG du bracelet (vue de dessus)
+function svg(s,opt={}){
+ const items=seq(s),dbl=s.t==='double';const W=opt.size||400,C=W/2;
+ const rings=dbl?[items.slice(0,Math.ceil(items.length/2)),items.slice(Math.ceil(items.length/2))]:[items];
+ const used=new Set();items.forEach(b=>b.k==='b'&&used.add(b.c));
+ let defs=[...used].map(c=>grad(c,s.f)).join('')+`<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a6"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#8f6d24"/></linearGradient><linearGradient id="silv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b9bdc4"/><stop offset="1" stop-color="#7d828a"/></linearGradient><pattern id="speck" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".9" fill="#000" opacity=".22"/><circle cx="6.5" cy="7" r=".7" fill="#fff" opacity=".35"/><circle cx="7" cy="2" r=".5" fill="#000" opacity=".18"/></pattern>`;
+ let body='',n=0;
+ rings.forEach((ring,ri)=>{const R=(dbl?(ri?C*0.56:C*0.74):C*0.68);const units=ring.reduce((a,b)=>a+(b.k==='s'?.38:1),0);const step=2*Math.PI/units;const r=Math.min(R*step/2*0.97,C*0.12);
+  let a=Math.PI/2-(units/2)*step+(ring[0]&&ring[0].k==='s'?.19:.5)*step;
+  body+=`<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#cbbfa9" stroke-width="1.2"/>`;
+  ring.forEach((b,j)=>{const u=b.k==='s'?.38:1;if(j>0){const pu=ring[j-1].k==='s'?.38:1;a+=(pu/2+u/2)*step}const x=C+R*Math.cos(a),y=C+R*Math.sin(a),deg=a*180/Math.PI;const dl=opt.anim?`style="animation-delay:${(n++)*12}ms"`:'';
+   if(b.k==='b'){body+=`<g class="bd" data-i="${b.i}" ${dl}><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#g${b.c}${s.f})" stroke="${mix(COL[b.c][2],'#000000',.35)}" stroke-width=".6"/>${s.f==='pierre'?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#speck)"/>`:''}${s.f==='facette'?`<polygon points="${[0,1,2,3,4,5].map(q=>{const t=q*Math.PI/3+a;return(x+r*.55*Math.cos(t)).toFixed(1)+','+(y+r*.55*Math.sin(t)).toFixed(1)}).join(' ')}" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width=".8"/>`:''}<ellipse cx="${(x-r*.32).toFixed(1)}" cy="${(y-r*.36).toFixed(1)}" rx="${(r*(s.f==='mat'?.28:.2)).toFixed(1)}" ry="${(r*(s.f==='mat'?.18:.12)).toFixed(1)}" fill="#fff" opacity="${s.f==='mat'?.25:.75}"/></g>`}
+   else if(b.k==='l'){const z=r*1.7;body+=`<g class="bd" data-i="${b.i}" ${dl} transform="rotate(${(deg-90).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"><rect x="${(x-z/2).toFixed(1)}" y="${(y-z/2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" rx="${(z*.18).toFixed(1)}" fill="#fbfaf6" stroke="#bdb5a6" stroke-width=".8"/><text x="${x.toFixed(1)}" y="${(y+z*.17).toFixed(1)}" text-anchor="middle" font-family="Jost,Arial,sans-serif" font-weight="600" font-size="${(z*.52).toFixed(1)}" fill="#2a2622">${esc(b.ch)}</text></g>`}
+   else{const g=s.sp==='or'?'gold':'silv';body+=`<g ${dl} class="bd" transform="rotate(${deg.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"><rect x="${(x-r*.2).toFixed(1)}" y="${(y-r*.78).toFixed(1)}" width="${(r*.4).toFixed(1)}" height="${(r*1.56).toFixed(1)}" rx="${(r*.16).toFixed(1)}" fill="url(#${g})"/>${[-.45,0,.45].map(q=>`<circle cx="${x.toFixed(1)}" cy="${(y+q*r).toFixed(1)}" r="${(r*.11).toFixed(1)}" fill="#fff" opacity=".9"/>`).join('')}</g>`}
+  });
+  if(ri===0&&s.ch!=='none'){const y0=C+R+r+4,cx=C;const g='url(#gold)';let shape='';const k=r*1.25;
+   if(s.ch==='coeur')shape=`<path d="M${cx} ${y0+k*2.1} C ${cx-k*1.6} ${y0+k*1.1}, ${cx-k*1.1} ${y0+k*.1}, ${cx} ${y0+k*.75} C ${cx+k*1.1} ${y0+k*.1}, ${cx+k*1.6} ${y0+k*1.1}, ${cx} ${y0+k*2.1}Z" fill="${g}" stroke="#8f6d24" stroke-width=".7"/>`;
+   else if(s.ch==='etoile')shape=`<polygon points="${Array.from({length:10},(_,q)=>{const rr=q%2?k*.45:k;const t=-Math.PI/2+q*Math.PI/5;return(cx+rr*Math.cos(t)).toFixed(1)+','+(y0+k*1.25+rr*Math.sin(t)).toFixed(1)}).join(' ')}" fill="${g}" stroke="#8f6d24" stroke-width=".7"/>`;
+   else if(s.ch==='trefle')shape=[[0,-.45],[-.45,.05],[.45,.05]].map(([dx,dy])=>`<circle cx="${(cx+dx*k).toFixed(1)}" cy="${(y0+k*1.2+dy*k).toFixed(1)}" r="${(k*.5).toFixed(1)}" fill="${g}" stroke="#8f6d24" stroke-width=".6"/>`).join('')+`<rect x="${cx-.8}" y="${y0+k*1.3}" width="1.6" height="${k*.9}" fill="#8f6d24"/>`;
+   else shape=`<circle cx="${cx}" cy="${(y0+k*1.2).toFixed(1)}" r="${k.toFixed(1)}" fill="${g}" stroke="#8f6d24" stroke-width=".7"/><text x="${cx}" y="${(y0+k*1.55).toFixed(1)}" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="${(k*1.1).toFixed(1)}" fill="#5b4210">${esc((s.n.replace(/[^A-ZÀ-Ý]/g,'')[0])||'G')}</text>`;
+   body+=`<g class="charm"><circle cx="${cx}" cy="${y0}" r="${(k*.28).toFixed(1)}" fill="none" stroke="#a8862f" stroke-width="1.4"/>${shape}</g>`}
+ });
+ if(s.cl==='coulissant'){const R=dbl?C*0.74:C*0.68;body+=`<g><rect x="${C-9}" y="${(C-R-7).toFixed(1)}" width="18" height="14" rx="3" fill="#8a6a3a"/><path d="M${C-4} ${C-R-3} h8 M${C-4} ${C-R+1} h8" stroke="#d8c29a" stroke-width="1.2"/></g>`}
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${W}" width="100%" class="${opt.anim?'anim':''}" role="img" aria-label="${fr()?'Aperçu du bracelet':'Bracelet preview'}"><defs>${defs}</defs>${body}</svg>`}
+
+// Bande « ordre d'enfilage » (pour Laetitia)
+function strip(s,max=999){const it=seq(s).slice(0,max);return it.map((b,j)=>b.k==='b'?`<i title="${esc(cn(b.c))}" style="background:radial-gradient(circle at 35% 30%,${mix(COL[b.c][2],'#ffffff',.5)},${COL[b.c][2]} 60%,${mix(COL[b.c][2],'#000000',.3)})"></i>`:b.k==='l'?`<i class="lt">${esc(b.ch)}</i>`:`<i class="sp ${S.sp}"></i>`).join('')}
+function runs(s){const out=[];seq(s).forEach(b=>{const name=b.k==='b'?cn(b.c):b.k==='l'?(fr()?'lettre ':'letter ')+b.ch:(fr()?'intercalaire':'spacer');const last=out[out.length-1];if(last&&last[0]===name&&b.k==='b')last[1]++;else out.push([name,1])});return out.map(([n,q])=>q>1?`${n} ×${q}`:n).join(', ')}
+function desc(s){const f=fr();const N=count(s)*(s.t==='double'?2:1);const L=[];
+ L.push(`${lab(TYPES[s.t])} · ${f?'tour de':'size'} ${s.t==='cheville'?(f?'cheville':'ankle'):(f?'poignet':'wrist')} ${s.w} cm`);
+ L.push(`${N} ${f?'perles de':'beads,'} ${s.s} mm · ${lab(FIN[s.f]).toLowerCase()}`);
+ L.push(`${f?'Couleurs':'Colours'} : ${s.c.map(cn).join(', ')} · ${f?'motif':'pattern'} ${lab(MOT[s.m]).toLowerCase()}`);
+ if(s.sp!=='none')L.push(`${f?'Intercalaires':'Spacers'} : ${lab(SP[s.sp]).toLowerCase()}`);
+ if(s.ch!=='none')L.push(`${f?'Breloque':'Charm'} : ${lab(CH[s.ch]).toLowerCase()}`);
+ if(s.n)L.push(`${f?'Prénom en perles':'Name in beads'} : « ${s.n} »`);
+ L.push(`${f?'Fermeture':'Closure'} : ${lab(CL[s.cl]).toLowerCase()}`);
+ if(Object.keys(s.o).length)L.push(f?`Retouches perle par perle : ${Object.keys(s.o).length}`:`Bead-by-bead edits: ${Object.keys(s.o).length}`);
+ return L}
+
+// Image récapitulative (PNG) pour WhatsApp
+async function image(s){const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d');
+ x.fillStyle='#fbf8f3';x.fillRect(0,0,1080,1350);x.fillStyle='#f2ebe0';x.fillRect(0,0,1080,150);
+ x.fillStyle='#a8864a';x.font='600 46px "Cormorant Garamond",Georgia,serif';x.textAlign='center';x.fillText(fr()?'Bracelet sur mesure · G2L Services':'Custom bracelet · G2L Services',540,92);
+ const src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(s,{size:400}));const im=new Image();await new Promise((ok,ko)=>{im.onload=ok;im.onerror=ko;im.src=src});x.drawImage(im,240,170,600,600);
+ // bande d'enfilage
+ const it=seq(s);const per=Math.min(30,it.length);const bw=Math.min(32,960/per);let px=60,py=800;x.textAlign='left';x.fillStyle='#7a726a';x.font='500 24px Jost,Arial,sans-serif';x.fillText(fr()?"Ordre d'enfilage":'Stringing order',60,py-14);
+ it.forEach((b,j)=>{if(j&&j%per===0){px=60;py+=bw+10}const cx=px+bw/2,cy=py+bw/2;if(b.k==='b'){const g=x.createRadialGradient(cx-bw*.15,cy-bw*.18,1,cx,cy,bw/2);g.addColorStop(0,mix(COL[b.c][2],'#ffffff',.55));g.addColorStop(.6,COL[b.c][2]);g.addColorStop(1,mix(COL[b.c][2],'#000000',.3));x.fillStyle=g;x.beginPath();x.arc(cx,cy,bw/2-1,0,7);x.fill()}else if(b.k==='l'){x.fillStyle='#fff';x.strokeStyle='#bdb5a6';x.fillRect(px+1,py+1,bw-2,bw-2);x.strokeRect(px+1,py+1,bw-2,bw-2);x.fillStyle='#2a2622';x.font=`600 ${bw*.55}px Jost,Arial`;x.textAlign='center';x.fillText(b.ch,cx,cy+bw*.2);x.textAlign='left'}else{x.fillStyle=s.sp==='or'?'#c9a24a':'#b9bdc4';x.fillRect(cx-3,py+3,6,bw-6)}px+=bw});
+ // descriptif
+ let ty=py+bw+60;x.fillStyle='#3b3733';x.font='500 30px Jost,Arial,sans-serif';desc(s).forEach(l=>{x.fillText(l,60,ty);ty+=44});
+ x.fillStyle='#a8864a';x.font='600 40px Jost,Arial,sans-serif';x.fillText((fr()?'Prix indicatif : ':'Indicative price: ')+G().fmt(price(s)),60,ty+16);
+ return new Promise(r=>cv.toBlob(r,'image/png'))}
+
+function link(s){return G().BASE+'#atelier-'+enc(s)}
+function waText(s){const f=fr();return `${f?'Bonjour Laetitia, voici le bracelet que j’ai conçu dans l’atelier G2L':'Hello Laetitia, here is the bracelet I designed in the G2L workshop'} :\n• ${desc(s).join('\n• ')}\n${f?'Ordre d’enfilage':'Stringing order'} : ${runs(s)}\n${f?'Prix indicatif':'Indicative price'} : ${G().fmt(price(s))}\n${f?'Voir le bracelet en image':'See the bracelet'} : ${link(s)}`}
+
+// Vue
+function chip(group,val,label,on){return `<button type="button" class="opt ${on?'on':''}" data-set="${group}" data-v="${esc(val)}">${label}</button>`}
+function view(code){
+ fromLink=false;let s=null;if(code){s=dec(code);if(s)fromLink=true}
+ if(!s){try{s=JSON.parse(localStorage.getItem('g2l-atelier'))}catch(e){}}
+ S=clean(s);brush=null;const f=fr();
+ return `<div class="w atelier"><p class="crumb"><a href="#accueil">${G().t('home')}</a> · ${f?'Atelier bracelet':'Bracelet workshop'}</p>
+ ${fromLink?`<div class="recu"><b>${f?'Modèle reçu':'Design received'}</b> ${f?'Voici le bracelet tel qu’il a été conçu, avec l’ordre d’enfilage perle par perle.':'Here is the bracelet exactly as designed, with the bead-by-bead stringing order.'}</div>`:''}
+ <div class="head" style="margin:18px auto 26px"><span class="kick">${f?'Nouveau · Atelier':'New · Workshop'}</span><h1 style="font-size:clamp(36px,5vw,56px)">${f?'Conçois ton bracelet':'Design your bracelet'}</h1><p>${f?'Choisis tes perles, tes couleurs et ton motif. Tu vois ton bracelet se composer en direct, puis Laetitia le monte à la main.':'Pick your beads, colours and pattern. Watch your bracelet come together live, then Laetitia strings it by hand.'}</p></div>
+ <div class="atl"><div class="prev"><div class="stage" id="stage"></div><div class="pbar"><div><small>${f?'Prix indicatif':'Indicative price'}</small><b id="aprice"></b></div><div id="acount"></div></div><div class="strip"></div>
+  ${acts()}</div>
+ <div class="opts2">
+  <section><h3><b>1</b>${f?'Le modèle':'The style'}</h3><div class="row2">${Object.keys(TYPES).map(k=>chip('t',k,lab(TYPES[k]),S.t===k)).join('')}</div>
+   <label for="aw">${f?'Tour de':'Size of'} <span id="wl"></span> : <b id="wv"></b></label><input type="range" id="aw" min="12" max="28" step="0.5" value="${S.w}"><p class="tip">${f?'Mesurez avec un mètre ruban ou une ficelle, sans serrer.':'Measure with a tape or a string, without tightening.'}</p></section>
+  <section><h3><b>2</b>${f?'Les perles':'The beads'}</h3><div class="row2">${[6,8,10].map(v=>chip('s',v,v+' mm',S.s===v)).join('')}</div><div class="fins">${Object.keys(FIN).map(k=>`<button type="button" class="fin ${S.f===k?'on':''}" data-set="f" data-v="${k}"><span class="mb ${k}"></span>${lab(FIN[k])}${FIN[k][2]?`<small>+${G().fmt(FIN[k][2])}</small>`:''}</button>`).join('')}</div></section>
+  <section><h3><b>3</b>${f?'Les couleurs':'The colours'} <small>${f?'(jusqu’à 4, dans l’ordre)':'(up to 4, in order)'}</small></h3><div class="pal" id="pal"></div>
+   <p class="tip">${f?'Inspirations :':'Ideas:'}</p><div class="row2">${INSP.map((p,i)=>`<button type="button" class="opt" data-insp="${i}">${lab(p)}</button>`).join('')}</div></section>
+  <section><h3><b>4</b>${f?'Le motif':'The pattern'}</h3><div class="row2">${Object.keys(MOT).map(k=>chip('m',k,lab(MOT[k]),S.m===k)).join('')}</div><button type="button" class="opt" id="shuf" ${S.m==='aleatoire'?'':'hidden'}>🎲 ${f?'Nouveau mélange':'New mix'}</button></section>
+  <section><h3><b>5</b>${f?'Les finitions':'The finishing touches'}</h3>
+   <p class="lbl">${f?'Intercalaires (rondelles strass)':'Spacers (rhinestone rondelles)'}</p><div class="row2">${Object.keys(SP).map(k=>chip('sp',k,lab(SP[k]),S.sp===k)).join('')}</div>
+   <p class="lbl">${f?'Breloque':'Charm'}</p><div class="row2">${Object.keys(CH).map(k=>chip('ch',k,lab(CH[k]),S.ch===k)).join('')}</div>
+   <label for="an">${f?'Prénom ou mot en perles-lettres (facultatif)':'Name or word in letter beads (optional)'}</label><input id="an" maxlength="10" value="${esc(S.n)}" placeholder="${f?'AWA, MAMAN…':'AWA, MUM…'}" autocomplete="off">
+   <p class="lbl">${f?'Fermeture':'Closure'}</p><div class="row2">${Object.keys(CL).map(k=>chip('cl',k,lab(CL[k]),S.cl===k)).join('')}</div></section>
+  <section><h3><b>6</b>${f?'Retouche perle par perle':'Bead-by-bead touch-up'}</h3><p class="tip" style="margin-top:0">${f?'Choisissez une couleur, puis touchez une perle sur l’aperçu pour la changer.':'Pick a colour, then tap a bead on the preview to change it.'}</p><div class="pal" id="brush"></div><button type="button" class="opt" id="unbrush">${f?'Effacer mes retouches':'Clear my edits'}</button></section>
+ <section class="mobacts"><h3><b>7</b>${f?'Je valide mon bracelet':'I confirm my bracelet'}</h3><div class="strip"></div>${acts()}</section>
+ </div></div></div>`}
+
+function acts(){const f=fr();return `<div class="acts2"><button class="btn full" type="button" data-act="add">${G().t('add')}</button><button class="btn wa full" type="button" data-act="send">${G().icons.wa}${f?'Envoyer mon modèle à Laetitia':'Send my design to Laetitia'}</button><div class="mini"><button type="button" class="btn line" data-act="img">${f?'Télécharger l’image':'Download image'}</button><button type="button" class="btn line" data-act="link">${f?'Copier le lien':'Copy link'}</button></div></div>`}
+function bead(i,on,attr){const c=COL[i][2];return `<button type="button" class="sw ${on?'on':''}" ${attr} title="${esc(cn(i))}" aria-label="${esc(cn(i))}" style="background:radial-gradient(circle at 35% 30%,${mix(c,'#ffffff',.55)},${c} 60%,${mix(c,'#000000',.3)})">${on&&typeof on==='number'?`<em>${on}</em>`:''}</button>`}
+function draw(anim){const f=fr();$('#stage').innerHTML=svg(S,{anim});$('#aprice').textContent=G().fmt(price(S));const N=count(S)*(S.t==='double'?2:1);$('#acount').textContent=`${N} ${f?'perles':'beads'} · ${S.s} mm`;document.querySelectorAll('.atelier .strip').forEach(e=>e.innerHTML=`<p>${f?'Ordre d’enfilage':'Stringing order'}</p><div>${strip(S)}</div>`);
+ $('#pal').innerHTML=COL.map((_,i)=>bead(i,S.c.includes(i)?S.c.indexOf(i)+1:false,`data-col="${i}"`)).join('');
+ $('#brush').innerHTML=COL.map((_,i)=>bead(i,brush===i,`data-br="${i}"`)).join('');
+ $('#wl').textContent=S.t==='cheville'?(f?'cheville':'ankle'):(f?'poignet':'wrist');$('#wv').textContent=S.w+' cm';
+ document.querySelectorAll('[data-set]').forEach(b=>b.classList.toggle('on',String(S[b.dataset.set])===b.dataset.v));
+ const sh=$('#shuf');if(sh)sh.hidden=S.m!=='aleatoire';$('#stage').classList.toggle('painting',brush!=null);store()}
+const $=q=>document.querySelector(q);
+function init(){const root=$('.atelier');if(!root)return;draw(true);
+ root.addEventListener('click',async e=>{const t=e.target.closest('button,g.bd');if(!t)return;
+  if(t.dataset.set){const k=t.dataset.set;let v=t.dataset.v;if(k==='s')v=+v;const struct=['t','s'].includes(k);if(k==='t'){S.w=v==='cheville'?Math.max(S.w,23):(S.w>22?17:S.w)}S[k]=v;if(struct)S.o={};draw(struct);return}
+  if(t.dataset.col!=null){const i=+t.dataset.col;if(S.c.includes(i)){if(S.c.length>1)S.c=S.c.filter(x=>x!==i)}else{S.c=S.c.concat(i).slice(-4)}draw();return}
+  if(t.dataset.insp!=null){const p=INSP[+t.dataset.insp][2];Object.assign(S,{f:S.f,sp:'none'},p);S.o={};draw(true);return}
+  if(t.dataset.br!=null){const i=+t.dataset.br;brush=brush===i?null:i;draw();return}
+  if(t.id==='unbrush'){S.o={};brush=null;draw();return}
+  if(t.id==='shuf'){S.r=Math.floor(Math.random()*9999);S.o={};draw(true);return}
+  if(t.matches('g.bd')&&brush!=null&&t.dataset.i!=null){S.o[t.dataset.i]=brush;draw();return}
+  if(t.dataset.act==='add'){let thumb='';try{const cv=document.createElement('canvas');cv.width=cv.height=240;const im=new Image();await new Promise((ok,ko)=>{im.onload=ok;im.onerror=ko;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(S,{size:400}))});const x=cv.getContext('2d');x.fillStyle='#f2ebe0';x.fillRect(0,0,240,240);x.drawImage(im,0,0,240,240);thumb=cv.toDataURL('image/jpeg',.8)}catch(err){}
+   G().addCustom({id:'brc-'+Date.now(),brc:JSON.parse(JSON.stringify(S)),price:price(S),q:1,img:thumb,desc:desc(S).join(' · '),link:link(S)});return}
+  if(t.dataset.act==='send'){const txt=waText(S);let shared=false;try{const blob=await image(S);const file=new File([blob],'bracelet-g2l.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:txt});shared=true}}catch(err){if(err&&err.name==='AbortError')return}
+   if(!shared){const u=G().wa(txt);window.open(u,'_blank')||(location.href=u)}return}
+  if(t.dataset.act==='img'){const blob=await image(S);const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bracelet-g2l.png';document.body.appendChild(a);a.click();a.remove();return}
+  if(t.dataset.act==='link'){const u=link(S);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>G().toast(G().t('copied')),()=>prompt('',u));return}
+ });
+ $('#aw').oninput=e=>{S.w=+e.target.value;S.o={};draw()};
+ $('#an').oninput=e=>{S.n=clean({n:e.target.value}).n;draw()};
+}
+window.Atelier={view,init,svg:(s,o)=>svg(clean(s),o)};
+})();
