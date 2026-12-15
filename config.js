@@ -22,7 +22,9 @@ window.G2L_CONFIG = {
   // TARIFS DE L'ATELIER « Conçois ton bracelet » (en FCFA) : prix d'EXEMPLE à remplacer.
   // Le prix d'un bracelet = montage + chaque perle + options. Il s'affiche en direct.
   atelier: {
-    base: { simple: 1500, double: 2500, cheville: 1500 },   // prix du montage selon le modèle
+    // prix du montage selon le modèle
+    base: { simple: 1500, double: 2500, triple: 3500, enfant: 1200, cheville: 1500, rasdecou: 3000, collier: 4000,
+            taille: 4000, couple: 3000, boucles: 2000, bague: 1500, sac: 2000 },
     perle: { facette: 80, mat: 70, pierre: 150, nacre: 100 }, // prix d'UNE perle de 8 mm
     taille: { 6: 0.8, 8: 1, 10: 1.3 },                       // 10 mm = 1,3 fois le prix d'une perle de 8 mm
     couleur: { "Doré": 40, "Argenté": 40 },                  // supplément par perle pour certaines couleurs
