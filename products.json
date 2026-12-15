@@ -103,7 +103,8 @@
   "description_en": "Sweet honey meets fiery chilli: a glossy glaze that caramelises over the coals. Wings, skewers, ribs: it works on everything.",
   "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-4 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "relevé",
-  "suggestion": "img/c-miel.jpg"
+  "suggestion": "img/c-miel.jpg",
+  "idees": "img/dg/aff-miel.jpg"
  },
  {
   "id": "braise",
@@ -119,7 +120,8 @@
   "description_en": "The marinade for braised chicken the way we love it: well seasoned, golden, smoky from the charcoal and juicy inside.",
   "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-5 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "nature",
-  "suggestion": "img/c-braise.jpg"
+  "suggestion": "img/c-braise.jpg",
+  "idees": "img/dg/aff-braise.jpg"
  },
  {
   "id": "roti",
@@ -135,7 +137,8 @@
   "description_en": "For an oven-roast chicken that fills the house with its smell, with golden skin and tender meat.",
   "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-6 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "doux",
-  "suggestion": "img/c-roti.jpg"
+  "suggestion": "img/c-roti.jpg",
+  "idees": "img/dg/aff-roti.jpg"
  },
  {
   "id": "poisson",
@@ -151,7 +154,8 @@
   "description_en": "Made for Ivorian-style braised carp: it flavours the flesh and gives a beautiful golden skin.",
   "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-7 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "doux",
-  "suggestion": "img/s-poisson.jpg"
+  "suggestion": "img/s-poisson.jpg",
+  "idees": "img/dg/aff-poisson.jpg"
  },
  {
   "id": "boeuf",
@@ -183,7 +187,8 @@
   "description_en": "Braised or grilled mackerel, seasoned just right.",
   "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-9 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "nature",
-  "suggestion": "img/c-maquereau.jpg"
+  "suggestion": "img/c-maquereau.jpg",
+  "idees": "img/dg/aff-maquereau.jpg"
  },
  {
   "id": "porc",
@@ -199,7 +204,8 @@
   "description_en": "Ribs, chops and pork grills: a marinade that makes the meat glossy and golden.",
   "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-10 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "doux",
-  "suggestion": "img/c-porc.jpg"
+  "suggestion": "img/c-porc.jpg",
+  "idees": "img/dg/aff-porc.jpg"
  },
  {
   "id": "piment",
@@ -230,7 +236,8 @@
   "description": "Cumin, coriandre, poivre noir, curcuma, cannelle : l'essentiel des épices de la cuisine maison, en sachets refermables.",
   "description_en": "Cumin, coriander, black pepper, turmeric, cinnamon: the essentials of home cooking, in resealable bags.",
   "details": "Contenu: 6 sachets de 50 g | Origine: Sélection de Laetitia | Conservation: Au sec",
-  "style": "nature"
+  "style": "nature",
+  "idees": "img/dg/aff-epices.jpg|img/dg/aff-epices2.jpg|img/dg/aff-epices3.jpg"
  },
  {
   "id": "cinq",
@@ -245,6 +252,7 @@
   "description": "Cinq mélanges préparés par Laetitia : grillades, poisson, riz parfumé, piment doux et sel aux herbes.",
   "description_en": "Five blends made by Laetitia: grill, fish, fragrant rice, mild chilli and herb salt.",
   "details": "Contenu: 5 pots de 80 g | Dosage: 1 cuillère à café pour 500 g | Conservation: Au sec, 12 mois",
-  "style": "relevé"
+  "style": "relevé",
+  "idees": "img/dg/aff-poudres.jpg"
  }
 ]

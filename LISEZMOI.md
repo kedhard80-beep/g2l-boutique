@@ -46,6 +46,7 @@ Sur l'accueil, les produits dont le nom contient « grillade » ou « braisé »
 4. Collez ce lien dans la colonne **photo** du tableau. Le site le transforme tout seul en image.
 
 Autre possibilité : déposer la photo dans le dossier `img` sur GitHub (**Add file > Upload files**) et écrire `img/nom-de-la-photo.jpg` dans la colonne photo.
+Colonne **idees** : une ou plusieurs images « Idées de préparation » affichées dans la fiche, sous la photo du produit (plusieurs liens séparés par une barre verticale `|`). Les affiches de Dame Gahuidi pour chaque rayon s'affichent en bas du rayon, dans « En cuisine » (dossier `img/dg/`).
 Pour les marinades, la photo principale (colonne **photo**) est le **bocal** ; la photo du plat va dans la colonne **suggestion** et s'affiche sur la fiche comme « Suggestion de présentation ».
 Les photos actuelles (bocaux, épices, poudres) sont de vraies photos libres de droits (Unsplash) en attendant celles de Dame Gahuidi. Le rayon Cubes naturels n'a pas encore de photo (emplacement « Photo à venir »).
 
