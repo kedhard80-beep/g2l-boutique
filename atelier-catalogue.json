@@ -1,0 +1,399 @@
+{
+ "_aide": "Catalogue de l'atelier. Pour ajouter une perle : copier un bloc, changer id (sans espace ni accent), nom, matière, prix (FCFA par perle) et photo (mettre la photo dans img/perles/cat/). Voir LISEZMOI.md.",
+ "matieres": {
+  "pierre": [
+   "Pierres naturelles",
+   "Natural stones"
+  ],
+  "cristal": [
+   "Cristal",
+   "Crystal"
+  ],
+  "verre": [
+   "Verre",
+   "Glass"
+  ],
+  "africaine": [
+   "Perles africaines",
+   "African beads"
+  ],
+  "bois": [
+   "Bois",
+   "Wood"
+  ],
+  "nacre": [
+   "Nacre et perles",
+   "Pearls"
+  ]
+ },
+ "perles": [
+  {
+   "id": "oeil-tigre",
+   "nom": "Œil de tigre",
+   "nom_en": "Tiger's eye",
+   "matiere": "pierre",
+   "taille": "8 mm",
+   "prix": 200,
+   "photo": "img/perles/cat/oeil-tigre.webp",
+   "couleur": "#7c6452"
+  },
+  {
+   "id": "onyx",
+   "nom": "Onyx noir",
+   "nom_en": "Black onyx",
+   "matiere": "pierre",
+   "taille": "8 mm",
+   "prix": 180,
+   "photo": "img/perles/cat/onyx.webp",
+   "couleur": "#3a3b44"
+  },
+  {
+   "id": "amethyste",
+   "nom": "Améthyste",
+   "nom_en": "Amethyst",
+   "matiere": "pierre",
+   "taille": "8 mm",
+   "prix": 250,
+   "photo": "img/perles/cat/amethyste.webp",
+   "couleur": "#a07ca1"
+  },
+  {
+   "id": "cristal-champagne",
+   "nom": "Cristal facetté champagne",
+   "nom_en": "Champagne faceted crystal",
+   "matiere": "cristal",
+   "taille": "8 mm",
+   "prix": 150,
+   "photo": "img/perles/cat/cristal-champagne.webp",
+   "couleur": "#c8b0b0"
+  },
+  {
+   "id": "quartz-rose",
+   "nom": "Quartz rose",
+   "nom_en": "Rose quartz",
+   "matiere": "pierre",
+   "taille": "8 mm",
+   "prix": 220,
+   "photo": "img/perles/cat/quartz-rose.webp",
+   "couleur": "#c09d9f"
+  },
+  {
+   "id": "agate-rouge",
+   "nom": "Agate rouge",
+   "nom_en": "Red agate",
+   "matiere": "pierre",
+   "taille": "8 mm",
+   "prix": 180,
+   "photo": "img/perles/cat/agate-rouge.webp",
+   "couleur": "#53221c"
+  },
+  {
+   "id": "lave",
+   "nom": "Pierre de lave",
+   "nom_en": "Lava stone",
+   "matiere": "pierre",
+   "taille": "8 mm",
+   "prix": 150,
+   "photo": "img/perles/cat/lave.webp",
+   "couleur": "#5a5e6c"
+  },
+  {
+   "id": "howlite",
+   "nom": "Howlite blanche",
+   "nom_en": "White howlite",
+   "matiere": "pierre",
+   "taille": "8 mm",
+   "prix": 150,
+   "photo": "img/perles/cat/howlite.webp",
+   "couleur": "#e3dfdd"
+  },
+  {
+   "id": "bois-clair",
+   "nom": "Bois clair",
+   "nom_en": "Light wood",
+   "matiere": "bois",
+   "taille": "8 mm",
+   "prix": 60,
+   "photo": "img/perles/cat/bois-clair.webp",
+   "couleur": "#c1ae9c"
+  },
+  {
+   "id": "bois-noyer",
+   "nom": "Bois de noyer",
+   "nom_en": "Walnut wood",
+   "matiere": "bois",
+   "taille": "8 mm",
+   "prix": 70,
+   "photo": "img/perles/cat/bois-noyer.webp",
+   "couleur": "#ab957e"
+  },
+  {
+   "id": "verre-bleu-roi",
+   "nom": "Verre bleu roi",
+   "nom_en": "Royal blue glass",
+   "matiere": "verre",
+   "taille": "8 mm",
+   "prix": 80,
+   "photo": "img/perles/cat/verre-bleu-roi.webp",
+   "couleur": "#1c2d98"
+  },
+  {
+   "id": "verre-jaune",
+   "nom": "Verre jaune soleil",
+   "nom_en": "Sun yellow glass",
+   "matiere": "verre",
+   "taille": "8 mm",
+   "prix": 80,
+   "photo": "img/perles/cat/verre-jaune.webp",
+   "couleur": "#ecc050"
+  },
+  {
+   "id": "verre-orange",
+   "nom": "Verre orange",
+   "nom_en": "Orange glass",
+   "matiere": "verre",
+   "taille": "8 mm",
+   "prix": 80,
+   "photo": "img/perles/cat/verre-orange.webp",
+   "couleur": "#d77740"
+  },
+  {
+   "id": "verre-rouge",
+   "nom": "Verre rouge",
+   "nom_en": "Red glass",
+   "matiere": "verre",
+   "taille": "8 mm",
+   "prix": 80,
+   "photo": "img/perles/cat/verre-rouge.webp",
+   "couleur": "#a63831"
+  },
+  {
+   "id": "verre-blanc",
+   "nom": "Verre blanc laiteux",
+   "nom_en": "Milky white glass",
+   "matiere": "verre",
+   "taille": "8 mm",
+   "prix": 80,
+   "photo": "img/perles/cat/verre-blanc.webp",
+   "couleur": "#c0d1e8"
+  },
+  {
+   "id": "cornaline",
+   "nom": "Cornaline",
+   "nom_en": "Carnelian",
+   "matiere": "pierre",
+   "taille": "8 mm",
+   "prix": 200,
+   "photo": "img/perles/cat/cornaline.webp",
+   "couleur": "#b45a36"
+  },
+  {
+   "id": "agate-grise",
+   "nom": "Agate grise",
+   "nom_en": "Grey agate",
+   "matiere": "pierre",
+   "taille": "8 mm",
+   "prix": 160,
+   "photo": "img/perles/cat/agate-grise.webp",
+   "couleur": "#828899"
+  },
+  {
+   "id": "jade-jaune",
+   "nom": "Jade jaune",
+   "nom_en": "Yellow jade",
+   "matiere": "pierre",
+   "taille": "8 mm",
+   "prix": 200,
+   "photo": "img/perles/cat/jade-jaune.webp",
+   "couleur": "#ddb54b"
+  },
+  {
+   "id": "lapis",
+   "nom": "Lapis-lazuli",
+   "nom_en": "Lapis lazuli",
+   "matiere": "pierre",
+   "taille": "8 mm",
+   "prix": 250,
+   "photo": "img/perles/cat/lapis.webp",
+   "couleur": "#223c80"
+  },
+  {
+   "id": "calcedoine-bleue",
+   "nom": "Calcédoine bleue",
+   "nom_en": "Blue chalcedony",
+   "matiere": "pierre",
+   "taille": "8 mm",
+   "prix": 200,
+   "photo": "img/perles/cat/calcedoine-bleue.webp",
+   "couleur": "#b7c9d7"
+  },
+  {
+   "id": "agate-rose",
+   "nom": "Agate rose",
+   "nom_en": "Pink agate",
+   "matiere": "pierre",
+   "taille": "8 mm",
+   "prix": 180,
+   "photo": "img/perles/cat/agate-rose.webp",
+   "couleur": "#d8c1c2"
+  },
+  {
+   "id": "agate-brune",
+   "nom": "Agate brune rubanée",
+   "nom_en": "Banded brown agate",
+   "matiere": "pierre",
+   "taille": "8 mm",
+   "prix": 180,
+   "photo": "img/perles/cat/agate-brune.webp",
+   "couleur": "#6b3c3e"
+  },
+  {
+   "id": "agate-verte",
+   "nom": "Agate mousse verte",
+   "nom_en": "Green moss agate",
+   "matiere": "pierre",
+   "taille": "8 mm",
+   "prix": 180,
+   "photo": "img/perles/cat/agate-verte.webp",
+   "couleur": "#728d88"
+  },
+  {
+   "id": "perle-eau-douce",
+   "nom": "Perle d'eau douce",
+   "nom_en": "Freshwater pearl",
+   "matiere": "nacre",
+   "taille": "8 mm",
+   "prix": 300,
+   "photo": "img/perles/cat/perle-eau-douce.webp",
+   "couleur": "#dad9db"
+  },
+  {
+   "id": "afr-rouge",
+   "nom": "Perle africaine rouge mouchetée",
+   "nom_en": "Speckled red African bead",
+   "matiere": "africaine",
+   "taille": "8 mm",
+   "prix": 150,
+   "photo": "img/perles/cat/afr-rouge.webp",
+   "couleur": "#b45d62"
+  },
+  {
+   "id": "afr-jaune",
+   "nom": "Perle africaine jaune",
+   "nom_en": "Yellow African bead",
+   "matiere": "africaine",
+   "taille": "8 mm",
+   "prix": 150,
+   "photo": "img/perles/cat/afr-jaune.webp",
+   "couleur": "#f7d387"
+  },
+  {
+   "id": "afr-marbree",
+   "nom": "Perle africaine marbrée",
+   "nom_en": "Marbled African bead",
+   "matiere": "africaine",
+   "taille": "8 mm",
+   "prix": 150,
+   "photo": "img/perles/cat/afr-marbree.webp",
+   "couleur": "#bfc5cb"
+  },
+  {
+   "id": "porcelaine-bleue",
+   "nom": "Porcelaine bleue et blanche",
+   "nom_en": "Blue and white porcelain",
+   "matiere": "africaine",
+   "taille": "8 mm",
+   "prix": 180,
+   "photo": "img/perles/cat/porcelaine-bleue.webp",
+   "couleur": "#7d81a4"
+  },
+  {
+   "id": "krobo-raye",
+   "nom": "Krobo bleu et blanc",
+   "nom_en": "Blue and white Krobo",
+   "matiere": "africaine",
+   "taille": "8 mm",
+   "prix": 150,
+   "photo": "img/perles/cat/krobo-raye.webp",
+   "couleur": "#7e89bd"
+  },
+  {
+   "id": "oeil-nazar",
+   "nom": "Œil bleu (nazar)",
+   "nom_en": "Blue eye (nazar)",
+   "matiere": "verre",
+   "taille": "8 mm",
+   "prix": 250,
+   "photo": "img/perles/cat/oeil-nazar.webp",
+   "couleur": "#5f618a"
+  },
+  {
+   "id": "millefiori",
+   "nom": "Verre millefiori",
+   "nom_en": "Millefiori glass",
+   "matiere": "verre",
+   "taille": "8 mm",
+   "prix": 200,
+   "photo": "img/perles/cat/millefiori.webp",
+   "couleur": "#9d857a"
+  }
+ ],
+ "breloques": [
+  {
+   "id": "coeur",
+   "nom": "Cœur ouvert à anneaux",
+   "nom_en": "Open heart with rings",
+   "prix": 1500,
+   "photo": "img/breloques/coeur.webp",
+   "ratio": 0.867
+  },
+  {
+   "id": "etoile",
+   "nom": "Étoile de mer",
+   "nom_en": "Starfish",
+   "prix": 1000,
+   "photo": "img/breloques/etoile.webp",
+   "ratio": 0.866
+  },
+  {
+   "id": "fleur-perle",
+   "nom": "Trèfle fleuri à perle",
+   "nom_en": "Flower clover with pearl",
+   "prix": 2000,
+   "photo": "img/breloques/fleur-perle.webp",
+   "ratio": 1.339
+  },
+  {
+   "id": "papillon",
+   "nom": "Papillon",
+   "nom_en": "Butterfly",
+   "prix": 1000,
+   "photo": "img/breloques/papillon.webp",
+   "ratio": 0.8
+  },
+  {
+   "id": "fleur",
+   "nom": "Fleur",
+   "nom_en": "Flower",
+   "prix": 1000,
+   "photo": "img/breloques/fleur.webp",
+   "ratio": 1.29
+  },
+  {
+   "id": "feuille",
+   "nom": "Branche fleurie",
+   "nom_en": "Flowering branch",
+   "prix": 1000,
+   "photo": "img/breloques/feuille.webp",
+   "ratio": 1.754
+  },
+  {
+   "id": "oeil-nazar",
+   "nom": "Œil bleu (nazar)",
+   "nom_en": "Blue eye (nazar)",
+   "prix": 800,
+   "photo": "img/breloques/oeil-nazar.webp",
+   "ratio": 1.0
+  }
+ ]
+}

@@ -83,3 +83,19 @@ Les perles de l'atelier sont de vraies photos (dossier `img/perles/`) colorées 
 Pour utiliser les photos de Laetitia : une photo de perle blanche ou claire, bien ronde, en gros plan, recadrée en carré ; remplacez le fichier du même nom.
 
 Photos d'origine (Unsplash, licence libre) : cristal facetté `photo-1600119612651`, sphère blanche `photo-1604065619075`, sphère de pierre `photo-1661120830843`, perle `photo-1611444111920`.
+
+## La galerie de perles et de breloques de l'atelier
+
+Toutes les perles en photo (bouton « Voir toutes les perles ») et toutes les breloques sont dans **un seul fichier : `atelier-catalogue.json`**. On peut le modifier sur GitHub avec le crayon, sans toucher au reste.
+
+Pour ajouter une de vos perles :
+1. Prenez la perle en photo de près, en plein jour, sur un fond blanc, bien nette.
+2. Recadrez la photo en carré autour de la perle, puis déposez-la dans le dossier `img/perles/cat/` (bouton « Add file » puis « Upload files » sur GitHub). Nom sans espace ni accent, par exemple `perle-verte.jpg`.
+3. Dans `atelier-catalogue.json`, copiez un bloc de perle et changez : `id` (même nom que la photo, sans l'extension), `nom`, `matiere` (pierre, cristal, verre, africaine, bois ou nacre), `taille`, `prix` (en FCFA pour UNE perle) et `photo` (chemin de la photo). `couleur` sert de secours si la photo ne charge pas.
+4. Pour retirer une perle, supprimez son bloc.
+
+Les breloques se gèrent de la même façon dans la partie `breloques` (photos dans `img/breloques/`, de préférence détourées sur fond transparent en PNG ; `ratio` = hauteur ÷ largeur de la photo).
+
+Délais : les formules Standard, Rapide et Express (jours et supplément en %) se changent dans `config.js`, bloc `atelier` puis `delai`. Ce sont des exemples à confirmer.
+
+Photos actuelles : photos d'illustration libres de droits (Unsplash), à remplacer par vos propres perles dès que possible. Il manque encore de vraies photos pour : breloques lune, croix, main de Fatma et initiale ; perles métal or et argent.
