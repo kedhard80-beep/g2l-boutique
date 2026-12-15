@@ -2,7 +2,7 @@
 window.G2L_CONFIG = {
   // Numéro WhatsApp qui reçoit les commandes, avec l'indicatif du pays, sans + ni espaces.
   // Exemple : "2250700000000". Laisser vide tant que le numéro n'est pas choisi.
-  whatsapp: "",
+  whatsapp: "2250749793212",
 
   // Lien CSV d'un Google Sheet publié (voir le guide LISEZMOI.md).
   // Laisser vide pour utiliser le fichier products.json.
