@@ -31,15 +31,16 @@ const store=()=>{try{localStorage.setItem('g2l-atelier',JSON.stringify(S))}catch
 function count(s){let n=Math.max(12,Math.round((s.w+1)*10/s.s));const k=s.c?s.c.length:1;if(s.m==='alterne'&&k>1)n=Math.round(n/k)*k;return n}
 function rnd(seed){let x=seed*9301+49297;return()=>{x=(x*9301+49297)%233280;return x/233280}}
 function seq(s){
- const N=count(s)*(s.t==='double'?2:1),k=s.c.length,R=rnd(s.r||7),mid=(N-1)/2;
- const beads=[];for(let i=0;i<N;i++){let ci;const d=Math.abs(i-mid)/(N/2);
-  switch(s.m){case'alterne':ci=s.c[i%k];break;case'bandes':ci=s.c[Math.floor(i/3)%k];break;case'degrade':ci=s.c[Math.min(k-1,Math.floor(d*k))];break;case'centre':ci=Math.abs(i-mid)<=1?(s.c[Math.abs(i-mid)<.6&&k>2?2:1]??s.c[0]):s.c[0];break;case'aleatoire':ci=s.c[Math.floor(R()*k)];break;default:ci=s.c[0]}
-  if(s.o[i]!=null&&COL[s.o[i]])ci=+s.o[i];beads.push({k:'b',c:ci,i})}
- // lettres du prénom au centre
- const L=[...s.n];if(L.length){const st=Math.round(mid-(L.length-1)/2);L.forEach((ch,j)=>{if(beads[st+j])beads[st+j]={k:'l',ch,i:st+j}})}
- // intercalaires : de part et d'autre du centre et aux quarts
- if(s.sp!=='none'){const half=L.length?Math.ceil(L.length/2)+0.5:1.5;const cut=[mid-half,mid+half,N*0.25-0.5,N*0.75-0.5].map(x=>Math.floor(x)+1);const out=[];beads.forEach((b,i)=>{if(cut.includes(i))out.push({k:'s'});out.push(b)});return out}
- return beads}
+ const N=count(s),k=s.c.length,R=rnd(s.r||7),mid=(N-1)/2,nr=s.t==='double'?2:1,all=[];
+ for(let ring=0;ring<nr;ring++){const off=ring*N;
+  const beads=[];for(let j=0;j<N;j++){const i=off+j;let ci;const d=Math.abs(j-mid)/(N/2);
+   switch(s.m){case'alterne':ci=s.c[j%k];break;case'bandes':ci=s.c[Math.floor(j/3)%k];break;case'degrade':ci=s.c[Math.min(k-1,Math.floor(d*k))];break;case'centre':ci=Math.abs(j-mid)<=1?(s.c[Math.abs(j-mid)<.6&&k>2?2:1]??s.c[0]):s.c[0];break;case'aleatoire':ci=s.c[Math.floor(R()*k)];break;default:ci=s.c[0]}
+   if(s.o[i]!=null&&COL[s.o[i]])ci=+s.o[i];beads.push({k:'b',c:ci,i,ring})}
+  // lettres du prénom au centre du premier tour
+  const L=ring===0?[...s.n]:[];if(L.length){const st=Math.round(mid-(L.length-1)/2);L.forEach((ch,j)=>{if(beads[st+j])beads[st+j]={k:'l',ch,i:off+st+j,ring}})}
+  // intercalaires : de part et d'autre du centre et aux quarts
+  if(s.sp!=='none'){const half=L.length?Math.ceil(L.length/2)+0.5:1.5;const cut=[mid-half,mid+half,N*0.25-0.5,N*0.75-0.5].map(x=>Math.floor(x)+1);beads.forEach((b,j)=>{if(cut.includes(j))all.push({k:'s',ring});all.push(b)})}else all.push(...beads)}
+ return all}
 // Tarifs : modifiables dans config.js (bloc « atelier »)
 const TDEF={base:{simple:1500,double:2500,cheville:1500},perle:{facette:80,mat:70,pierre:150,nacre:100},taille:{6:0.8,8:1,10:1.3},couleur:{'Doré':40,'Argenté':40},lettre:150,intercalaire:100,breloque:{coeur:1000,etoile:1000,trefle:1000,initiale:1500},fil:{elastique:200,cire:300,nylon:300,cable:500,memoire:700},fermoir:{aucun:0,coulissant:500,mousqueton:600,aimante:1000},motif:{uni:0,alterne:0,bandes:0,degrade:300,centre:200,aleatoire:0},arrondi:100};
 function TAR(){const c=(window.G2L_CONFIG&&window.G2L_CONFIG.atelier)||{};const o={};for(const k in TDEF)o[k]=typeof TDEF[k]==='object'?Object.assign({},TDEF[k],c[k]||{}):(c[k]!=null?+c[k]:TDEF[k]);return o}
@@ -67,11 +68,11 @@ const TEX={};const texSrc=f=>TEX[f]||('img/perles/'+f+'.png');
 function loadTex(cb){let n=0;Object.keys(FIN).forEach(f=>{if(TEX[f]){if(++n===4)cb&&cb();return}fetch('img/perles/'+f+'.png').then(r=>r.blob()).then(b=>new Promise(ok=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.readAsDataURL(b)})).then(d=>{TEX[f]=d}).catch(()=>{}).finally(()=>{if(++n===4)cb&&cb()})})}
 function svg(s,opt={}){
  const items=seq(s),dbl=s.t==='double';const W=opt.size||400,C=W/2;
- const rings=dbl?[items.slice(0,Math.ceil(items.length/2)),items.slice(Math.ceil(items.length/2))]:[items];
+ const rings=dbl?[items.filter(b=>b.ring===0),items.filter(b=>b.ring===1)]:[items];
  const used=new Set();items.forEach(b=>b.k==='b'&&used.add(b.c));
  let defs=[...used].map(c=>grad(c,s.f)).join('')+`<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a6"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#8f6d24"/></linearGradient><linearGradient id="silv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b9bdc4"/><stop offset="1" stop-color="#7d828a"/></linearGradient><filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter><pattern id="speck" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".9" fill="#000" opacity=".22"/><circle cx="6.5" cy="7" r=".7" fill="#fff" opacity=".35"/><circle cx="7" cy="2" r=".5" fill="#000" opacity=".18"/></pattern>`;
  let body='',n=0;
- rings.forEach((ring,ri)=>{const R=(dbl?(ri?C*0.56:C*0.74):C*0.68);const gap=(ri===0&&s.fe!=='aucun')?1.3:0;const bu=ring.reduce((a,b)=>a+(b.k==='s'?.38:1),0);const units=bu+gap;const step=2*Math.PI/units;const r=Math.min(R*step/2*0.97,C*0.12);
+ rings.forEach((ring,ri)=>{const R=(dbl?(ri?C*0.46:C*0.66):C*0.68);const gap=(ri===0&&s.fe!=='aucun')?1.3:0;const bu=ring.reduce((a,b)=>a+(b.k==='s'?.38:1),0);const units=bu+gap;const step=2*Math.PI/units;const r=Math.min(R*step/2*0.97,C*0.12,dbl?C*0.088:99);
   let a=Math.PI/2+(bu/2)*step-(ring[0]&&ring[0].k==='s'?.19:.5)*step;
   const fc=FIL[s.fil];body+=s.fil==='elastique'?`<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#bfb7ab" stroke-opacity=".55" stroke-width="${fc[3]}"/>`:s.fil==='nylon'?`<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#d8d1c6" stroke-width="${fc[3]}" stroke-dasharray="2 1.2"/>`:s.fil==='cable'?`<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="url(#silv)" stroke-width="${fc[3]}"/>`:s.fil==='memoire'?`<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="url(#silv)" stroke-width="${fc[3]}"/><circle cx="${C}" cy="${C}" r="${R+3}" fill="none" stroke="url(#silv)" stroke-width="1.4" stroke-dasharray="40 300"/>`:`<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="${fc[2]}" stroke-width="${fc[3]}"/>`;
   ring.forEach((b,j)=>{const u=b.k==='s'?.38:1;if(j>0){const pu=ring[j-1].k==='s'?.38:1;a-=(pu/2+u/2)*step}const x=C+R*Math.cos(a),y=C+R*Math.sin(a),deg=a*180/Math.PI;const dl=opt.anim?`style="animation-delay:${(n++)*12}ms"`:'';
@@ -79,14 +80,14 @@ function svg(s,opt={}){
    else if(b.k==='l'){const z=r*1.7;body+=`<g class="bd" data-i="${b.i}" ${dl} transform="rotate(${(deg-90).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"><rect x="${(x-z/2).toFixed(1)}" y="${(y-z/2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" rx="${(z*.18).toFixed(1)}" fill="#fbfaf6" stroke="#bdb5a6" stroke-width=".8"/><text x="${x.toFixed(1)}" y="${(y+z*.17).toFixed(1)}" text-anchor="middle" font-family="Jost,Arial,sans-serif" font-weight="600" font-size="${(z*.52).toFixed(1)}" fill="#2a2622">${esc(b.ch)}</text></g>`}
    else{const g=s.sp==='or'?'gold':'silv';body+=`<g ${dl} class="bd" transform="rotate(${deg.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"><rect x="${(x-r*.2).toFixed(1)}" y="${(y-r*.78).toFixed(1)}" width="${(r*.4).toFixed(1)}" height="${(r*1.56).toFixed(1)}" rx="${(r*.16).toFixed(1)}" fill="url(#${g})"/>${[-.45,0,.45].map(q=>`<circle cx="${x.toFixed(1)}" cy="${(y+q*r).toFixed(1)}" r="${(r*.11).toFixed(1)}" fill="#fff" opacity=".9"/>`).join('')}</g>`}
   });
-  if(ri===0&&s.ch!=='none'){const y0=C+R+r+4,cx=C;const g='url(#gold)';let shape='';const k=r*1.25;
+  if(ri===0&&s.ch!=='none'){const y0=C+R+r+4,cx=C;const g='url(#gold)';let shape='';const k=Math.min(r*1.25,C*0.11);
    if(s.ch==='coeur')shape=`<path d="M${cx} ${y0+k*2.1} C ${cx-k*1.6} ${y0+k*1.1}, ${cx-k*1.1} ${y0+k*.1}, ${cx} ${y0+k*.75} C ${cx+k*1.1} ${y0+k*.1}, ${cx+k*1.6} ${y0+k*1.1}, ${cx} ${y0+k*2.1}Z" fill="${g}" stroke="#8f6d24" stroke-width=".7"/>`;
    else if(s.ch==='etoile')shape=`<polygon points="${Array.from({length:10},(_,q)=>{const rr=q%2?k*.45:k;const t=-Math.PI/2+q*Math.PI/5;return(cx+rr*Math.cos(t)).toFixed(1)+','+(y0+k*1.25+rr*Math.sin(t)).toFixed(1)}).join(' ')}" fill="${g}" stroke="#8f6d24" stroke-width=".7"/>`;
    else if(s.ch==='trefle')shape=[[0,-.45],[-.45,.05],[.45,.05]].map(([dx,dy])=>`<circle cx="${(cx+dx*k).toFixed(1)}" cy="${(y0+k*1.2+dy*k).toFixed(1)}" r="${(k*.5).toFixed(1)}" fill="${g}" stroke="#8f6d24" stroke-width=".6"/>`).join('')+`<rect x="${cx-.8}" y="${y0+k*1.3}" width="1.6" height="${k*.9}" fill="#8f6d24"/>`;
    else shape=`<circle cx="${cx}" cy="${(y0+k*1.2).toFixed(1)}" r="${k.toFixed(1)}" fill="${g}" stroke="#8f6d24" stroke-width=".7"/><text x="${cx}" y="${(y0+k*1.55).toFixed(1)}" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="${(k*1.1).toFixed(1)}" fill="#5b4210">${esc((s.n.replace(/[^A-ZÀ-Ý]/g,'')[0])||'G')}</text>`;
    body+=`<g class="charm"><circle cx="${cx}" cy="${y0}" r="${(k*.28).toFixed(1)}" fill="none" stroke="#a8862f" stroke-width="1.4"/>${shape}</g>`}
  });
- {const R=dbl?C*0.74:C*0.68,y0=C-R,cx=C;
+ {const R=dbl?C*0.66:C*0.68,y0=C-R,cx=C;
   if(s.fe==='coulissant')body+=`<g><rect x="${cx-11}" y="${y0-8}" width="22" height="16" rx="4" fill="${FIL[s.fil][2]}" stroke="#3e2a18" stroke-width=".8"/>${[-6,-2,2,6].map(q=>`<path d="M${cx+q} ${y0-8} v16" stroke="#3e2a18" stroke-opacity=".45" stroke-width="1"/>`).join('')}<path d="M${cx-11} ${y0+2} q-6 10 -2 18 M${cx+11} ${y0+2} q6 10 2 18" stroke="${FIL[s.fil][2]}" stroke-width="2.4" fill="none"/></g>`;
   else if(s.fe==='mousqueton')body+=`<g><ellipse cx="${cx-6}" cy="${y0}" rx="7" ry="4.6" fill="none" stroke="url(#gold)" stroke-width="2.6"/><path d="M${cx+1} ${y0} h4" stroke="url(#gold)" stroke-width="2"/><circle cx="${cx+9}" cy="${y0}" r="3.6" fill="none" stroke="url(#gold)" stroke-width="2"/></g>`;
   else if(s.fe==='aimante')body+=`<g><rect x="${cx-10}" y="${y0-5}" width="20" height="10" rx="5" fill="url(#gold)" stroke="#8f6d24" stroke-width=".8"/><path d="M${cx} ${y0-5} v10" stroke="#8f6d24" stroke-width="1"/></g>`;}
