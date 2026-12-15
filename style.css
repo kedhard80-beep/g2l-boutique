@@ -432,3 +432,7 @@ body.noscroll{overflow:hidden}
 .sb.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
 .galf .opt{padding:6px 12px;font-size:13px}
 @media(max-width:600px){.galmini{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-height:380px}.gm b{font-size:10px}}
+.ci{position:relative;flex:none;overflow:hidden}
+.ci img{max-width:54px!important;max-height:54px!important;width:auto;height:auto;object-fit:contain}
+.ci em{position:absolute;right:3px;top:3px;background:var(--gold);color:#fff;font:600 11px/18px Jost;font-style:normal;width:18px;height:18px;border-radius:50%;text-align:center}
+.chc{min-height:118px;justify-content:flex-start}

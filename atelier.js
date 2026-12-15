@@ -34,12 +34,12 @@ const INSP=[['Côte d’Ivoire',"Côte d'Ivoire",{c:[6,0,8],m:'bandes'}],['Auror
 const lab=o=>o[fr()?0:1];
 const LS={bois:['Bois naturel','Natural wood'],blanc:['Blanc nacré','Pearly white'],or:['Dorées','Gold']};
 const LF={rond:['Rondes','Round'],cube:['Cubes (dés)','Cubes (dice)']};
-const DEF={lf:'rond',ls:'bois',dl:'standard',t:'simple',w:17,s:8,f:'facette',c:['oeil-tigre','amethyste'],m:'alterne',sp:'or',ch:'none',n:'',fil:'elastique',fe:'aucun',o:{},r:7};
+const DEF={ch:[],lf:'rond',ls:'bois',dl:'standard',t:'simple',w:17,s:8,f:'facette',c:['oeil-tigre','amethyste'],m:'alterne',sp:'or',n:'',fil:'elastique',fe:'aucun',o:{},r:7};
 let S=null,brush=null,fromLink=false;
 
 const enc=s=>btoa(unescape(encodeURIComponent(JSON.stringify(s)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const dec=c=>{try{return JSON.parse(decodeURIComponent(escape(atob(c.replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){return null}};
-const clean=s=>{const d=Object.assign({},DEF,s||{});d.c=(Array.isArray(d.c)?d.c:[]).map(x=>isC(x)&&/^[a-z0-9-]{1,40}$/.test(x)?x:Number(x)).filter(i=>isC(i)||COL[i]).slice(0,4);if(!d.c.length)d.c=[0];if(!TYPES[d.t])d.t='simple';if(!FIN[d.f])d.f='facette';if(!MOT[d.m])d.m='uni';if(!SP[d.sp])d.sp='none';if(!DL[d.dl])d.dl='standard';if(!LF[d.lf])d.lf='rond';if(d.ch==='trefle')d.ch='fleur-perle';if(d.ch==='initiale'||!/^[a-z0-9-]{1,40}$/.test(d.ch))d.ch='none';if(!LS[d.ls])d.ls='bois';if(d.cl==='coulissant'&&!s.fil){d.fil='cire';d.fe='coulissant'}if(!FIL[d.fil])d.fil='elastique';if(!FEOK[d.fil].includes(d.fe))d.fe=FEOK[d.fil][0];delete d.cl;d.s=[6,8,10].includes(+d.s)?+d.s:8;{const M=TM[d.t];d.w=Math.max(M.min,Math.min(M.max,+d.w||M.def))}if(TM[d.t].k==='strand')d.fe='aucun';d.n=String(d.n||'').toUpperCase().replace(/[^A-ZÀ-ÖØ-Ý0-9♥ ]/g,'').slice(0,10);d.o=d.o&&typeof d.o==='object'?d.o:{};return d};
+const clean=s=>{const d=Object.assign({},DEF,s||{});d.c=(Array.isArray(d.c)?d.c:[]).map(x=>isC(x)&&/^[a-z0-9-]{1,40}$/.test(x)?x:Number(x)).filter(i=>isC(i)||COL[i]).slice(0,4);if(!d.c.length)d.c=[0];if(!TYPES[d.t])d.t='simple';if(!FIN[d.f])d.f='facette';if(!MOT[d.m])d.m='uni';if(!SP[d.sp])d.sp='none';if(!DL[d.dl])d.dl='standard';if(!LF[d.lf])d.lf='rond';{let c=Array.isArray(d.ch)?d.ch:(d.ch&&d.ch!=='none'?[d.ch]:[]);d.ch=c.map(x=>x==='trefle'?'fleur-perle':x).filter(x=>typeof x==='string'&&x!=='initiale'&&/^[a-z0-9-]{1,40}$/.test(x)).slice(0,5)}if(!LS[d.ls])d.ls='bois';if(d.cl==='coulissant'&&!s.fil){d.fil='cire';d.fe='coulissant'}if(!FIL[d.fil])d.fil='elastique';if(!FEOK[d.fil].includes(d.fe))d.fe=FEOK[d.fil][0];delete d.cl;d.s=[6,8,10].includes(+d.s)?+d.s:8;{const M=TM[d.t];d.w=Math.max(M.min,Math.min(M.max,+d.w||M.def))}if(TM[d.t].k==='strand')d.fe='aucun';d.n=String(d.n||'').toUpperCase().replace(/[^A-ZÀ-ÖØ-Ý0-9♥ ]/g,'').slice(0,10);d.o=d.o&&typeof d.o==='object'?d.o:{};return d};
 const store=()=>{try{localStorage.setItem('g2l-atelier',JSON.stringify(S))}catch(e){}};
 
 // Nombre de perles et séquence
@@ -66,7 +66,7 @@ function breakdown(s){const T=TAR(),f=fr(),it=seq(s),rows=[];const per=(+T.perle
  Object.keys(nb).map(ckey).forEach(c=>{if(isC(c)){const p=PB(c);rows.push([`${nb[c]} ${f?'perles':'beads'} ${cn(c).toLowerCase()} (${s.s} mm)`,Math.round(nb[c]*(p?+p.prix:per)*(+T.taille[s.s]||1))]);return}const sup=+T.couleur[COL[c][0]]||0;rows.push([`${nb[c]} ${f?'perles':'beads'} ${cn(+c).toLowerCase()} (${s.s} mm, ${lab(FIN[s.f]).toLowerCase()})`,Math.round(nb[c]*(per+sup))])});
  const nl=it.filter(b=>b.k==='l').length;if(nl)rows.push([`${nl} ${f?'perles-lettres':'letter beads'} ${lab(LF[s.lf]).toLowerCase()}`,nl*(s.lf==='cube'?(+T.lettreCube||+T.lettre):+T.lettre)]);
  const ns=it.filter(b=>b.k==='s').length;if(ns)rows.push([`${ns} ${f?'intercalaires':'spacers'} ${lab(SP[s.sp]).toLowerCase()}`,ns*T.intercalaire]);
- if(s.ch!=='none'){const q=tm(s).k==='rings'?1:tm(s).n;rows.push([(q>1?q+' ':'')+(f?(q>1?'breloques ':'Breloque '):(q>1?'charms ':'Charm '))+chName(s.ch).toLowerCase(),q*(BR(s.ch)?+BR(s.ch).prix:(+T.breloque[s.ch]||0))])}
+ {const q=tm(s).k==='rings'?1:tm(s).n;s.ch.forEach(id=>{const o=BR(id);rows.push([(q>1?q+' ':'')+(f?(q>1?'breloques ':'Breloque '):(q>1?'charms ':'Charm '))+chName(id).toLowerCase(),q*(o?+o.prix:(+T.breloque[id]||0))])})}
  rows.push([lab(FIL[s.fil]),(+T.fil[s.fil]||0)*tm(s).n]);if(+T.fermoir[s.fe])rows.push([lab(FE[s.fe]),+T.fermoir[s.fe]]);
  if(+T.motif[s.m])rows.push([(f?'Motif ':'Pattern ')+lab(MOT[s.m]).toLowerCase(),+T.motif[s.m]]);
  const D=T.delai[s.dl]||{};const pc=+D.pct||0;if(pc){const sub=rows.reduce((a,r)=>a+r[1],0);rows.push([`${f?'Délai':'Lead time'} ${lab(DL[s.dl]).toLowerCase()} (${D.jours||''}) +${pc} %`,Math.round(sub*pc/100)])}
@@ -110,14 +110,14 @@ function svg(s,opt={}){
   ring.forEach((b,j)=>{const u=b.k==='s'?.38:1;if(j>0){const pu=ring[j-1].k==='s'?.38:1;a-=(pu/2+u/2)*step}const x=cx0+R*Math.cos(a),y=cy0+R*Math.sin(a),deg=a*180/Math.PI;const dl=opt.anim?`style="animation-delay:${(n++)*12}ms"`:'';
    put(b,x,y,r,deg,dl);
   });
-  if(RG.charm&&s.ch!=='none'&&BR(s.ch)){const o=BR(s.ch),cx=cx0,k=Math.max(C*0.24,Math.min(r*3.4,C*0.28)),hh=k*(+o.ratio||1),top=cy0+R+r*0.62,y0=top+k*0.2;
-   body+=`<g class="charm"><ellipse cx="${cx}" cy="${(top+k*.08).toFixed(1)}" rx="${(k*.11).toFixed(1)}" ry="${(k*.16).toFixed(1)}" fill="none" stroke="url(#gold)" stroke-width="1.8" filter="url(#dsh)"/><image href="${ph(o.photo)}" x="${(cx-k/2).toFixed(1)}" y="${y0.toFixed(1)}" width="${k.toFixed(1)}" height="${hh.toFixed(1)}" filter="url(#dsh)"/></g>`;maxY=Math.max(maxY,y0+hh+4)}
+  if(RG.charm){const L=s.ch.filter(BR),nC=L.length;L.forEach((id,q)=>{const o=BR(id),k=Math.max(C*(nC>2?0.18:0.22),Math.min(r*3.2,C*0.26)),hh=k*(+o.ratio||1);const ang=Math.PI/2+(q-(nC-1)/2)*Math.min(0.42,(k*1.05)/R);const ax=cx0+(R+r*0.62)*Math.cos(ang),ay=cy0+(R+r*0.62)*Math.sin(ang),y0=ay+k*0.2;
+   body+=`<g class="charm"><ellipse cx="${ax.toFixed(1)}" cy="${(ay+k*.08).toFixed(1)}" rx="${(k*.11).toFixed(1)}" ry="${(k*.16).toFixed(1)}" fill="none" stroke="url(#gold)" stroke-width="1.8" filter="url(#dsh)"/><image href="${ph(o.photo)}" x="${(ax-k/2).toFixed(1)}" y="${y0.toFixed(1)}" width="${k.toFixed(1)}" height="${hh.toFixed(1)}" filter="url(#dsh)"/></g>`;maxY=Math.max(maxY,y0+hh+4)})}
  });
  if(M.k==='strand'){groups.forEach((g,q)=>{const x0=M.n===2?(q?C*1.36:C*.64):C,top=C*.2;const avail=W*.62;const bu=g.reduce((a,b)=>a+(b.k==='s'?.38:1),0);const r=Math.min(C*.075,avail/(2*bu));
   // crochet d'oreille ou anneau porte-clés, en métal doré
   body+=t_hook(M,x0,top,s);let y=top+(s.t==='sac'?34:26);body+=`<path d="M${x0} ${top+(s.t==='sac'?26:14)} V${(y+bu*2*r).toFixed(1)}" stroke="${FIL[s.fil][2]}" stroke-width="1.2" opacity=".8"/>`;
   g.forEach((b,j)=>{const u=b.k==='s'?.38:1;y+=u*r;const dl=opt.anim?`style="animation-delay:${(n++)*12}ms"`:'';put(b,x0,y,r,90,dl);y+=u*r});
-  if(s.ch!=='none'&&BR(s.ch)){const o=BR(s.ch),k=Math.max(C*.2,r*3),hh=k*(+o.ratio||1);body+=`<image href="${ph(o.photo)}" x="${(x0-k/2).toFixed(1)}" y="${(y+2).toFixed(1)}" width="${k.toFixed(1)}" height="${hh.toFixed(1)}" filter="url(#dsh)"/>`;y+=hh+2}
+  s.ch.filter(BR).forEach(id=>{const o=BR(id),k=Math.max(C*.16,r*2.6),hh=k*(+o.ratio||1);body+=`<image href="${ph(o.photo)}" x="${(x0-k/2).toFixed(1)}" y="${(y+2).toFixed(1)}" width="${k.toFixed(1)}" height="${hh.toFixed(1)}" filter="url(#dsh)"/>`;y+=hh+2})
   maxY=Math.max(maxY,y+4)})}
  rings.filter(RG=>RG.clasp).forEach(RG=>{const R=RG.R,y0=RG.cy-R,cx=RG.cx;
   if(s.fe==='coulissant')body+=`<g filter="url(#dsh)"><rect x="${cx-11}" y="${y0-8}" width="22" height="16" rx="4" fill="${FIL[s.fil][2]}" stroke="#3e2a18" stroke-width=".8"/>${[-6,-2,2,6].map(q=>`<path d="M${cx+q} ${y0-8} v16" stroke="#3e2a18" stroke-opacity=".45" stroke-width="1"/>`).join('')}<path d="M${cx-11} ${y0+2} q-6 10 -2 18 M${cx+11} ${y0+2} q6 10 2 18" stroke="${FIL[s.fil][2]}" stroke-width="2.4" fill="none"/></g>`;
@@ -133,7 +133,7 @@ function desc(s){const f=fr();const N=count(s)*tm(s).n;const L=[];
  L.push(`${N} ${f?'perles de':'beads,'} ${s.s} mm · ${lab(FIN[s.f]).toLowerCase()}`);
  L.push(`${f?'Couleurs':'Colours'} : ${s.c.map(cn).join(', ')} · ${f?'motif':'pattern'} ${lab(MOT[s.m]).toLowerCase()}`);
  if(s.sp!=='none')L.push(`${f?'Intercalaires':'Spacers'} : ${lab(SP[s.sp]).toLowerCase()}`);
- if(s.ch!=='none')L.push(`${f?'Breloque':'Charm'} : ${chName(s.ch).toLowerCase()}`);
+ if(s.ch.length)L.push(`${f?(s.ch.length>1?'Breloques':'Breloque'):(s.ch.length>1?'Charms':'Charm')} : ${s.ch.map(id=>chName(id).toLowerCase()).join(', ')}`);
  if(s.n)L.push(`${f?'Prénom en perles':'Name in beads'} : « ${s.n} » (${lab(LF[s.lf]).toLowerCase()}, ${lab(LS[s.ls]).toLowerCase()})`);
  L.push(`${f?'Fil':'Cord'} : ${lab(FIL[s.fil]).toLowerCase()} · ${lab(FE[s.fe]).toLowerCase()}`);
  {const D=TAR().delai[s.dl]||{};L.push(`${f?'Délai':'Lead time'} : ${lab(DL[s.dl])}${D.jours?' · '+D.jours:''}`)}
@@ -177,7 +177,7 @@ function view(code){
   <section><h3><b>4</b>${f?'Le motif':'The pattern'}</h3><div class="row2">${Object.keys(MOT).map(k=>chip('m',k,lab(MOT[k]),S.m===k)).join('')}</div><button type="button" class="opt" id="shuf" ${S.m==='aleatoire'?'':'hidden'}>🎲 ${f?'Nouveau mélange':'New mix'}</button></section>
   <section><h3><b>5</b>${f?'Les finitions':'The finishing touches'}</h3>
    <p class="lbl">${f?'Intercalaires (rondelles strass)':'Spacers (rhinestone rondelles)'}</p><div class="row2">${Object.keys(SP).map(k=>chip('sp',k,lab(SP[k]),S.sp===k)).join('')}</div>
-   <p class="lbl">${f?'Breloque (vraies breloques)':'Charm (real charms)'}</p><div class="chs" id="chs"></div>
+   <p class="lbl">${f?'Breloques : touchez-en une ou plusieurs (5 au maximum)':'Charms: tap one or several (up to 5)'}</p><div class="chs" id="chs"></div>
    <label for="an">${f?'Prénom ou mot en perles-lettres (facultatif)':'Name or word in letter beads (optional)'}</label><input id="an" maxlength="10" value="${esc(S.n)}" placeholder="${f?'AWA, MAMAN…':'AWA, MUM…'}" autocomplete="off"><p class="lbl">${f?'Forme des perles-lettres':'Letter bead shape'}</p><div class="row2">${Object.keys(LF).map(k=>chip('lf',k,lab(LF[k])+' · '+G().fmt(k==='cube'?(+TAR().lettreCube||+TAR().lettre):+TAR().lettre),S.lf===k)).join('')}</div><p class="lbl">${f?'Matière des perles-lettres':'Letter bead material'}</p><div class="row2">${Object.keys(LS).map(k=>chip('ls',k,lab(LS[k]),S.ls===k)).join('')}</div>
    </section>
   <section><h3><b>6</b>${f?'Le fil et le fermoir':'Cord and clasp'}</h3><p class="tip" style="margin-top:0">${f?'Le fil sur lequel Laetitia enfile vos perles.':'The cord Laetitia strings your beads on.'}</p><div class="fils">${Object.keys(FIL).map(k=>`<button type="button" class="fil ${S.fil===k?'on':''}" data-set="fil" data-v="${k}"><span class="cord ${k}"></span>${lab(FIL[k])}<small>${G().fmt(TAR().fil[k]||0)}</small></button>`).join('')}</div>
@@ -202,7 +202,7 @@ function draw(anim){const f=fr();$('#stage').innerHTML=svg(S,{anim});$('#aprice'
  $('#sel').innerHTML=`<span class="lbl">${fr()?'Mes perles :':'My beads:'}</span>`+S.c.map((c,k)=>`<button type="button" class="sb" data-rm="${k}" title="${esc(fr()?'Retirer':'Remove')}"><span style="background:${hexOf(c)}${isC(c)&&PB(c)?` url(${PB(c).photo}) center/cover`:''}"></span>${esc(cn(c))} <em>×</em></button>`).join('');
  $('#dls').innerHTML=Object.keys(DL).map(k=>{const D=TAR().delai[k]||{};return `<button type="button" class="dlc ${S.dl===k?'on':''}" data-set="dl" data-v="${k}"><b>${lab(DL[k])}</b><span>${esc(D.jours||'')}</span><small>${+D.pct?'+'+D.pct+' %':(fr()?'Prix normal':'Normal price')}</small></button>`}).join('');
  $('#galn').textContent=CAT.perles.length?`(${CAT.perles.length})`:'';
- $('#chs').innerHTML=[`<button type="button" class="chc ${S.ch==='none'?'on':''}" data-set="ch" data-v="none"><span class="ci none">—</span>${fr()?'Sans':'None'}</button>`].concat(CAT.breloques.map(o=>`<button type="button" class="chc ${S.ch===o.id?'on':''}" data-set="ch" data-v="${esc(o.id)}"><span class="ci"><img src="${o.photo}" alt=""></span>${esc(pn(o))}<small>${G().fmt(+o.prix)}</small></button>`)).join('');
+ $('#chs').innerHTML=[`<button type="button" class="chc ${!S.ch.length?'on':''}" data-chn="1"><span class="ci none">—</span>${fr()?'Sans':'None'}</button>`].concat(CAT.breloques.map(o=>`<button type="button" class="chc ${S.ch.includes(o.id)?'on':''}" data-chx="${esc(o.id)}"><span class="ci"><img src="${o.photo}" alt="">${S.ch.includes(o.id)?'<em>✓</em>':''}</span>${esc(pn(o))}<small>${G().fmt(+o.prix)}</small></button>`)).join('');
  drawGal();
  document.querySelectorAll('.mbx').forEach(e=>e.innerHTML=pile(S.c.find(x=>!isC(x))??2,e.dataset.f));$('#pal').innerHTML=COL.map((_,i)=>bead(i,S.c.includes(i)?S.c.indexOf(i)+1:false,`data-col="${i}"`)).join('');
  $('#brush').innerHTML=S.c.map(c=>`<button type="button" class="sb ${brush===c?'on':''}" data-br="${esc(String(c))}"><span style="background:${hexOf(c)}${isC(c)&&PB(c)?` url(${PB(c).photo}) center/cover`:''}"></span>${esc(cn(c))}</button>`).join('')+`<button type="button" class="sb" data-gal="1" data-forbrush="1"><span style="background:#efe7da;display:grid;place-items:center;font-size:15px">＋</span>${fr()?'Une autre perle':'Another bead'}</button>`;
@@ -216,6 +216,8 @@ function init(){const root=$('.atelier');if(!root)return;draw(true);loadCat(()=>
   if(t.dataset.gal){gal.brush=!!t.dataset.forbrush;let g=$('#galov');if(!g){g=document.createElement('div');g.id='galov';g.className='galov';document.querySelector('.atelier').appendChild(g)}g.hidden=false;document.body.classList.add('noscroll');g.innerHTML=gal();return}
   if(t.dataset.close){const g=$('#galov');if(g)g.hidden=true;document.body.classList.remove('noscroll');return}
   if(t.dataset.galf){gal.f=t.dataset.galf;drawGal();return}
+  if(t.dataset.chn){S.ch=[];draw();return}
+  if(t.dataset.chx){const id=t.dataset.chx;if(S.ch.includes(id))S.ch=S.ch.filter(x=>x!==id);else if(S.ch.length<5)S.ch=S.ch.concat(id);else G().toast(fr()?'5 breloques au maximum':'5 charms maximum');draw();return}
   if(t.dataset.cat){const id=t.dataset.cat;if(gal.brush&&t.closest('#galov')){brush=id;gal.brush=false;const g=$('#galov');if(g)g.hidden=true;document.body.classList.remove('noscroll');G().toast(fr()?'Touchez une perle du bracelet pour la remplacer':'Tap a bead on the bracelet to replace it');draw();return}if(S.c.includes(id)){if(S.c.length>1)S.c=S.c.filter(x=>x!==id)}else{S.c=S.c.concat(id).slice(-4)}draw();return}
   if(t.dataset.rm!=null){if(S.c.length>1){S.c.splice(+t.dataset.rm,1);draw()}return}
   if(t.dataset.col!=null){const i=+t.dataset.col;if(S.c.includes(i)){if(S.c.length>1)S.c=S.c.filter(x=>x!==i)}else{S.c=S.c.concat(i).slice(-4)}draw();return}
