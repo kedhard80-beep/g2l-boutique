@@ -101,7 +101,7 @@
   "badge": "Best-seller",
   "description": "Le sucré du miel, le feu du piment : une laque brillante qui caramélise sur la braise. Ailes, brochettes, travers : tout y passe.",
   "description_en": "Sweet honey meets fiery chilli: a glossy glaze that caramelises over the coals. Wings, skewers, ribs: it works on everything.",
-  "details": "Référence: IV-4 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
+  "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-4 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "relevé",
   "suggestion": "img/c-miel.jpg"
  },
@@ -117,7 +117,7 @@
   "badge": "Incontournable",
   "description": "La marinade du poulet braisé comme on l’aime : bien assaisonné, doré, fumé au charbon et juteux à cœur.",
   "description_en": "The marinade for braised chicken the way we love it: well seasoned, golden, smoky from the charcoal and juicy inside.",
-  "details": "Référence: IV-5 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
+  "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-5 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "nature",
   "suggestion": "img/c-braise.jpg"
  },
@@ -133,7 +133,7 @@
   "badge": "",
   "description": "Pour un poulet rôti au four qui sent bon dans toute la maison, avec une peau dorée et une chair tendre.",
   "description_en": "For an oven-roast chicken that fills the house with its smell, with golden skin and tender meat.",
-  "details": "Référence: IV-6 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
+  "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-6 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "doux",
   "suggestion": "img/c-roti.jpg"
  },
@@ -142,16 +142,16 @@
   "categorie": "marinades",
   "type": "Marinade",
   "type_en": "Marinade",
-  "nom": "Marinade carpe ou tilapia braisé",
-  "nom_en": "Braised carp or tilapia marinade",
+  "nom": "Marinade carpe braisée",
+  "nom_en": "Braised carp marinade",
   "prix": 3500,
-  "photo": "img/m-poisson.jpg",
+  "photo": "img/m-poisson2.jpg",
   "badge": "",
-  "description": "Pensée pour la carpe et le tilapia braisés : elle parfume la chair et donne une belle peau dorée.",
-  "description_en": "Made for braised carp and tilapia: it flavours the flesh and gives a beautiful golden skin.",
-  "details": "Référence: IV-7 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
+  "description": "Pensée pour la carpe braisée à l'ivoirienne : elle parfume la chair et donne une belle peau dorée.",
+  "description_en": "Made for Ivorian-style braised carp: it flavours the flesh and gives a beautiful golden skin.",
+  "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-7 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "doux",
-  "suggestion": "img/c-poisson.jpg"
+  "suggestion": "img/s-poisson.jpg"
  },
  {
   "id": "boeuf",
@@ -165,7 +165,7 @@
   "badge": "",
   "description": "Pour les brochettes, côtelettes et morceaux de bœuf ou de mouton : une viande parfumée et tendre.",
   "description_en": "For skewers, chops and cuts of beef or mutton: tender, fragrant meat.",
-  "details": "Référence: IV-8 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
+  "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-8 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "nature",
   "suggestion": "img/c-boeuf.jpg"
  },
@@ -181,7 +181,7 @@
   "badge": "",
   "description": "Le maquereau braisé ou grillé, relevé juste comme il faut.",
   "description_en": "Braised or grilled mackerel, seasoned just right.",
-  "details": "Référence: IV-9 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
+  "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-9 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "nature",
   "suggestion": "img/c-maquereau.jpg"
  },
@@ -197,7 +197,7 @@
   "badge": "",
   "description": "Travers, côtes et grillades de porc : une marinade qui fait briller et dorer la viande.",
   "description_en": "Ribs, chops and pork grills: a marinade that makes the meat glossy and golden.",
-  "details": "Référence: IV-10 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
+  "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-10 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "doux",
   "suggestion": "img/c-porc.jpg"
  },
@@ -213,7 +213,7 @@
   "badge": "Ça pique !",
   "description": "Pour celles et ceux qui aiment quand ça relève : le piment à l’honneur, sur viande comme sur poisson.",
   "description_en": "For those who love it hot: chilli in the spotlight, on meat or fish.",
-  "details": "Référence: IV-11 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
+  "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-11 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "relevé",
   "suggestion": "img/c-piment.jpg"
  },
