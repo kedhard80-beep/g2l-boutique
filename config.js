@@ -1,5 +1,12 @@
-// Réglages de la boutique : Laetitia peut modifier les valeurs entre guillemets.
+// Réglages de la boutique : Dame Gahuidi peut modifier les valeurs entre guillemets.
 window.G2L_CONFIG = {
+  // ATELIER BRACELET ET PERLES : false = en sourdine (onglet grisé, bijoux et photos de perles masqués).
+  // Mettre true pour tout réactiver d'un coup (atelier, rayon perles, bijoux sur l'accueil, coffret avec bijou).
+  atelierActif: false,
+
+  // Nom affiché sur la boutique (signature, messages WhatsApp)
+  vendeuse: "Dame Gahuidi",
+
   // Numéro WhatsApp qui reçoit les commandes, avec l'indicatif du pays, sans + ni espaces.
   // Exemple : "2250700000000". Laisser vide tant que le numéro n'est pas choisi.
   whatsapp: "2250749793212",

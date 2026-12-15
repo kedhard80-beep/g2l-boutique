@@ -91,7 +91,7 @@
  },
  {
   "id": "miel",
-  "categorie": "saveurs",
+  "categorie": "marinades",
   "type": "Marinade",
   "type_en": "Marinade",
   "nom": "Miel-piment pour grillade",
@@ -106,7 +106,7 @@
  },
  {
   "id": "braise",
-  "categorie": "saveurs",
+  "categorie": "marinades",
   "type": "Marinade",
   "type_en": "Marinade",
   "nom": "Marinade poulet braisé",
@@ -121,7 +121,7 @@
  },
  {
   "id": "roti",
-  "categorie": "saveurs",
+  "categorie": "marinades",
   "type": "Marinade",
   "type_en": "Marinade",
   "nom": "Marinade poulet rôti",
@@ -136,7 +136,7 @@
  },
  {
   "id": "poisson",
-  "categorie": "saveurs",
+  "categorie": "marinades",
   "type": "Marinade",
   "type_en": "Marinade",
   "nom": "Marinade carpe ou tilapia braisé",
@@ -151,7 +151,7 @@
  },
  {
   "id": "boeuf",
-  "categorie": "saveurs",
+  "categorie": "marinades",
   "type": "Marinade",
   "type_en": "Marinade",
   "nom": "Marinade bœuf et mouton",
@@ -166,7 +166,7 @@
  },
  {
   "id": "maquereau",
-  "categorie": "saveurs",
+  "categorie": "marinades",
   "type": "Marinade",
   "type_en": "Marinade",
   "nom": "Marinade poisson maquereau",
@@ -181,7 +181,7 @@
  },
  {
   "id": "porc",
-  "categorie": "saveurs",
+  "categorie": "marinades",
   "type": "Marinade",
   "type_en": "Marinade",
   "nom": "Marinade viande de porc",
@@ -196,7 +196,7 @@
  },
  {
   "id": "piment",
-  "categorie": "saveurs",
+  "categorie": "marinades",
   "type": "Marinade",
   "type_en": "Marinade",
   "nom": "Marinade pimentée",
@@ -211,7 +211,7 @@
  },
  {
   "id": "marche",
-  "categorie": "saveurs",
+  "categorie": "epices",
   "type": "Épices",
   "type_en": "Spices",
   "nom": "Assortiment du marché",
@@ -226,9 +226,9 @@
  },
  {
   "id": "cinq",
-  "categorie": "saveurs",
-  "type": "Mélanges",
-  "type_en": "Blends",
+  "categorie": "poudres",
+  "type": "Assaisonnement en poudre",
+  "type_en": "Powdered seasoning",
   "nom": "Cinq saveurs maison",
   "nom_en": "Five homemade blends",
   "prix": 7500,

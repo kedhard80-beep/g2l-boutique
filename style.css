@@ -509,3 +509,12 @@ body.noscroll{overflow:hidden}
 .qinfo.warn{background:#fff6e6;color:#6b4c14;border:1px solid #ecd39f}
 .qbtns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
 .arecap{margin:4px 0 8px;font-size:14px;color:var(--soft);line-height:1.45}.arecap b{color:var(--ink);font-weight:600}
+/* Atelier en sourdine + rayons (v35) */
+.navoff{white-space:nowrap;padding:6px 0;color:#b8afa4;cursor:not-allowed;display:inline-flex;align-items:center;gap:5px;flex:none}
+.navoff small{font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:#efe9df;color:#9d9387;border-radius:20px;padding:1px 7px}
+.unis.u4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.unis.u5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:900px){.unis.u4,.unis.u5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.soon{text-align:center;max-width:560px;margin:10px auto 30px;padding:26px 22px;border-radius:20px;background:#fff;border:1px dashed var(--gold2)}
+.soon h3{margin-bottom:6px}.soon p{color:var(--soft);margin:0 0 16px}
+.tabs{flex-wrap:wrap}
