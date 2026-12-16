@@ -90,23 +90,6 @@
   "style": "eclat"
  },
  {
-  "id": "miel",
-  "categorie": "marinades",
-  "type": "Marinade",
-  "type_en": "Marinade",
-  "nom": "Miel-piment pour grillade",
-  "nom_en": "Honey-chilli grill marinade",
-  "prix": 3500,
-  "photo": "img/m-miel.jpg",
-  "badge": "Best-seller",
-  "description": "Le sucré du miel, le feu du piment : une laque brillante qui caramélise sur la braise. Ailes, brochettes, travers : tout y passe.",
-  "description_en": "Sweet honey meets fiery chilli: a glossy glaze that caramelises over the coals. Wings, skewers, ribs: it works on everything.",
-  "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-4 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
-  "style": "relevé",
-  "suggestion": "img/c-miel.jpg",
-  "idees": "img/dg/aff-miel.jpg"
- },
- {
   "id": "braise",
   "categorie": "marinades",
   "type": "Marinade",
@@ -158,22 +141,6 @@
   "idees": "img/dg/aff-poisson.jpg"
  },
  {
-  "id": "boeuf",
-  "categorie": "marinades",
-  "type": "Marinade",
-  "type_en": "Marinade",
-  "nom": "Marinade bœuf et mouton",
-  "nom_en": "Beef and mutton marinade",
-  "prix": 3500,
-  "photo": "img/m-boeuf.jpg",
-  "badge": "",
-  "description": "Pour les brochettes, côtelettes et morceaux de bœuf ou de mouton : une viande parfumée et tendre.",
-  "description_en": "For skewers, chops and cuts of beef or mutton: tender, fragrant meat.",
-  "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-8 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
-  "style": "nature",
-  "suggestion": "img/c-boeuf.jpg"
- },
- {
   "id": "maquereau",
   "categorie": "marinades",
   "type": "Marinade",
@@ -191,21 +158,37 @@
   "idees": "img/dg/aff-maquereau.jpg"
  },
  {
-  "id": "porc",
+  "id": "boeuf",
   "categorie": "marinades",
   "type": "Marinade",
   "type_en": "Marinade",
-  "nom": "Marinade viande de porc",
-  "nom_en": "Pork marinade",
+  "nom": "Marinade bœuf et mouton",
+  "nom_en": "Beef and mutton marinade",
   "prix": 3500,
-  "photo": "img/m-porc.jpg",
+  "photo": "img/m-boeuf.jpg",
   "badge": "",
-  "description": "Travers, côtes et grillades de porc : une marinade qui fait briller et dorer la viande.",
-  "description_en": "Ribs, chops and pork grills: a marinade that makes the meat glossy and golden.",
-  "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-10 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
-  "style": "doux",
-  "suggestion": "img/c-porc.jpg",
-  "idees": "img/dg/aff-porc.jpg"
+  "description": "Pour les brochettes, côtelettes et morceaux de bœuf ou de mouton : une viande parfumée et tendre.",
+  "description_en": "For skewers, chops and cuts of beef or mutton: tender, fragrant meat.",
+  "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-8 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
+  "style": "nature",
+  "suggestion": "img/c-boeuf.jpg"
+ },
+ {
+  "id": "miel",
+  "categorie": "marinades",
+  "type": "Marinade",
+  "type_en": "Marinade",
+  "nom": "Miel-piment pour grillade",
+  "nom_en": "Honey-chilli grill marinade",
+  "prix": 3500,
+  "photo": "img/m-miel.jpg",
+  "badge": "Best-seller",
+  "description": "Le sucré du miel, le feu du piment : une laque brillante qui caramélise sur la braise. Ailes, brochettes, travers : tout y passe.",
+  "description_en": "Sweet honey meets fiery chilli: a glossy glaze that caramelises over the coals. Wings, skewers, ribs: it works on everything.",
+  "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-4 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
+  "style": "relevé",
+  "suggestion": "img/c-miel.jpg",
+  "idees": "img/dg/aff-miel.jpg"
  },
  {
   "id": "piment",
@@ -222,6 +205,23 @@
   "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-11 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "relevé",
   "suggestion": "img/c-piment.jpg"
+ },
+ {
+  "id": "porc",
+  "categorie": "marinades",
+  "type": "Marinade",
+  "type_en": "Marinade",
+  "nom": "Marinade viande de porc",
+  "nom_en": "Pork marinade",
+  "prix": 3500,
+  "photo": "img/m-porc.jpg",
+  "badge": "",
+  "description": "Travers, côtes et grillades de porc : une marinade qui fait briller et dorer la viande.",
+  "description_en": "Ribs, chops and pork grills: a marinade that makes the meat glossy and golden.",
+  "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-10 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
+  "style": "doux",
+  "suggestion": "img/c-porc.jpg",
+  "idees": "img/dg/aff-porc.jpg"
  },
  {
   "id": "marche",
