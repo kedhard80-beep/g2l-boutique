@@ -130,7 +130,7 @@ $('#burger').onclick=()=>{const o=document.body.classList.toggle('menu-open');$(
 $('#lang').onclick=()=>{lang=lang==='fr'?'en':'fr';ls.set('g2l-lang',lang);nav();route()};
 let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#install').classList.add('show')});
 $('#install').onclick=()=>{if(deferred){deferred.prompt();deferred=null;$('#install').classList.remove('show')}};
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'){const hadSW=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadSW&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});}
 window.addEventListener('hashchange',route);
 load().then(()=>{save();nav();route()});
 })();
