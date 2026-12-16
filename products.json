@@ -171,7 +171,8 @@
   "description_en": "For skewers, steaks and cuts of beef: tender, fragrant meat.",
   "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-8 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "nature",
-  "suggestion": "img/c-boeuf.jpg"
+  "suggestion": "img/c-boeuf.jpg",
+  "idees": "img/dg/aff-boeuf.jpg"
  },
  {
   "id": "mouton",
@@ -187,7 +188,8 @@
   "description_en": "For mutton chops, legs and skewers: tender, fragrant meat.",
   "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: à préciser | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "nature",
-  "suggestion": ""
+  "suggestion": "",
+  "idees": "img/dg/aff-mouton.jpg"
  },
  {
   "id": "miel",
