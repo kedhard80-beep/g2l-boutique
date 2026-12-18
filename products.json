@@ -103,7 +103,7 @@
   "description_en": "The marinade for braised chicken the way we love it: well seasoned, golden, smoky from the charcoal and juicy inside.",
   "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-5 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "nature",
-  "suggestion": "img/c-braise.jpg",
+  "suggestion": "img/dg/b-braise.jpg",
   "idees": "img/dg/aff-braise.jpg"
  },
  {
@@ -120,7 +120,7 @@
   "description_en": "For an oven-roast chicken that fills the house with its smell, with golden skin and tender meat.",
   "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-6 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "doux",
-  "suggestion": "img/c-roti.jpg",
+  "suggestion": "img/dg/b-roti.jpg",
   "idees": "img/dg/aff-roti.jpg"
  },
  {
@@ -137,7 +137,7 @@
   "description_en": "Made for Ivorian-style braised fish (carp, tilapia…): it flavours the flesh and gives a beautiful golden skin.",
   "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-7 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "doux",
-  "suggestion": "img/s-poisson.jpg",
+  "suggestion": "img/dg/b-poisson.jpg",
   "idees": "img/dg/aff-poisson.jpg"
  },
  {
@@ -154,7 +154,7 @@
   "description_en": "Braised or grilled mackerel, seasoned just right.",
   "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-9 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "nature",
-  "suggestion": "img/c-maquereau.jpg",
+  "suggestion": "img/dg/b-maquereau.jpg",
   "idees": "img/dg/aff-maquereau.jpg"
  },
  {
@@ -171,7 +171,7 @@
   "description_en": "For skewers, steaks and cuts of beef: tender, fragrant meat.",
   "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-8 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "nature",
-  "suggestion": "img/c-boeuf.jpg",
+  "suggestion": "img/dg/b-boeuf.jpg",
   "idees": "img/dg/aff-boeuf.jpg"
  },
  {
@@ -188,7 +188,7 @@
   "description_en": "For mutton chops, legs and skewers: tender, fragrant meat.",
   "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: à préciser | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "nature",
-  "suggestion": "",
+  "suggestion": "img/dg/b-mouton.jpg",
   "idees": "img/dg/aff-mouton.jpg"
  },
  {
@@ -205,7 +205,7 @@
   "description_en": "Sweet honey meets fiery chilli: a glossy glaze that caramelises over the coals. Wings, skewers, ribs: it works on everything.",
   "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-4 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "relevé",
-  "suggestion": "img/c-miel.jpg",
+  "suggestion": "img/dg/b-miel.jpg",
   "idees": "img/dg/aff-miel.jpg"
  },
  {
@@ -222,7 +222,7 @@
   "description_en": "For those who love it hot: chilli in the spotlight, on meat or fish.",
   "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-11 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "relevé",
-  "suggestion": "img/c-piment.jpg",
+  "suggestion": "img/dg/b-piment.jpg",
   "idees": "img/dg/aff-piment.jpg"
  },
  {
@@ -239,7 +239,7 @@
   "description_en": "Ribs, chops and pork grills: a marinade that makes the meat glossy and golden.",
   "details": "Contenance: bocal de 500 ml (à confirmer) | Référence: IV-10 | Utilisation: Badigeonner, laisser reposer au frais, puis griller, braiser ou rôtir",
   "style": "doux",
-  "suggestion": "img/c-porc.jpg",
+  "suggestion": "img/dg/b-porc.jpg",
   "idees": "img/dg/aff-porc.jpg"
  },
  {
