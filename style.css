@@ -578,3 +578,4 @@ nav.main a,nav.main .navoff{flex:none;white-space:nowrap}
 .innov{display:flex!important;flex-wrap:wrap;justify-content:center;gap:22px}
 .innov>a{flex:1 1 260px;max-width:340px}
 @media (max-width:640px){.innov>a{max-width:none;flex-basis:100%}}
+.price s.avant,.p s.avant{color:var(--soft);font-weight:400;font-size:.88em;margin-right:4px}
