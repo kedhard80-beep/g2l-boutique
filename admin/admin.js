@@ -41,7 +41,17 @@ function ecranConnexion(msg = '') {
     <h1>Bonjour</h1><p class="sous">Connectez-vous pour gérer la boutique.</p>
     <label for="em">E-mail</label><input id="em" type="email" autocomplete="username" required>
     <label for="mp">Mot de passe</label><input id="mp" type="password" autocomplete="current-password" required>
-    <button class="btn plein" type="submit">Se connecter</button><p class="erreur" id="er">${esc(msg)}</p></form></div>`;
+    <button class="btn plein" type="submit">Se connecter</button><p class="erreur" id="er">${esc(msg)}</p>
+    <p style="text-align:center;margin:6px 0 0"><button type="button" id="oubli" style="background:none;border:0;color:var(--or);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:14.5px">Mot de passe oublié ?</button></p></form></div>`;
+  $('#oubli').onclick = async () => {
+    const em = $('#em').value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { $('#er').textContent = 'Tapez d’abord votre e-mail ci-dessus, puis cliquez sur « Mot de passe oublié ? ».'; $('#em').focus(); return; }
+    $('#oubli').disabled = true;
+    const {error} = await sb.auth.resetPasswordForEmail(em, {redirectTo: location.origin + location.pathname});
+    $('#oubli').disabled = false;
+    $('#er').style.color = error ? '' : 'var(--sauge2)';
+    $('#er').textContent = error ? (/rate|seconds/i.test(error.message) ? 'Trop de demandes : réessayez dans quelques minutes.' : 'Erreur : ' + error.message) : 'Si ce compte existe, un e-mail vient d’être envoyé. Ouvrez-le et cliquez sur le lien pour choisir un nouveau mot de passe. (Un(e) assistant(e) peut aussi demander à la responsable de le changer dans « Plus ».)';
+  };
   $('#fco').onsubmit = async e => {
     e.preventDefault(); const b = e.target.querySelector('button'); b.disabled = true; $('#er').textContent = '';
     const {error} = await sb.auth.signInWithPassword({email: $('#em').value.trim(), password: $('#mp').value});
@@ -192,13 +202,15 @@ function produits(id) {
   const rs = [...new Set(D.produits.map(p => p.categorie))];
   const L = D.produits.filter(p => !rayonP || p.categorie === rayonP);
   const nPromo = D.produits.filter(promoActive).length;
-  cadre('produits', `<div class="titre"><h1>Produits</h1><a class="btn petit" href="#produits/nouveau">+ Ajouter</a></div>
+  cadre('produits', `<div class="titre"><h1>Produits</h1></div>
+  <a class="btn plein ajout" href="#produits/nouveau" style="margin:0 0 14px">＋ Ajouter un nouveau produit</a>
   <div class="puces"><button type="button" data-r="" class="${!rayonP ? 'on' : ''}">Tous (${D.produits.length})</button>${rs.map(r => `<button type="button" data-r="${esc(r)}" class="${r === rayonP ? 'on' : ''}">${esc(RAYONS[r] || r)}</button>`).join('')}</div>
   <div class="bloc" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><b style="font-weight:500">Soldes et promotions</b><br><small style="color:var(--doux)">${nPromo ? nPromo + ' produit' + (nPromo > 1 ? 's' : '') + ' en promotion' : 'Aucune promotion en cours'}</small></div><button class="btn petit ligne" id="bpromo" type="button">Faire une promo</button></div>
   ${L.length ? `<div class="prods">${L.map(p => `<button type="button" class="prod ${p.actif ? '' : 'off'}" data-p="${esc(p.id)}"><img src="${esc(img(p.photo))}" alt="" loading="lazy"><div><div class="n">${esc(p.nom)}</div><div class="p">${promoActive(p) ? `<s>${fcfa(p.prix)}</s><b>${fcfa(p.prix_promo)}</b>` : p.prix ? fcfa(p.prix) : 'Prix à confirmer'}</div>${p.actif ? '' : '<span class="etq">Masqué</span> '}${promoActive(p) ? `<span class="etq promo">Promo${p.promo_fin ? ' jusqu’au ' + new Date(p.promo_fin).toLocaleDateString('fr-FR') : ''}</span>` : ''}</div></button>`).join('')}</div>` : '<div class="bloc vide">Aucun produit. Ajoutez le premier avec « + Ajouter ».</div>'}`);
   app.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { rayonP = b.dataset.r; produits(); });
   app.querySelectorAll('[data-p]').forEach(b => b.onclick = () => location.hash = 'produits/' + b.dataset.p);
   $('#bpromo').onclick = fenetrePromo;
+  const fab = document.createElement('a'); fab.className = 'fab'; fab.href = '#produits/nouveau'; fab.setAttribute('aria-label', 'Ajouter un produit'); fab.textContent = '＋'; app.appendChild(fab);
 }
 
 // Photo : réduite sur le téléphone avant l'envoi (1400 px max, JPEG)
@@ -377,6 +389,29 @@ function plus() {
   app.querySelectorAll('[data-mdp]').forEach(b => b.onclick = async () => { const v = prompt('Nouveau mot de passe provisoire (8 caractères minimum) :'); if (!v) return; try { await equipe({action: 'mot_de_passe', user_id: b.dataset.mdp, mot_de_passe: v}); toast('Mot de passe changé'); } catch (err) { toast(err.message); } });
 }
 
-sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') ecranConnexion(); });
-demarrer();
+function ecranNouveauMdp() {
+  app.innerHTML = `<div class="login"><form id="fnm" novalidate>
+    <div class="marque"><span class="mono">G2L</span><div><b>G2L SERVICES</b><small>Tableau de bord</small></div></div>
+    <h1>Nouveau mot de passe</h1><p class="sous">Choisissez votre nouveau mot de passe (8 caractères minimum).</p>
+    <label for="n1">Nouveau mot de passe</label><input id="n1" type="password" autocomplete="new-password" minlength="8" required>
+    <label for="n2">Le retaper</label><input id="n2" type="password" autocomplete="new-password" minlength="8" required>
+    <button class="btn plein" type="submit">Enregistrer et entrer</button><p class="erreur" id="er"></p></form></div>`;
+  $('#fnm').onsubmit = async e => {
+    e.preventDefault(); const a = $('#n1').value, b = $('#n2').value;
+    if (a.length < 8) { $('#er').textContent = '8 caractères minimum.'; return; }
+    if (a !== b) { $('#er').textContent = 'Les deux mots de passe ne sont pas identiques.'; return; }
+    const {error} = await sb.auth.updateUser({password: a});
+    if (error) { $('#er').textContent = 'Erreur : ' + error.message + ' (le lien a peut-être expiré : redemandez-en un).'; return; }
+    history.replaceState(null, '', location.pathname); toast('Mot de passe changé'); demarrer();
+  };
+}
+const retourOubli = /type=recovery/.test(location.hash);
+let enRecup = retourOubli;
+sb.auth.onAuthStateChange(ev => {
+  if (ev === 'PASSWORD_RECOVERY') { enRecup = true; ecranNouveauMdp(); }
+  else if (ev === 'SIGNED_OUT') ecranConnexion();
+});
+if (retourOubli) setTimeout(() => { if (enRecup && !$('#fnm')) ecranNouveauMdp(); }, 1500);
+else if (/error_description=/.test(location.hash)) { ecranConnexion('Le lien a expiré ou a déjà servi. Redemandez « Mot de passe oublié ».'); history.replaceState(null, '', location.pathname); }
+else demarrer();
 })();
