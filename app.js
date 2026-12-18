@@ -11,8 +11,8 @@ const PERLES=C.atelierActif===true,HASVN=!!String(C.vendeuse||'').trim(),VN=HASV
 const KIMG={porc:'img/dg/k-porc.jpg',maquereau:'img/dg/k-maquereau.jpg',roti:'img/dg/k-roti.jpg',poisson:'img/dg/k-poisson.jpg',braise:'img/dg/k-braise.jpg',miel:'img/dg/k-miel.jpg',boeuf:'img/dg/k-boeuf.jpg',mouton:'img/dg/k-mouton.jpg',piment:'img/dg/k-piment.jpg'};
 const SAV=['marinades','epices','cubes','poudres'];
 const RAY={marinades:['Marinades','Marinades'],epices:['Épices','Spices'],cubes:['Cubes naturels','Natural stock cubes'],poudres:['Assaisonnements en poudre','Powdered seasonings'],perles:['Perles & bijoux','Beads & jewellery']};
-const KBAN={marinades:'img/dg/ban-marinades.jpg'};const RIMG={marinades:'img/dg/hero-marinades.jpg',epices:'img/e-epices.jpg',cubes:'img/cube-attente.svg',poudres:'img/e-cuilleres.jpg',perles:'img/b-lagon.jpg'};
-const RAFF={marinades:['img/dg/aff-marinades.jpg'],epices:['img/dg/aff-epices.jpg','img/dg/aff-epices2.jpg','img/dg/aff-epices3.jpg'],cubes:['img/dg/aff-cubes.jpg'],poudres:['img/dg/aff-poudres.jpg']};
+const KBAN={marinades:'img/dg/ban-marinades.jpg',cubes:'img/dg/ban-cubes.jpg'};const RIMG={marinades:'img/dg/hero-marinades.jpg',epices:'img/e-epices.jpg',cubes:'img/dg/cubes.jpg',poudres:'img/e-cuilleres.jpg',perles:'img/b-lagon.jpg'};
+const RAFF={marinades:['img/dg/aff-marinades.jpg'],epices:['img/dg/aff-epices.jpg','img/dg/aff-epices2.jpg','img/dg/aff-epices3.jpg'],cubes:['img/dg/aff-cubes2.jpg','img/dg/aff-cubes.jpg'],poudres:['img/dg/aff-poudres.jpg']};
 const rayons=()=>(PERLES?['perles']:[]).concat(SAV);
 const rl=k=>RAY[k]?RAY[k][lang==='en'?1:0]:k;
 const isSav=p=>SAV.includes(p.categorie);
