@@ -560,3 +560,12 @@ nav.main a,nav.main .navoff{padding:4px 2px}
 .stepb .multi,.sum .multi{font-size:13px;color:var(--soft);margin:-4px 0 10px}
 
 @media (max-width:1180px){nav.main{gap:8px 16px!important;font-size:14px!important}}
+/* v71 : menu toujours sur UNE ligne (ordinateur et téléphone) */
+nav.main{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.main::-webkit-scrollbar{display:none}
+nav.main a,nav.main .navoff{flex:none;white-space:nowrap}
+@media (max-width:1100px){nav.main{gap:8px 13px!important;font-size:13.5px!important}nav.main .navoff small{font-size:9px;padding:1px 5px}}
+@media (max-width:900px){
+ nav.main{display:flex!important;justify-content:flex-start;gap:0 16px!important;font-size:13.5px!important;padding:8px 14px 9px;margin:0 -14px;width:calc(100% + 28px)}
+ nav.main .navoff{border-bottom:0!important;padding:4px 2px}
+}
