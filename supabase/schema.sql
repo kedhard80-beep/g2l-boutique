@@ -45,7 +45,8 @@ create table public.produits (
   modifie_le timestamptz not null default now()
 );
 alter table public.produits enable row level security;
-create policy "tout le monde voit les produits en vente" on public.produits for select to anon, authenticated using (actif or (select public.est_equipe()));
+create policy "visiteurs voient les produits en vente" on public.produits for select to anon using (actif);
+create policy "connectes voient les produits" on public.produits for select to authenticated using (actif or (select public.est_equipe()));
 create policy "equipe ajoute des produits" on public.produits for insert to authenticated with check ((select public.est_equipe()));
 create policy "equipe modifie des produits" on public.produits for update to authenticated using ((select public.est_equipe())) with check ((select public.est_equipe()));
 create policy "equipe retire des produits" on public.produits for delete to authenticated using ((select public.est_equipe()));
@@ -102,8 +103,13 @@ revoke all on public.equipe, public.produits, public.commandes, public.visites f
 grant select on public.produits to anon;
 grant insert (code, client_nom, client_tel, adresse, paiement, lignes, sous_total, remise, livraison, total, parrain) on public.commandes to anon;
 grant insert (visiteur, page, source, mobile) on public.visites to anon;
-revoke insert on public.equipe from authenticated;
-revoke delete on public.equipe from authenticated;
+grant select, update (nom, role) on public.equipe to authenticated;
+grant select, insert, update, delete on public.produits to authenticated;
+grant select, update (statut, note), delete on public.commandes to authenticated;
+grant insert (code, client_nom, client_tel, adresse, paiement, lignes, sous_total, remise, livraison, total, parrain) on public.commandes to authenticated;
+grant select on public.visites to authenticated;
+grant insert (visiteur, page, source, mobile) on public.visites to authenticated;
+grant usage on schema public to anon, authenticated;
 
 -- 5. Photos des produits
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
