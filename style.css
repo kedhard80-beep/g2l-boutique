@@ -518,7 +518,7 @@ body.noscroll{overflow:hidden}
 .soon{text-align:center;max-width:560px;margin:10px auto 30px;padding:26px 22px;border-radius:20px;background:#fff;border:1px dashed var(--gold2)}
 .soon h3{margin-bottom:6px}.soon p{color:var(--soft);margin:0 0 16px}
 .tabs{flex-wrap:wrap}
-.sugg{margin:14px 0 0;position:relative;border-radius:18px;overflow:hidden;max-width:260px}
+.sugg{margin:14px 0 0;position:relative;border-radius:18px;overflow:hidden;max-width:360px}
 .sugg img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .sugg figcaption{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.9);border-radius:20px;padding:3px 10px;font-size:12.5px;color:var(--soft)}
 .caps{letter-spacing:.06em;font-style:normal}
