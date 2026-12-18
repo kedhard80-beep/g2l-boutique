@@ -569,3 +569,7 @@ nav.main a,nav.main .navoff{flex:none;white-space:nowrap}
  nav.main{display:flex!important;justify-content:flex-start;gap:0 16px!important;font-size:13.5px!important;padding:8px 14px 9px;margin:0 -14px;width:calc(100% + 28px)}
  nav.main .navoff{border-bottom:0!important;padding:4px 2px}
 }
+@media (max-width:900px){
+ header .w{flex-wrap:wrap!important;row-gap:0}
+ nav.main{order:3;flex:0 0 calc(100% + 28px);max-width:none;border-top:1px solid var(--line)}
+}
