@@ -66,7 +66,7 @@ create table public.commandes (
   livraison integer not null default 0,
   total integer not null default 0,
   parrain text not null default '' check (length(parrain) <= 40),
-  statut text not null default 'en_attente' check (statut in ('en_attente','confirmee','livree','annulee')),
+  statut text not null default 'en_attente' check (statut in ('en_attente','prise_en_charge','en_livraison','livree','annulee')),
   note text not null default '',
   modifie_le timestamptz not null default now()
 );

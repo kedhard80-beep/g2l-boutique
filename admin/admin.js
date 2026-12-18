@@ -13,7 +13,9 @@ const heure = d => new Date(d).toLocaleString('fr-FR', {day:'numeric', month:'sh
 const img = p => !p ? '../icon-192.png' : /^(https?:|data:)/.test(p) ? p : '../' + p;
 let tt; const toast = m => { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 2600); };
 
-const STATUTS = {en_attente:'En attente', confirmee:'Confirmée', livree:'Livrée', annulee:'Annulée'};
+const STATUTS = {en_attente:'En attente', prise_en_charge:'Prise en charge', en_livraison:'En cours de livraison', livree:'Livrée', annulee:'Annulée'};
+const ETAPES = ['prise_en_charge', 'en_livraison', 'livree'];
+const ETQ = {prise_en_charge:'Prise en charge', en_livraison:'En cours de livraison', livree:'Livrée'};
 const RAYONS = {marinades:'Marinades', epices:'Épices', cubes:'Cubes naturels', poudres:'Assaisonnements en poudre', perles:'Bijoux et perles'};
 const IC = {
   apercu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z"/></svg>',
@@ -103,7 +105,7 @@ function afficher() {
 function apercu() {
   const now = Date.now(), j7 = now - 7 * 864e5;
   const c7 = D.commandes.filter(c => new Date(c.cree_le) >= j7 && c.statut !== 'annulee');
-  const ventes = D.commandes.filter(c => ['confirmee','livree'].includes(c.statut) && new Date(c.cree_le) >= now - 30 * 864e5);
+  const ventes = D.commandes.filter(c => ETAPES.includes(c.statut) && new Date(c.cree_le) >= now - 30 * 864e5);
   const v7 = D.visites.filter(v => new Date(v.cree_le) >= j7);
   const att = D.commandes.filter(c => c.statut === 'en_attente');
   cadre('apercu', `<div class="titre"><h1>Bonjour ${esc(moi.nom || '')}</h1></div>
@@ -129,11 +131,10 @@ function carteCmd(c) {
   <ul>${(c.lignes || []).map(l => `<li>${esc(l.q)} × ${esc(l.nom)}${l.detail ? ` <small style="color:var(--doux)">(${esc(l.detail)})</small>` : ''} — ${fcfa(l.prix * l.q)}</li>`).join('')}</ul>
   <div class="l1"><span class="date">${c.paiement === 'momo' ? 'Mobile money' : 'Paiement à la livraison'}${c.remise ? ` · remise ${fcfa(c.remise)}` : ''}${c.parrain ? ` · parrain ${esc(c.parrain)}` : ''}</span><span class="tot">${fcfa(c.total)}</span></div>
   ${c.note ? `<p class="date" style="margin:6px 0 0">Note : ${esc(c.note)}</p>` : ''}
+  ${c.statut === 'annulee' ? '' : `<div class="etapes">${ETAPES.map((k, i) => { const n = ETAPES.indexOf(c.statut); const fait = i <= n, act = i === n, suiv = i === n + 1; return `<button type="button" class="etape ${fait ? 'fait' : ''} ${act ? 'act' : ''} ${suiv ? 'suiv' : ''}" data-st="${k}" ${act ? 'disabled' : ''}><span>${fait ? '✓' : i + 1}</span>${ETQ[k]}</button>`; }).join('')}</div>`}
   <div class="actions">
-    ${c.statut === 'en_attente' ? `<button class="btn petit sauge" data-st="confirmee">Confirmer</button>` : ''}
-    ${['en_attente','confirmee'].includes(c.statut) ? `<button class="btn petit" data-st="livree">Livrée</button>` : ''}
-    ${c.statut !== 'annulee' && c.statut !== 'livree' ? `<button class="btn petit discret" data-st="annulee">Annuler</button>` : ''}
-    ${['annulee','livree'].includes(c.statut) ? `<button class="btn petit discret" data-st="en_attente">Remettre en attente</button>` : ''}
+    ${c.statut !== 'annulee' && c.statut !== 'livree' ? `<button class="btn petit discret" data-st="annulee">Annuler la commande</button>` : ''}
+    ${c.statut !== 'en_attente' ? `<button class="btn petit discret" data-st="en_attente">Remettre en attente</button>` : ''}
     ${tel ? `<a class="btn petit wa" href="https://wa.me/${tel}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${IC.wa}WhatsApp</a>` : ''}
     <button class="btn petit discret" data-note>Note</button>
   </div></article>`;
@@ -146,7 +147,7 @@ function lierCmd() {
       b.disabled = true;
       const {error} = await sb.from('commandes').update({statut: b.dataset.st}).eq('id', id);
       if (error) { b.disabled = false; return toast('Erreur : ' + error.message); }
-      D.commandes.find(c => c.id === id).statut = b.dataset.st; toast('Commande ' + STATUTS[b.dataset.st].toLowerCase()); afficher();
+      D.commandes.find(c => c.id === id).statut = b.dataset.st; toast('Commande : ' + STATUTS[b.dataset.st]); afficher();
     });
     const n = el.querySelector('[data-note]'); if (n) n.onclick = async () => {
       const c = D.commandes.find(c => c.id === id); const t = prompt('Note (visible seulement par l’équipe) :', c.note || ''); if (t === null) return;
@@ -160,7 +161,7 @@ function commandes() {
   const q = rechCmd.toLowerCase();
   const L = D.commandes.filter(c => (filtreCmd === 'toutes' || c.statut === filtreCmd) && (!q || [c.code, c.client_nom, c.client_tel, c.adresse].join(' ').toLowerCase().includes(q)));
   cadre('commandes', `<div class="titre"><h1>Commandes</h1></div>
-  <div class="puces">${['en_attente','confirmee','livree','annulee','toutes'].map(k => `<button type="button" data-f="${k}" class="${k === filtreCmd ? 'on' : ''}">${k === 'toutes' ? 'Toutes' : STATUTS[k]} (${cpt(k)})</button>`).join('')}</div>
+  <div class="puces">${['toutes','en_attente','prise_en_charge','en_livraison','livree','annulee'].map(k => `<button type="button" data-f="${k}" class="${k === filtreCmd ? 'on' : ''}">${k === 'toutes' ? 'Toutes' : STATUTS[k]} (${cpt(k)})</button>`).join('')}</div>
   <input class="recherche" id="rq" type="search" placeholder="Chercher un nom, un numéro, un code…" value="${esc(rechCmd)}">
   ${L.length ? L.map(carteCmd).join('') : `<div class="bloc vide">${D.commandes.length ? 'Aucune commande ici.' : 'Aucune commande pour l’instant. Chaque commande envoyée depuis la boutique s’enregistre ici automatiquement.'}</div>`}`);
   app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filtreCmd = b.dataset.f; commandes(); });
