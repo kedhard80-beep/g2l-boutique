@@ -549,3 +549,10 @@ nav.main a,nav.main .navoff{padding:4px 2px}
 .raff>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,300px));gap:16px}
 .raff img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;display:block}
 @media(max-width:600px){.idees img{width:calc(50% - 5px)}.raff>div{grid-template-columns:1fr 1fr}}
+
+.big img,.sugg img{cursor:zoom-in}
+.lbx{position:fixed;inset:0;z-index:9999;background:rgba(30,18,8,.92);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lbx.on{display:flex}
+.lbx img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lbx-x{position:absolute;top:12px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff6e6;color:#3a2313;font-size:28px;line-height:44px;cursor:pointer}
+.sugg::before{content:"🔍";position:absolute;right:8px;top:8px;z-index:1;background:rgba(255,255,255,.9);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:14px;pointer-events:none}
