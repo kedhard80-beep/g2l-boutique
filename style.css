@@ -574,3 +574,7 @@ nav.main a,nav.main .navoff{flex:none;white-space:nowrap}
  nav.main{order:3;flex:0 0 calc(100% + 28px);max-width:none;border-top:1px solid var(--line)}
 }
 @media (min-width:1101px){nav.main{gap:8px 24px!important;font-size:15px!important;justify-content:safe center}}
+/* v74 : cartes « façons de se faire plaisir » centrées */
+.innov{display:flex!important;flex-wrap:wrap;justify-content:center;gap:22px}
+.innov>a{flex:1 1 260px;max-width:340px}
+@media (max-width:640px){.innov>a{max-width:none;flex-basis:100%}}
