@@ -573,3 +573,4 @@ nav.main a,nav.main .navoff{flex:none;white-space:nowrap}
  header .w{flex-wrap:wrap!important;row-gap:0}
  nav.main{order:3;flex:0 0 calc(100% + 28px);max-width:none;border-top:1px solid var(--line)}
 }
+@media (min-width:1101px){nav.main{gap:8px 24px!important;font-size:15px!important;justify-content:safe center}}
